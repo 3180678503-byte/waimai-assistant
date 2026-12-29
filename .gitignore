@@ -1,0 +1,47 @@
+# macOS, local IDE state and Python
+.DS_Store
+._*
+.vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Generated application, dependencies and build files
+*.app/
+packets.sha256
+Embedded.swift
+*.zip
+*.whl
+deps/
+provider/
+build/
+dist/
+*.dSYM/
+
+# Personal inputs and local records
+.env
+.env.*
+*.key
+*.p12
+*.pem
+*.keychain*
+*.mobileprovision
+*.log
+*.sqlite*
+*.db
+*.har
+*cookie*.json
+*token*.json
+*auth*.json
+*history*.json
+*receipt*.json
+*wallet*.json
+*.session
+.cache/
+private/
+local-data/
+screenshots/

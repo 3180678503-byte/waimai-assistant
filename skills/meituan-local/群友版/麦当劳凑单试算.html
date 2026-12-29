@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>外卖凑单试算 · 麦当劳示例</title>
+<style>
+:root{--ink:#162e29;--muted:#52655d;--line:#d7ded2;--cream:#f7f6ef;--mint:#e7f4e8;--accent:#154e3d;--lime:#e5f899;--orange:#ffcc77}
+*{box-sizing:border-box}html{color:var(--ink);background:var(--cream);font:16px/1.55 system-ui,-apple-system,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+body{max-width:1100px;margin:0 auto;padding:26px 22px 40px}header,.spread,.row,nav,.chipbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{font-size:14px;font-weight:680;padding:0 0 15px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:var(--accent);color:var(--lime);border-radius:11px;display:grid;place-items:center}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;line-height:1.2;margin:22px 0 8px}p{margin:4px 0 14px}h2{font-size:19px;margin:0 0 10px}h3,summary{font-size:16px;font-weight:660}
+nav{margin:20px 0 18px;gap:4px;background:#e5e9dd;padding:4px;border-radius:14px;width:max-content;max-width:100%}
+button,input,select{font:inherit;color:inherit;line-height:1.35;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;max-width:100%}input{font-weight:520;width:100%;font-size:16px}
+button,summary,label:has([type=checkbox]){cursor:pointer}button{font-size:14px;font-weight:630;padding:10px 13px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #329f87;outline-offset:2px}
+nav button{background:none;border:none;padding:10px 21px}nav button[aria-pressed=true]{background:var(--accent);color:white}button.muted{background:none}button.add{color:var(--accent);font-size:14px;background:var(--mint);border-color:transparent}
+small,.hint,footer,label{color:var(--muted);font-size:14px}label{display:block;font-weight:580}label input,label select{margin-top:5px;color:var(--ink)}input::placeholder{color:#758178;font-weight:400}input[type=checkbox]{accent-color:var(--accent);vertical-align:-2px;width:16px;height:16px;margin:0 6px 0 0}
+.main{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}.box{background:#fff;border:1px solid var(--line);padding:21px;border-radius:19px;margin-bottom:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields>*,.main>*,.mini>*{min-width:0}.full{grid-column:1/-1}.chipbox{gap:8px;margin:10px 0 13px}.chipbox label{color:var(--ink);font-weight:640;padding:9px 11px;background:var(--cream);border:1px solid var(--line);border-radius:11px}.chipbox label:has(:checked){background:var(--lime);border-color:#a8c354}
+.mini{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.mini input{padding:9px}.mini button{min-height:41px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}details>summary{margin-bottom:5px}details[open]>summary{margin-bottom:12px}summary::marker{color:var(--accent)}
+.side{position:sticky;top:14px}.result{background:var(--accent);color:white;border-radius:19px;padding:22px;overflow-wrap:anywhere}.result h2{color:var(--lime);font-size:15px;font-weight:600}.price{font-size:clamp(29px,3.6vw,39px);font-weight:760;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
+.result p{color:#e3f1e6;font-size:15px;margin-bottom:9px}.result .mainnote{color:white;font-size:18px;font-weight:690}.result .sep{height:1px;background:#ffffff3a;margin:14px 0}.result .warn{color:var(--orange)}.guide{background:#f0efe2;margin-top:14px}.guide ol{font-size:15px;margin:0;padding-left:21px}.guide li{padding:4px 0}
+.extra,.choice{margin-top:14px;padding:14px;border-radius:14px;background:var(--cream)}.extra .spread,.choice .spread{margin-bottom:12px}.extra .fields{gap:11px}.line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:8px 0;font-size:14px}.line b{flex-shrink:0}
+[hidden]{display:none!important}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}#demo{border-radius:12px;padding:11px 14px;margin-bottom:16px;background:#ffedcc;color:#754311}
+@media(max-width:760px){body{padding:15px 14px 28px}.main{grid-template-columns:1fr;gap:0}.side{position:static}.box,.result{padding:17px}.result{scroll-margin-top:10px}nav{width:100%;flex-wrap:nowrap}nav button{flex:1;padding:10px 5px}.fields{gap:12px}.chipbox{gap:6px}.chipbox label{padding:8px}.spread button{padding:8px 10px}.view{display:block!important;width:100%;background:var(--accent);color:#fff;margin:0 0 12px}}.view{display:none}
+</style></head>
+<body>
+<header><span class="brand"><span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 11h18a9 9 0 0 1-18 0M8 21h8M8 7c3-3-2-3 1-5M14 7c3-3-2-3 1-5"/></svg></span>外卖凑单试算</span><button class="muted" id="reset">清空重算</button></header>
+<h1 id="heading">加一件，会少付吗？</h1>
+<p class="hint" id="intro">按一份外送餐比较。只勾本店能用的红包，试算含打包和配送的总价。</p>
+<nav aria-label="计算方式"><button id="planTab" aria-pressed="true">算凑单</button><button id="finalTab" aria-pressed="false">比结算价</button></nav>
+<div id="demo" hidden>演示数据，和真实门店价格无关。点「清空重算」再填自己的金额。</div>
+<div class="main">
+<main>
+<section id="plan">
+<div class="box">
+<div class="spread"><h2>想吃的餐品</h2><button class="add" id="try">看一个算例</button></div>
+<p class="hint">例如麦辣鸡腿堡＋中杯饮料。先扣能保留的店铺优惠，暂不扣下面的红包和津贴。</p>
+<div class="fields">
+<label>餐品小计（元）<input id="food" inputmode="decimal" placeholder="必填"></label>
+<label>计入红包门槛<input id="qual" inputmode="decimal" placeholder="请按页面填写"></label>
+<label>打包费<input id="pack" inputmode="decimal" placeholder="免收填0"></label>
+<label>配送费<input id="ship" inputmode="decimal" placeholder="免收填0"></label>
+</div>
+<div class="spread" style="margin-top:12px"><button id="same" class="muted">用小计填红包门槛金额</button></div>
+<details id="minimumPanel"><summary>起送要求和其他费用</summary>
+<p class="hint">原单已能送且没有其他费用时可留空。有不同的起送口径时，每份餐品都要单独填。</p>
+<div class="fields">
+<label>门店起送价<input id="minimum" inputmode="decimal" placeholder="已达标可留空"></label>
+<label>计入起送金额<input id="start" inputmode="decimal" placeholder="默认同红包门槛"></label>
+<label class="full">额外固定费用（不计入门槛）<input id="fixed" inputmode="decimal" placeholder="无可留空"></label>
+</div></details>
+</div>
+<div class="box">
+<h2>本店可用的红包</h2>
+<p class="hint">下列是面额选项，默认都不使用。仅试互斥红包中的一张，也会保留不用红包的方案。</p>
+<div id="coupons" class="chipbox"></div>
+<div class="mini"><label>自填满多少<input id="minC" inputmode="decimal" placeholder="元"></label><label>减多少<input id="offC" inputmode="decimal" placeholder="元"></label><button id="newC" class="add">加入</button></div><p class="hint" id="couponMsg" role="status"></p>
+<details id="allowance"><summary>叠加一张天天津贴</summary>
+<label><input type="checkbox" id="useSub">已确认这家店在会场可用津贴</label>
+<div id="subDetail" hidden><p class="hint">填平台本次会给的那张。只勾能与它叠加的红包，未勾时单独比较两种优惠。</p>
+<div id="stacks" class="chipbox"></div>
+<div class="fields"><label>津贴满多少<input inputmode="decimal" id="subMin"></label><label>减多少<input inputmode="decimal" id="subOff"></label><label class="full">津贴按哪笔钱判断<select id="basis" style="width:100%"><option value="">请核实后选择</option><option value="goods">红包后餐品</option><option value="packing">红包后餐品＋打包</option><option value="bill">红包后餐品＋打包＋配送</option></select></label></div></div>
+</details>
+</div>
+<div class="box">
+<div class="spread"><h2>候选小食或饮料</h2><button class="add" id="newExtra">＋ 加一项</button></div>
+<p class="hint">每个组合最多加两件。加购导致店铺优惠、运费或套餐条件变化时，切到「比结算价」。</p><div id="extras"></div>
+</div>
+</section>
+<section id="final" hidden><div class="box">
+<h2>直接用确认订单页的应付</h2>
+<p class="hint">同一家门店或能送到同一地点的门店，保持餐品规格和配送方式一致。填已含各项费用的总额，已选的优惠不用再减。</p>
+<div id="actual"></div><button class="add" id="newActual" style="margin-top:12px">＋ 再比一单</button></div></section>
+<button class="view" id="view">查看结果 ↓</button>
+</main>
+<aside class="side">
+<section class="result" id="result" aria-live="polite"></section>
+<section class="box guide"><h2>麦当劳怎么比</h2>
+<ol><li>美团「我的 → 红包卡券」点「去使用」，搜麦当劳，先看可送的门店。</li>
+<li>比较麦辣鸡腿堡＋中杯饮料的单点和同规格套餐。再从「天天津贴」会场试同一家店。</li>
+<li>加购后多减的钱，要盖过加购价、新增费用和失去的优惠。确认页里再对一次应付。</li></ol>
+</section>
+</aside>
+</div>
+<footer>离线计算 · 不联网，不读取账号，不保存输入。工具不会领券或提交订单。红包、店券和津贴的适用范围以本人账号及当次结算为准。</footer>
+<script>
+'use strict';
+/* Integer cents throughout. No browser, network or storage dependencies. */
+function cents(raw) {
+  const s = String(raw??'').trim();
+  if(!/^(?:0|[1-9][0-9]{0,4})(?:\.[0-9]{1,2})?$/.test(s)) return null;
+  const [j,h=''] = s.split('.');
+  return Number(j)*100 + Number(h.padEnd(2,'0'));
+}
+function money(n) {
+  return (n<0?'−':'')+'¥'+Math.floor(Math.abs(n)/100)+'.'+String(Math.abs(n)%100).padStart(2,'0');
+}
+function quotes(input) {
+  const {base, extras, coupons, subsidy, minOrder}=input;
+  const baskets=[[]];
+  for (let i=0;i<extras.length;i++) {
+    baskets.push([extras[i]]);
+    for (let j=i+(extras[i].repeat?0:1);j<extras.length;j++) baskets.push([extras[i],extras[j]]);
+  }
+  const options=[{name:'不用红包',min:0,off:0,stack:true},...coupons];
+  let raw=null, results=[];
+  for(const added of baskets) {
+    const parts=[base,...added];
+    const add=k=>parts.reduce((s,p)=>s+p[k],0);
+    const goods=add('price'), pack=add('pack'), eligible=add('qual'), ship=base.ship;
+    if(add('start')<minOrder) continue;
+    let best=null;
+    for(const coupon of options) {
+      if(eligible<coupon.min || goods<coupon.off) continue;
+      const net=goods-coupon.off;
+      let disc=0;
+      if(subsidy && coupon.stack) {
+        const basis={goods:net,packing:net+pack,bill:net+pack+ship}[subsidy.basis];
+        if(basis>=subsidy.min && basis>=subsidy.off) disc=subsidy.off;
+      }
+      const total=net+pack+ship-disc;
+      const item={goods,pack,ship,eligible,added,coupon,disc,total};
+      if(!best||total<best.total) best=item;
+    }
+    if(!added.length) raw=best;
+    if(best) results.push(best);
+  }
+  results.sort((a,b)=>a.total-b.total || a.added.length-b.added.length);
+  return {raw,results};
+}
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const formVal=(id)=>$(id).value.trim();
+const fmt=v=>String(v/100);
+const result=$('result');
+let mode='plan',coupons=[],orderCount=0,extraCount=0;
+function el(tag,txt,cls) {
+  const o=document.createElement(tag);
+  if(txt!=null) o.textContent=txt;
+  if(cls) o.className=cls;
+  return o;
+}
+function button(txt,act) {const b=el('button',txt);b.onclick=act;return b}
+function field(box,id,title,placeholder='',isText=false) {
+  const l=el('label',title), f=el('input');f.id=id;
+  if(!isText)f.inputMode='decimal';
+  f.maxLength=isText?40:9;
+  f.placeholder=placeholder;l.append(f);box.append(l);return f;
+}
+function check(box,id,name) {
+  const l=el('label'),c=el('input');
+  c.type='checkbox';c.id=id;l.append(c,document.createTextNode(name));box.append(l);return c;
+}
+function makeCoupon(min,off,checked=false) {
+  let ix=coupons.findIndex(c=>c.min===min&&c.off===off);
+  if(ix<0){
+    ix=coupons.length;
+    const name='满'+fmt(min)+'减'+fmt(off);
+    coupons.push({name,min,off});
+    check($('coupons'),'c'+ix,name);
+    const s=check($('stacks'),'s'+ix,name);
+    s.parentNode.hidden=true;
+  }
+  $('c'+ix).checked=checked;
+  updateStacks();
+}
+function updateStacks(){
+  coupons.forEach((_,i)=>{
+    $('s'+i).parentNode.hidden=!$('c'+i).checked;
+    if(!$('c'+i).checked)$('s'+i).checked=false;
+  });
+}
+function newExtra(){
+  if($('extras').children.length>=8) return;
+  const box=el('div',null,'extra'),id='ex'+(++extraCount);
+  box.id=id;
+  const top=el('div',null,'spread');
+  const rem=button('移除',()=>{box.remove();render()});
+  top.append(el('b','加购项 '+extraCount),rem);box.append(top);
+  const fields=el('div',null,'fields');
+  field(fields,id+'n','名称','例 小食',true);
+  field(fields,id+'p','加购净价','必填');
+  field(fields,id+'q','计入红包门槛','必填');
+  field(fields,id+'b','新增包装费','免收填0');
+  field(fields,id+'t','计入起送','默认同红包门槛');
+  const rep=el('div');rep.style.alignSelf='center';check(rep,id+'r','允许加两份');
+  fields.append(rep);box.append(fields);$('extras').append(box);
+  render();return id;
+}
+function newActual(name=''){
+  if($('actual').children.length>=10) return;
+  const box=el('div',null,'choice'),id='a'+(++orderCount);box.id=id;
+  const top=el('div',null,'spread');
+  top.append(el('b','方案 '+orderCount),button('移除',()=>{box.remove();render()}));box.append(top);
+  const f=el('div',null,'fields');
+  field(f,id+'n','方案','例 同款套餐',true).value=name;
+  field(f,id+'p','确认页应付','含所有费用');
+  box.append(f);$('actual').append(box);render();
+}
+function showMode(tab) {
+  mode=tab;
+  const plan=mode==='plan';
+  $('plan').hidden=!plan;$('final').hidden=plan;
+  $('demo').hidden=!plan||!$('demo').hasAttribute('data-sample');
+  $('planTab').setAttribute('aria-pressed',String(plan));
+  $('finalTab').setAttribute('aria-pressed',String(!plan));
+  $('heading').textContent=plan?'加一件，会少付吗？':'哪一单的应付更低？';
+  $('intro').textContent=plan?'按一份外送餐比较。只勾本店能用的红包，试算含打包和配送的总价。':'只比同样能送到的同规格餐品。两单均已算入优惠和各项费用。';
+  render();
+}
+function addLine(name,value){
+  const row=el('div',null,'line');row.append(el('span',name),el('b',value));result.append(row)
+}
+function show(title,price,lead,body=''){
+  result.replaceChildren(el('h2',title),el('div',price,'price'),el('p',lead,'mainnote'));
+  if(body)result.append(el('p',body));
+}
+function sep(){result.append(el('div',null,'sep'))}
+function amount(id,title,fallback=null){
+  if(formVal(id)===''&&fallback!==null)return fallback;
+  const c=cents(formVal(id));
+  if(c===null)throw Error('请填'+title+'，最多两位小数。');
+  return c;
+}
+function actual(){
+  const all=Array.from($('actual').children);
+  const rows=all.filter(b=>formVal(b.id+'p')!=='').map(b=>({
+    name:formVal(b.id+'n')||('方案 '+b.id.slice(1)),total:amount(b.id+'p','确认页应付')
+  })).sort((a,b)=>a.total-b.total);
+  if(!rows.length) return show('确认页金额','等你填应付','至少两单才有可比结果','只读你填的金额，已用的优惠不会再扣。');
+  const first=rows[0],same=rows.filter(a=>a.total===first.total);
+  show(rows.length===1?'已填一单':'已填应付中的低价',money(first.total),same.map(a=>a.name).join('、'),
+       rows.length===1?'再填一单，就能比较差额。':same.length>1?'同价，按口味或送达时间选。':'比第二低少付'+money(rows[1].total-first.total)+'。');
+  if(rows.length>1){sep();rows.forEach(r=>addLine(r.name,money(r.total)))}
+  if(all.length>rows.length)result.append(el('p','空白的应付没有参与比较。','warn'));
+}
+function nameOf(x){return x.added.length?'加'+x.added.map(a=>a.name).join('＋'):'不加购'}
+function render(){
+  $('subDetail').hidden=!$('useSub').checked;
+  $('newExtra').disabled=$('extras').children.length>=8;
+  $('newActual').disabled=$('actual').children.length>=10;
+  updateStacks();
+  try{
+    if(mode==='final')return actual();
+    const title=$('demo').hidden?'按所填规则估算':'假设算例 · 非门店报价';
+    if(!formVal('food'))return show(title,'先填餐品小计','先算原单，再和加购比。','配送费和打包费未知时不报总价。折后已含红包的金额请用「比结算价」。');
+    const selected=coupons.map((c,i)=>({...c,stack:$('s'+i).checked})).filter((_,i)=>$('c'+i).checked);
+    const price=amount('food','餐品小计'),qual=amount('qual','计入红包门槛的金额');
+    const pack=amount('pack','打包费'),ship=amount('ship','配送费');
+    const fixed=amount('fixed','其他费用',0);
+    const base={price,qual,pack,ship,start:amount('start','起送金额',qual)};
+    const minOrder=amount('minimum','门店起送价',0);
+    const extras=Array.from($('extras').children).map(b=>{
+      const id=b.id, name=formVal(id+'n')||'加购项'+id.slice(2);
+      const q=amount(id+'q',name+'计入红包的金额');
+      return {name,price:amount(id+'p',name+'的净价'),qual:q,pack:amount(id+'b',name+'的新增包装费'),
+        start:amount(id+'t',name+'计入起送的金额',q),repeat:$(id+'r').checked};
+    });
+    let subsidy=null;
+    if($('useSub').checked){
+      subsidy={min:amount('subMin','津贴门槛'),off:amount('subOff','津贴金额'),basis:formVal('basis')};
+      if(!subsidy.off||!subsidy.basis)throw Error('确认津贴面额和门槛计算方式后再比较。');
+    }
+    const {raw,results}=quotes({base,extras,coupons:selected,subsidy,minOrder});
+    if(!results.length)return show(title,'还没到起送价','当前组合均无法起送。','请核对起送口径或增加可选的小食。');
+    const best=results[0],diff=raw?raw.total-best.total:null;
+    const why=!raw?'原单未到起送价。':diff>0?'比不加购少付'+money(diff)+'。':extras.length?'可选加购没有让应付更低。':'加入可选小食后可以比较差价。';
+    show(title,money(best.total+fixed),nameOf(best)+' · '+best.coupon.name+(best.disc?'＋津贴':''),why);
+    sep();
+    addLine('餐品合计',money(best.goods));
+    addLine('打包＋配送',money(best.pack+best.ship));
+    if(fixed)addLine('其他费用',money(fixed));
+    if(best.coupon.off)addLine('红包',money(-best.coupon.off));
+    if(best.disc)addLine('津贴',money(-best.disc));
+    if(raw&&results.length>1)addLine('不加购时',money(raw.total+fixed));
+    if(results.length>1){
+      sep();result.append(el('h2','其他组合'));
+      results.slice(1,4).forEach(x=>addLine(nameOf(x)+' · '+x.coupon.name+(x.disc?'＋津贴':''),money(x.total+fixed)));
+    }
+    const missing=selected.filter(c=>base.qual<c.min).sort((a,b)=>a.min-b.min);
+    if(missing.length){
+      const c=missing[0];result.append(el('p','原单离'+c.name+'还差'+money(c.min-base.qual)+'。达到门槛后还要核对应付。'));
+    }
+    if(!selected.length)result.append(el('p','未勾选红包，结果不含红包折扣。','warn'));
+  }catch(e){show('还缺信息','暂不报价',e.message,'有疑问时直接比较两次结算页应付。')}
+}
+function reset(){
+  document.querySelectorAll('input').forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value=''});
+  document.querySelectorAll('details').forEach(x=>x.open=false);
+  $('basis').value='';$('couponMsg').textContent='';$('demo').hidden=true;$('demo').removeAttribute('data-sample');
+  ['extras','actual','coupons','stacks'].forEach(id=>$(id).replaceChildren());
+  orderCount=extraCount=0;coupons=[];
+  [[25,7],[30,10],[38,14],[48,18],[40,20],[60,30]].forEach(([a,b])=>makeCoupon(a*100,b*100));
+  newActual('单点堡＋饮料');newActual('同规格套餐');showMode('plan');
+}
+$('newC').onclick=()=>{
+  const min=cents(formVal('minC')),off=cents(formVal('offC'));
+  if(min===null||off===null||off===0||coupons.length>=20){$('couponMsg').textContent='请填有效的门槛和减免，最多20种红包。';return}
+  makeCoupon(min,off,true);$('minC').value=$('offC').value='';$('couponMsg').textContent='已勾选这张红包。';render();
+};
+$('try').onclick=()=>{
+  const dirty=['food','qual','pack','ship','minC','offC','minimum','start','fixed','subMin','subOff'].some(i=>formVal(i))||
+     $('extras').children.length||coupons.length!==6||coupons.some((_,i)=>$('c'+i).checked);
+  if(dirty && $('demo').hidden){$('couponMsg').textContent='保留了你的输入。看算例前请先点「清空重算」。';$('couponMsg').scrollIntoView({block:'center'});return}
+  $('demo').hidden=false;$('demo').setAttribute('data-sample','yes');
+  Object.entries({food:'31',qual:'31',pack:'1',ship:'1',subMin:'22',subOff:'4',basis:'goods'}).forEach(([k,v])=>$(k).value=v);
+  ['c0','c1','s0','s1','useSub'].forEach(id=>$(id).checked=true);$('allowance').open=true;render();
+};
+$('same').onclick=()=>{$('qual').value=formVal('food');render()};
+$('reset').onclick=reset;$('view').onclick=()=>result.scrollIntoView({block:'start'});
+$('newExtra').onclick=newExtra;$('newActual').onclick=()=>newActual();
+$('planTab').onclick=()=>showMode('plan');$('finalTab').onclick=()=>showMode('final');
+document.addEventListener('input',render);document.addEventListener('change',render);reset();
+
+</script></body></html>

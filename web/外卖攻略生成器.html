@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>外卖省钱小抄｜领券与凑单攻略</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box}html{color-scheme:light;--ink:#173531;--deep:#123e35;--mint:#def1e9;--rule:#d4ded7;--off:#f5f6f1;--muted:#48655d}body{margin:0;color:var(--ink);background:var(--off);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}input,button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}a{color:#006855;text-decoration:underline;text-underline-offset:3px}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #bc6026;outline-offset:3px}button,select{border-radius:12px;border:1px solid var(--rule);background:white;padding:11px 16px}button{font-weight:650;line-height:1.4}button:hover{background:#e5f2ec}button.main{background:var(--deep);color:white;border-color:var(--deep)}button.main:hover{background:#21594e}button[aria-pressed=true]{background:#e1f4e9;border-color:#7cae99;color:#165041;box-shadow:0 0 0 1px #a2cbb9 inset}h1,h2,h3,p{margin:0}#shell{max-width:1050px;margin:0 auto;padding:0 36px 52px}#mast,.logo,.between,.chipline,.by,.foot,.links,.tabs,.copyrow,.ex,.qbar,.inputline,.badgegroup,.smallbuttons{display:flex;align-items:center}#mast,.between,.by,.foot,.chipline{justify-content:space-between}#mast{border-bottom:1px solid #cfdbd4;padding:20px 0;font-size:13px;gap:12px;color:var(--muted)}.logo{gap:9px;font-size:16px;letter-spacing:.02em;color:var(--ink);font-weight:750}.wordmark{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:#17483f;color:#e1fba8;border-radius:9px}.wordmark svg{width:21px;height:21px}main{display:grid;grid-template-columns:1fr minmax(385px,438px);gap:54px;align-items:start;margin:30px 0 20px}.settings,.result{min-width:0}.settings{padding-top:8px}.overline{font-size:13px;letter-spacing:.07em;color:#32705c;font-weight:680;display:flex;align-items:center;gap:7px}.overline:before{content:'';width:7px;height:7px;border-radius:50%;background:#4c906f}h1{font-size:clamp(30px,4vw,46px);line-height:1.22;letter-spacing:-.045em;margin:9px 0 14px}p.info{font-size:15px;color:var(--muted);line-height:1.82}#ask{display:flex;gap:8px;margin:22px 0 13px}#ask input{flex:1;min-width:0;border:1px solid #bed0c6;border-radius:12px;padding:13px 14px;background:white}#ask button{white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tabs button{text-align:left;padding:12px 14px}button small{display:block;font-size:12px;margin-top:4px;font-weight:470;color:#527064}#hint{font-size:13px;color:var(--muted);margin:12px 0 2px}#hint.warn{color:#913c19;font-weight:600}.copyrow{margin-top:20px;gap:9px;flex-wrap:wrap}.copyrow .main{flex:1}.toast{line-height:1.6;min-height:22px;font-size:13px;margin-top:6px;color:#086250}.textarea{width:100%;display:block;margin:12px 0 3px;border:1px solid #b2cfc2;padding:14px;background:white;font-size:14px;line-height:1.7;color:var(--ink);border-radius:12px;resize:vertical}.hidden,[hidden]{display:none!important}details{border-top:1px solid #cbd9d2;margin-top:16px;padding-top:12px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:10px;font-size:16px;font-weight:670}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-weight:400;font-size:20px}details[open] summary:after{content:'−'}details .inner{padding:6px 0;font-size:14px;line-height:1.7;color:#3a5d54}details p+p{margin-top:7px}.qbar,.smallbuttons{gap:7px;flex-wrap:wrap;margin:11px 0 6px}.qbar button,.smallbuttons button{padding:6px 9px;font-size:13px;border-radius:8px}.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.calcgrid label{display:block;font-size:13px;color:#355247}.calcgrid label.wide{grid-column:1/-1}.calcgrid input,.calcgrid select{display:block;font-size:16px;line-height:1.45;background:#fff;padding:8px 10px;color:#183b32;border:1px solid #b8cfc3;border-radius:9px;width:100%;margin-top:4px;min-width:0}.calcgrid label{min-width:0}.out{background:#e0efe5;color:#164839;padding:13px 15px;border-radius:11px;margin:12px 0}.out b{display:block;font-size:18px;line-height:1.5}.out p{font-size:14px;margin-top:5px}.out.bad{background:#faeada;color:#724320}.method{font-size:13px;color:#546f66}.meta{font-size:13px;color:var(--muted);line-height:1.8;border-top:1px solid var(--rule);padding:13px 0 2px;margin-top:19px}.result{width:100%}.result .by{font-size:12px;color:var(--muted);margin-bottom:9px}.by b{font-size:13px}.card{--ac:#146652;--pale:#e8f5ed;--dark:#10493c;--pop:#e0ff9f;--text:#163c32;--tint:#fffcf5;font-size:16px;display:flex;flex-direction:column;width:100%;background:#fffefa;border-radius:21px;overflow:hidden;box-shadow:0 11px 37px rgba(9,46,38,.07),0 0 0 1px #dbe4de;color:var(--text)}.card.kfc{--ac:#aa4a2e;--dark:#782d25;--pale:#fff0e4;--pop:#ffd7a8;--text:#452723}.card.big{--ac:#3f5591;--dark:#223a68;--pale:#ecf1fc;--pop:#c7e3ff;--text:#1a3050}.card.mix{--ac:#7f5118;--dark:#55401e;--pale:#fbefd7;--pop:#ffe396;--text:#47351b}.caph{padding:19px 22px 20px;color:white;background:var(--dark);position:relative}.chipline{font-size:12px;letter-spacing:.025em;font-weight:580;color:#ffffffdf}.chipline .num{font-variant-numeric:tabular-nums;color:var(--pop);font-weight:670}.bighead{padding-top:16px;display:flex;align-items:center;gap:12px;justify-content:space-between}.bighead h2{font-size:30px;font-weight:790;line-height:1.18;letter-spacing:-.035em}.bighead p{color:var(--pop);font-size:17px;font-weight:620;margin-top:6px}.bighead svg{flex:none;width:58px;height:58px;color:var(--pop)}.middle{padding:17px 22px 15px;flex:1;display:flex;flex-direction:column}.step{display:grid;grid-template-columns:24px 1fr;align-items:start;column-gap:10px}.step+.step{border-top:1px dashed #d7ddd8;padding-top:12px;margin-top:12px}.idx{background:var(--pale);color:var(--ac);border-radius:7px;text-align:center;line-height:23px;font-size:13px;font-weight:770;height:23px;position:relative;top:1px}.step h3,.callout h3{font-weight:730;font-size:16.5px;line-height:1.45}.step p,.callout p{color:#324b43;font-size:14.5px;line-height:1.66;margin-top:4px;text-wrap:pretty;overflow-wrap:break-word}.callout{background:var(--pale);border-radius:14px;padding:12px 15px;margin-top:15px}.callout h3{color:var(--ac);font-size:15.5px}.callout p{font-size:14px;line-height:1.66}.endcap{padding-top:13px;margin-top:auto}.links{flex-wrap:wrap;gap:6px}.links a{font-size:13px;line-height:1.4;font-weight:650;display:inline-flex;align-items:center;gap:3px;padding:6px 10px;border:1px solid #c5d6ce;border-radius:8px;text-decoration:none;color:var(--dark);white-space:nowrap}.links a:after{content:'↗';font-size:12px}.links a:hover{background:var(--pale)}.foot{font-size:11.8px;margin-top:12px;color:#576e66;gap:8px;line-height:1.5}.stamp{white-space:nowrap}.smallnote{font-size:12.5px;line-height:1.65;color:#536e65;margin-top:12px}.printguide{display:none}.refs{line-height:2}.refs a{display:inline-block;font-size:13px;margin-right:12px}.tip{font-size:13px;color:#547165}.icon-N{font-size:13px}.tools{margin-top:5px}
+@media(max-width:890px){#shell{padding:0 24px 36px}main{gap:28px;grid-template-columns:minmax(0,1fr) minmax(345px,410px)}.tabs button{padding:10px}.tabs small{font-size:11px}.copyrow button{font-size:15px;padding:11px}.caph,.middle{padding-left:18px;padding-right:18px}.bighead h2{font-size:28px}}
+@media(max-width:750px){#shell{padding:0 16px 26px;max-width:525px}main{display:flex;flex-direction:column;gap:16px;margin-top:17px}#mast{padding:14px 0;font-size:12px}h1{font-size:31px;margin:5px 0 7px}.logo{font-size:15px}.settings,.result,.tools{width:100%}.settings{padding-top:0}.settings .overline{display:none}p.info{font-size:14px;line-height:1.6}#ask{margin:14px 0 10px}.tabs{display:flex;gap:5px;justify-content:space-between}.tabs button{font-size:14px;text-align:center;flex:auto;padding:10px 5px;border-radius:10px}.tabs small{display:none}.copyrow{margin-top:10px}.toast:empty{display:none}#hint{margin-top:9px;font-size:12px}.result .by{display:none}.bighead{padding-top:13px}.step p{font-size:15px}.card{border-radius:16px}.tools{order:3}.meta{font-size:12px}.bighead h2{font-size:29px}.smallnote{margin-top:10px}.caph{padding:16px 19px 18px}.middle{padding:17px 18px}.result{order:2}.settings{order:1}.copyrow .main{font-size:16px}.textarea{font-size:16px}}
+@media(max-width:370px){#shell{padding:0 11px 20px}.tabs button{font-size:13px}h1{font-size:28px}.caph,.middle{padding-left:14px;padding-right:14px}.step{column-gap:7px;grid-template-columns:21px 1fr}.bighead svg{width:46px;height:46px}.bighead h2{font-size:25px}.bighead p{font-size:15px}.step p,.callout p{font-size:14px}#ask button{font-size:14px;padding-inline:11px}.chipline{font-size:11px}.foot{font-size:11px}}
+@page{size:420px 764px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fffefa}#shell{display:none}.printguide{display:block}.printguide .card{width:420px;height:764px;border-radius:0;box-shadow:none;break-after:page;break-inside:avoid}.printguide .card:last-child{break-after:auto}.printguide .bighead h2{font-size:30px}.printguide .bighead svg{width:59px;height:59px}.printguide .step p{font-size:15px;line-height:1.66}.printguide .middle{padding:21px 22px 16px}.printguide .caph{padding:20px 22px}.printguide .step+.step{padding-top:14px;margin-top:14px}.printguide .callout{padding:13px 15px;margin-top:16px}.printguide .foot{font-size:11.8px}.printguide .links a{font-size:12.8px;padding:6px 8px}.printguide .links{gap:6px}.printguide .bighead{padding-top:16px}}
+.col{min-width:0}button:disabled{opacity:.5;cursor:default}#preview .placeholder{border:1px dashed #acbdb4;padding:25px;background:#fff;border-radius:15px;font-size:15px;line-height:1.85}.placeholder h3{margin-bottom:8px}#shell .result{position:sticky;top:18px}@media(max-width:750px){.col{display:contents}#shell .result{position:static}.tools{margin-top:0}}</style></head><body><div id="shell"><header id="mast"><div class="logo"><span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/><path d="M9 5v14" stroke-dasharray="2 3"/><path d="m13 12 1.5 1.5 3.2-3.5"/></svg></span>外卖省钱小抄</div><div>资料核对日　2026.12.29</div></header>
+<main><div class="col">
+<section class="settings">
+<div class="overline">领券 · 选餐 · 算价</div><h1>想吃什么，先看看券</h1><p class="info">选一条攻略，复制到微信。群友用自己的账号领券下单。</p>
+<form id="ask"><input aria-label="输入想吃的品牌或券面" placeholder="想吃麦当劳，或者找60减30" id="query" maxlength="100" autocomplete="off" value="今天想吃麦当劳"><button class="main" type="submit">看攻略</button></form>
+<div class="tabs" role="group" aria-label="常用攻略"><button type="button" data-key="mac">麦当劳<small>两件套和外送</small></button><button type="button" data-key="kfc">肯德基<small>外卖券和套餐</small></button><button type="button" data-key="big">大额券<small>40减20、60减30</small></button><button type="button" data-key="mix">算凑单<small>换大券能省多少</small></button></div>
+<p id="hint" aria-live="polite"></p><div class="copyrow"><button class="main" id="copy" type="button">复制群消息和链接</button><button id="plain" type="button" aria-controls="msg" aria-expanded="false">看原文</button></div>
+<p class="toast" id="toast" role="status"></p><textarea id="msg" hidden class="textarea" rows="10" aria-label="群消息正文" readonly></textarea></section>
+<div class="tools">
+<details id="calc"><summary>填上价格，算最省的凑法</summary>
+<div class="inner"><p>只比较两张互斥的券。假设其他优惠和费用不变，加购价格全额计入新券门槛。</p>
+<div class="qbar"><button type="button" id="ex40">试算40减20</button><button type="button" id="ex60">试算60减30</button></div>
+<div class="calcgrid">
+<label>目标券<select id="voucher"><option value="40">满40减20</option><option value="60">满60减30</option></select></label>
+<label>计入门槛的金额（元）<input id="base" value="36" inputmode="decimal" maxlength="8"></label>
+<label>会失去的原券（元）<input id="loss" value="12" inputmode="decimal" maxlength="7"></label>
+<label>当前含费应付（元）<input id="pay" value="27" inputmode="decimal" maxlength="8"></label>
+<label class="wide">可加购单品的价格（元，用空格或逗号分隔）<input id="adds" inputmode="text" value="2 3 5 9" maxlength="125" placeholder="例如 3 5 7"></label>
+</div><div class="out" id="choice" aria-live="polite"></div>
+<div class="method">每个价格代表一份，可填相同的价格。最多12份，优先少花钱，同价时少加购。若活动按实付算门槛、叠券规则变化或增加包装费，请直接比两次结算合计。</div></div></details>
+<details id="refs"><summary>活动出处和有效期</summary><div class="inner"><p id="validity"></p><p>美团津贴只限活动页外送，部分地区和账号可见。京东的站内指南由AI整理，场次和门槛以本人活动页为准。品牌自有券和平台券分渠道比较。</p><div class="refs" id="sourceList"></div></div></details>
+<p class="meta">本地生成文字，不联网查询个人券包，也不会自动发送。打开来源链接时才会访问相应网站。计算器里填的金额不会写入群消息。</p>
+</div></div><section class="result" aria-label="当前攻略"><div class="by"><b>群友看到的步骤</b><span>点击卡片下方链接打开原页</span></div><div id="preview"></div><div class="smallnote" id="extra"></div></section>
+</main></div><div id="print" class="printguide"></div>
+<script>
+const U={"mcdF":"https://www.mcdonalds.com.cn/page/latest-benefits","kfcB":"https://login.kfc.com.cn/CRM/superapp_wechat/cardbag.html","kfcApp":"https://apps.apple.com/cn/app/id587238847","city":"https://ec.sww.sh.gov.cn/shyw/2156.htm","mcdRetail":"https://www.mcdonalds.com.cn/news/20261221-VALUE/","mcdBurger":"https://www.mcdonalds.com.cn/news/20261214-Burger-2pcs/","mcdOrder":"https://mcd.cn/","kfcAppcn":"https://www.kfc.com.cn/app/index.html","jg":"https://pro.m.jd.com/mall/active/2BGmkjr2mbi81R4ozsAR1ragZcyh/index.html","jp":"https://pro.m.jd.com/mall/active/2aicp3xPNbmd35C517GyxYjiKN7x/index.html","jv":"https://pro.m.jd.com/mall/active/3F8kKo9k4wKvmQgtJJBzzr1JjdLH/index.html","mt":"https://source.meituan.com/food-delivery/tiantian-jintie-fanxian","jd":"https://dir.jd.com/guide/jd-geo-guide-you-hui-huo-dong-zen-me-yong","tb":"https://apps.apple.com/cn/app/id507161324"};
+const asOf='2026-12-29',end='2026-12-31';
+const isoDay=()=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(t=>parts.find(x=>x.type===t).value).join('-')};
+const pretty=d=>d.slice(0,4)+'年'+(+d.slice(5,7))+'月'+(+d.slice(8))+'日';
+const md=d=>(+d.slice(5,7))+'月'+(+d.slice(8))+'日';
+const products={'2026-12-29':'麦辣鸡腿堡','2026-12-30':'板烧鸡腿堡','2026-12-31':'不素之霸'};
+function makeGuide(type,day=isoDay(),bigChoice='all'){
+ const item=products[day],active=day>=asOf&&day<=end, price=({'2026-12-29':'14.9','2026-12-30':'15.9','2026-12-31':'17.9'})[day];
+ const mgo=active?'美团搜「天天津贴」→ 领津贴 → 留在会场搜':'在美团外卖搜';
+
+ const amt=(bigChoice==='40'?'满40减20':bigChoice==='60'?'满60减30':'满40减20、满60减30');
+ const box=(title,chip,head,sub,steps,note,urls,blurb)=>({type,title,chip,head,sub,steps,note,urls,blurb,day,active});
+ if(type==='mac')return box('麦当劳怎么点','想吃麦当劳',item?item+'两件套 · '+price+'元':'先查外送券','先看同一份餐送到手多少钱，能自取再看自取价。',[
+ ['先查麦当劳会员券',item?'麦当劳App或小程序 →「超牛1+1」免费领 → 麦当劳钱包。打开当日券，选“送到家”，核对门店、可选饮料和含费总价。':'打开麦当劳App或小程序 → 我的 → 麦当劳钱包。筛选能在目标门店使用的券，选麦乐送时再确认外送可用。'],
+ ['外送再比一次美团',mgo+'麦当劳。'+(active?'选同一门店，核对红包和津贴各减多少。津贴限会场外送，按实付金额看是否达标。':'选同一家店，把包装、配送都算进去。')],
+ ['想加薯条，先比两种点法','一边选堡＋饮料再单加薯条，另一边选同规格三件套。两边都算上打包和配送，选结算合计更低的。']
+ ],item?['12月29日至31日可用的汉堡','29日麦辣14.9元，30日板烧15.9元，31日不素之霸17.9元。外送和打包另计。限参与店，每天限用一张，不叠加。']:['同样取餐方式再比较','自取专享券不算进外送报价。门店未参加就跳过该券。'],
+ item?[['官方价目和规则','mcdBurger'],['麦乐送点餐','mcdOrder'],['津贴规则','mt']]:[['最新优惠','mcdF'],['麦乐送点餐','mcdOrder']],
+ [item?'① 今天'+item+'＋饮料，官方活动价'+price+'元，打包和外送另计。麦当劳App或小程序 →「超牛1+1」免费领 → 麦当劳钱包 → 看当日券，选“送到家”。限参与店，当天限用一张，不叠加。':'① 麦当劳App或小程序 → 我的 → 麦当劳钱包，先看附近门店能否用券外送。',
+ '② '+mgo+'麦当劳，选同一门店。'+(active?'结算时看红包和津贴有没有一起减。没入口就跳过。':'看含包装配送的合计。'),
+ '③ 想吃薯条，比“两件套单加薯条”和“同规格三件套”，看含配送、打包的合计。']);
+ if(type==='kfc')return box('肯德基怎么点','想吃肯德基','先找能外送的券','同一张卡包里可能有堂食券和外卖券，先分开看。',[
+ ['在肯德基App领红包','看「爆红包」能领什么，再去「超省专区」搜鸡腿堡套餐。红包能不能和特价一起用，看结算时是否都减了。'],
+ ['从卡包直接进外送','我的卡包 → 外卖 → 卡券详情 → 去外送点餐。选好地址后核对适用餐厅。链接打不开，就从App进卡包。'],
+ ['用同一份餐再比平台',mgo+'肯德基。'+(active?'看店铺券、平台红包和津贴各抵了多少。':'看店铺券、平台红包实际抵扣。')+'没合适的券，就去淘宝闪购搜同一分店。']
+ ],['一人份怎么选','例如想吃鸡腿堡、两只鸡翅和饮料。把“堡饮两件套＋两翅”与“含同样三样的套餐”比含费总价。只想吃堡和饮料就别多加翅。'],
+ [['肯德基卡包','kfcB'],['官方App','kfcAppcn'],...(active?[['津贴规则','mt']]:[['闪购App','tb']])],
+ ['① 肯德基App →「爆红包」看能领什么，再查「超省专区」。我的卡包 → 外卖 → 卡券详情 → 去外送点餐。没看到可用券就看下一条。','② '+mgo+'肯德基。'+(active?'核对店铺券、红包、津贴实际抵扣。':'看店铺券和红包抵扣。')+'也可去淘宝闪购搜同一分店。','③ 想吃鸡腿堡＋两翅＋饮料？比“堡饮套餐加两翅”和“含三样的套餐”，算上包装配送再选。']);
+ if(type==='big')return box('先领大券再选店','想找大额券',bigChoice==='all'?'40减20 / 60减30':amt,'各自用自己的账号查。有些是会员券，有些只在店内减。',[
+ ['已有京东PLUS',active?'京东搜「外卖115」→ PLUS外卖补贴券。看有没有'+amt+'。没看到就跳过，别为一张未确认的券开会员。':'看PLUS外卖权益专区实际发放的面额。没有合适的券就跳过。'],
+ ['没开PLUS，试试整点金券',active?'京东搜「外卖金券111」看整点场次。站内指南列出8至23点整点抢20元金券。也可进“秒送”看店铺满减，满60减30可能只限该店。':'进京东秒送查当期金券、今日特价和店内满减。活动时段与门槛以页面为准。'],
+ ['去美团查半价券','搜「半价神券」或「半价周末」，没看到就搜「神会员」看免费券。确认适用外卖，再从“我的 → 红包卡券 → 去使用”选店。']
+ ],['怎么选更省','如果本来点40元，减20后付20元。硬凑到60元再减30，反而付30元。本来就要点这么多，再考虑用大券。'],
+ [['整点金券','jg'],['PLUS专区','jp'],['京东说明','jd'],['美团搜法','city']],
+ [(active?'① 已有京东PLUS，搜「外卖115」看有没有'+amt+'。没开会员就搜「外卖金券111」，站内指南写8至23点整点抢20元，具体看本场。':'① 看京东秒送当前金券或已有PLUS的外卖补贴券，面额和门槛以本人页面为准。'),
+ '② 美团搜「半价神券」或「半价周末」，没看到就搜「神会员」看免费券。确认外卖可用后从“红包卡券 → 去使用”选店。京东秒送店内满60减30可能只限该店。',bigChoice==='60'?'③ 举例，已有满40减20，原单53元付33元。加9元换满60减30后付32元，只省1元。两券互斥、其他费用相同。':'③ 若两券互斥、费用相同，40元减20付20元，为了减30凑到60却要付30元。别只比券面。']);
+ if(type==='mix')return box('凑单怎么算','想算凑单','先算换券多减多少','以下均为算账例子。两张券互斥，其他优惠与费用不变。',[
+ ['满40减20，还差4元','原本36元减12，付24元。加5元凑到41元，换券后付21元。多减8元、只多买5元，净省3元。'],
+ ['满60减30，还差7元','原本53元能减20，付33元。加9元凑到62元，换券后付32元，净省1元。加11元则付34元，反而贵1元。'],
+ ['凑之前先确认能计入门槛','看券面写的是商品金额还是实付金额。选确实能吃、计入门槛的配菜。新包装费、配送变化、失去的折扣都要算。']
+ ],['同一份外卖，只看这两个数','原单应付减去凑单后应付，结果大于0才省钱。已抵扣的红包、津贴和配送减免都别再减一次。'],
+ [...(active?[['美团津贴门槛','mt']]:[]),['京东活动说明','jd']],
+ ['先算换券多减多少，再看加购花多少。以下假设两张券互斥、包装配送等不变。','① 36元用原券减12元，付24元。加5元到41元，换满40减20后付21元，省3元。','② 53元减20付33元。加9元到62元，换满60减30后付32元，只省1元。加11元反而多花1元。','③ 看券面门槛和提交前含费合计。别把已抵扣的钱再减一次。']);
+ throw new Error('未支持的选项');
+}
+const $=s=>document.getElementById(s);
+const order=['mac','kfc','big','mix'];
+const mapQ={mac:'今天想吃麦当劳',kfc:'今天想吃肯德基',big:'有没有40减20或60减30',mix:'怎么凑单最省钱'};
+const drawings={
+ mac:'<path d="M11 31c0-12 10-20 25-20s25 8 25 20Z M10 40c6-8 11 7 17 0s10 7 17 0 11 7 18-1M11 49h50c0 8-4 12-10 12H21c-6 0-10-4-10-12ZM22 24l2-1m11-5 2 1m10 4 2 1"/>',
+ kfc:'<path d="m17 28-3-12 7-2 4 14m1-1 1-18 7 1-1 18m4 0 3-16 7 2-3 14m3 0 7-12 6 3-6 11M13 27q23 11 46 0l-5 34H18Z"/><path d="m28 43 8 6 9-8"/>',
+ big:'<path d="M7 22h58v10a7 7 0 0 0 0 14v11H7V46a7 7 0 0 0 0-14Z"/><path d="M47 24v31" stroke-dasharray="3 5"/><path d="m20 46 13-14"/><circle cx="20" cy="32" r="2.5"/><circle cx="33" cy="46" r="2.5"/><path d="m32 6 1 6m-15-2 4 5m24-6-4 6"/>',
+ mix:'<rect x="13" y="6" width="46" height="60" rx="7"/><rect x="21" y="14" width="30" height="13" rx="2"/><path d="M21 39h10m-5-5v10m14-5h10M22 50l8 8m0-8-8 8m18-7h10m-10 6h10"/>'};
+function arrowIcon(type){return '<svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+drawings[type]+'</svg>'}
+function portal(title,key){return '<a target="_blank" rel="noopener noreferrer" href="'+U[key]+'">'+title+'</a>'}
+function gcard(g,idx){
+ const dateCaption=g.active?pretty(g.day):'常用入口 · 活动待复核';
+ const foot=g.type==='big'?'场次、面额和资格看本人页面':g.type==='mix'?'例价仅用于解释凑单算法':g.active?'本期津贴至12月31日，部分账号可见':'按门店和个人券面核对';
+ return '<article class="card '+g.type+'"><header class="caph"><div class="chipline"><span>外卖省钱小抄　/　'+dateCaption+'</span><span class="num">0'+idx+'　/　04</span></div><div class="bighead"><div><h2>'+g.title+'</h2><p>'+g.head+'</p></div>'+arrowIcon(g.type)+'</div></header><div class="middle">'+g.steps.map(([h,p],i)=>'<div class="step"><span class="idx">'+(i+1)+'</span><div><h3>'+h+'</h3><p>'+p+'</p></div></div>').join('')+'<div class="callout"><h3>'+g.note[0]+'</h3><p>'+g.note[1]+'</p></div><div class="endcap"><div class="links">'+g.urls.map(([title,k])=>portal(title,k)).join('')+'</div><div class="foot"><span>'+foot+'</span><span class="stamp">点上方链接</span></div></div></div></article>';
+}
+function plainText(g){
+ const urls=g.urls.filter(([label,key])=>!['city','jd','kfcAppcn'].includes(key)||g.type==='mix'&&!g.active);
+ const title='【'+g.title+'｜'+(g.active?pretty(g.day):'常用入口，活动待复核')+'】';
+ const caution=g.type==='mix'?'':(g.type==='big'?'场次、门槛和库存看本人页面。':(g.active?'美团天天津贴本期至12月31日，部分账号可见，按实付门槛抵扣。':'有效期和门店看本人券面。'));
+ return [title,...g.blurb,caution,'',...urls.map(([title,key])=>title+'\n'+U[key])].filter(s=>s||s==='').join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function parseQ(value){
+ const v=value.normalize("NFKC").toLowerCase().replace(/\s+/g,'');
+ const mc=/(麦当劳|金拱门|麦辣鸡腿堡|麦乐送|麦麦|板烧|巨无霸|麦门|麦香鸡|麦记|mcdonald|mcd|m记|不素之霸)/i.test(v),kf=/(肯德基|肯德鸡|肯记|肯爷爷|kfc|吮指原味鸡|疯狂星期四|k记)/i.test(v);
+ const f=/40(?:满|减|[-－—–/])?20/.test(v),s=/60(?:满|减|[-－—–/])?30/.test(v);
+ const explicit=v.match(/(?:(20\d{2})[年./-])?(\d{1,2})[月./](\d{1,2})(?:日|号)?/);
+ if(/明天|昨天|后天|下周|本周末|下个月|上周/.test(v)||(explicit&&(+explicit[2]<=12&&+explicit[3]<=31)&&[(explicit[1]||isoDay().slice(0,4)),explicit[2].padStart(2,'0'),explicit[3].padStart(2,'0')].join('-')!==isoDay()))return ['future'];
+ if(/不想吃|别推荐|不吃|不要吃|不想点|不是要/.test(v))return ['unknown'];
+ if(/凑单|凑满|补差|换券|怎么凑|加购划算/.test(v))return ['mix',s?'60':'40'];
+ if(mc&&kf)return ['both'];
+ if(mc||kf)return [mc?'mac':'kfc',f&&!s?'40':s&&!f?'60':'all'];
+ if(f||s||/大额|大券|半价神券|半价周末|整点金券|外卖金券|京东外卖券|美团红包|外卖券|美团券|大红包|大面额|今天领券/.test(v))return ['big',f&&!s?'40':s&&!f?'60':'all'];
+ return ['unknown'];
+}
+let current=null;
+function render(type,tier='all'){
+ const valid=order.includes(type), today=isoDay();
+ $('toast').textContent='';$('plain').setAttribute('aria-expanded','false');$('msg').hidden=true;$('plain').textContent='看原文';$('copy').disabled=$('plain').disabled=!valid;
+ document.querySelectorAll('[data-key]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.key===type)));
+ $('hint').className=valid?'':'warn';
+ if(!valid){
+ current=null;$('msg').value='';$('extra').textContent='';
+ const t=type==='both'?'两家都想看？请分别选麦当劳和肯德基。':type==='future'?'这里生成当天的攻略，其他日期请重新核实。':'还没有这条攻略的可靠资料。';
+ $('hint').textContent=t;$('preview').innerHTML='<div class="placeholder"><h3>'+t+'</h3>已收录麦当劳、肯德基、两档大额券和凑单示例。选上方任意一项继续，未核对的品牌不会套用其他店的优惠。</div>';return
+ }
+ const g=makeGuide(type,today,tier);current={type,tier,day:today};
+ $('preview').innerHTML=gcard(g,order.indexOf(type)+1);$('msg').value=plainText(g);
+ $('hint').textContent=g.active?(type==='mix'?'示例价格可改，计算不会发给别人。':((tier!=='all'&&type!=='big')?'当前显示品牌路线。找指定大券请切换到“大额券”。':'按北京时间'+md(today)+'生成，复制后可直接粘贴到微信。')):'本期活动已过或未核实，仅给通用路径。';
+ $('extra').textContent=g.sub+(g.active&&type!=='big'&&type!=='mix'?' 天天津贴看实付门槛，限会场外送。':'');
+ if(type==='mix'){$('calc').open=true;example(tier==='60'?60:40)}
+}
+function select(type){$('query').value=mapQ[type];render(type)}
+function showOriginal(show){$('msg').hidden=!show;$('plain').setAttribute('aria-expanded',String(show));$('plain').textContent=show?'收起原文':'看原文'}
+async function copyNow(){
+ if(!current)return;
+ if(current.day!==isoDay()){render(current.type,current.tier);$('toast').textContent='日期已变更，先核对新内容再复制。';return}
+ const value=$('msg').value;let ok=false;
+ try{await navigator.clipboard.writeText(value);ok=true}catch(e){showOriginal(true);$('msg').focus();$('msg').select();try{ok=document.execCommand('copy')}catch(_){}}
+ $('toast').textContent=ok?'已复制文字和链接。粘贴到微信群即可。':'已选中原文，请长按或用系统复制键复制。'
+}
+function money(text){
+ const v=String(text).normalize('NFKC').trim();
+ if(!/^(?:0|[1-9]\d{0,3})(?:\.\d{1,2})?$/.test(v))return null;
+ const [x,y='']=v.split('.');return Number(x)*100+Number(y.padEnd(2,'0'))
+}
+const yen=n=>(n/100).toFixed(2).replace(/\.00$/,'')+'元';
+function solve(input){
+ const v=Number(input.voucher), base=money(input.base),pay=money(input.pay),loss=money(input.loss);
+ const fail=error=>({error});
+ if(![40,60].includes(v)||[base,pay,loss].includes(null))return fail('金额请填0至9999.99之间的数，最多两位小数。');
+ if(loss>base)return fail('原券抵扣额大于计入门槛的金额，请检查是否把两种计算口径混在一起。');
+ const raw=String(input.adds).normalize('NFKC').trim();
+ const values=raw?raw.split(/[\s,、]+/).map(money):[];
+ if(values.length>12||values.some(n=>n===null||n<=0))return fail('最多填12个正数，请用空格或逗号隔开。');
+ const threshold=v*100, saving=threshold/2, need=Math.max(0,threshold-base);
+ let best=null;
+ for(let m=0;m<2**values.length;m++){
+   let sum=0;const items=[];
+   for(let i=0;i<values.length;i++)if(m & (1<<i)){sum+=values[i];items.push(values[i])}
+   if(sum<need)continue;
+   if(best===null||sum<best.sum||(sum===best.sum&&items.length<best.items.length))best={sum,items}
+ }
+ if(!best)return {flag:'short',need,pay};
+ const next=pay+loss+best.sum-saving;
+ if(next<0)return fail('这些金额算出的应付为负，请改用结算页核对。');
+ return {flag:'ok',need,now:pay,amount:best.sum,items:best.items,next,net:pay-next,increment:saving-loss};
+}
+function showCalc(){
+ const o=solve(Object.fromEntries(['voucher','base','pay','loss','adds'].map(k=>[k,$(k).value])));
+ const el=$('choice');el.className='out'+(o.error||o.flag==='short'||o.net<=0?' bad':'');
+ if(o.error){el.textContent=o.error;return}
+ if(o.flag==='short'){el.textContent='还差'+yen(o.need)+'达到门槛。填入的配菜全加上也不够，先保留原单。';return}
+ const add=o.items.length?'选择'+o.items.map(yen).join('＋')+'，加购共'+yen(o.amount):'不用加购，原单已达门槛';
+ const title=o.net>0?'换券预计省'+yen(o.net):o.net===0?'两种价格相同，保留原单即可':'保留原单，换券会多花'+yen(-o.net);
+ el.innerHTML='<b>'+title+'</b><p>'+add+'。原单应付'+yen(o.now)+'，换券后预计付'+yen(o.next)+'。</p>'+(o.net>0?'<p>新增的包装费等若达到'+yen(o.net)+'，就不再省钱。</p>':'');
+}
+function example(v){
+ const sample=v===60?{voucher:60,base:53,loss:20,pay:33,adds:'9 11'}:{voucher:40,base:36,loss:12,pay:24,adds:'2 3 5 9'};
+ for(const [k,a] of Object.entries(sample))$(k).value=a;showCalc()
+}
+function paintPrint(date){$('print').innerHTML=order.map((t,i)=>gcard(makeGuide(t,date),i+1)).join('')}
+$('ask').addEventListener('submit',e=>{e.preventDefault();render(...parseQ($('query').value))});
+$('query').addEventListener('input',()=>{$('copy').disabled=true;$('plain').disabled=true;showOriginal(false);$('hint').textContent='按回车或点“看攻略”更新内容。';$('toast').textContent=''});
+document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>{select(el.dataset.key);if(el.dataset.key==='mix' && window.innerWidth<=750)$('calc').scrollIntoView({block:'start'})}));
+$('plain').addEventListener('click',()=>showOriginal($('msg').hidden));$('copy').addEventListener('click',copyNow);
+$('ex40').onclick=()=>example(40);$('ex60').onclick=()=>example(60);
+for(const id of ['base','voucher','pay','loss','adds'])$(id).addEventListener('input',showCalc);
+$('sourceList').innerHTML=[['麦当劳两件套活动','mcdRetail'],['麦当劳价格日历','mcdBurger'],['肯德基卡包','kfcB'],['肯德基App功能','kfcApp'],['美团津贴规则','mt'],['美团周末搜法','city'],['京东外卖指南','jd'],['淘宝闪购介绍','tb']].map(x=>portal(...x)).join(' ');
+$('validity').textContent='本期攻略按2026年12月29日至31日整理。日期按北京时间判断，超过核对窗口会改为常用入口，不再给出本期券面和场次。';
+example(40);select('mac');paintPrint(isoDay());
+window.addEventListener('beforeprint',()=>paintPrint(isoDay()));
+function recheckDate(){if(current && !$('copy').disabled && current.day!==isoDay()){render(current.type,current.tier);$('toast').textContent='已按北京时间刷新日期，请核对内容。'}}
+window.addEventListener('pageshow',recheckDate);window.addEventListener('focus',recheckDate);document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheckDate()});
+</script></body></html>

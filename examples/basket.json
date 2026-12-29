@@ -1,0 +1,16 @@
+{
+  "base": {
+    "name": "汉堡和饮料",
+    "amount": "35.00",
+    "eligible": "35.00",
+    "packing": "1.00",
+    "delivery": "2.00"
+  },
+  "coupons": [
+    {"name": "满30减10", "min": 30, "off": 10},
+    {"name": "满38减18", "min": 38, "off": 18}
+  ],
+  "extras": [
+    {"name": "配餐", "amount": 3, "eligible": 3, "packing": 0}
+  ]
+}

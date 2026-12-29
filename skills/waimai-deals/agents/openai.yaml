@@ -1,0 +1,4 @@
+interface:
+  display_name: "外卖优惠现查"
+  short_description: "按品牌或大额券实时核对活动、比含费价格，生成能直接转发的外卖攻略"
+  default_prompt: "用$waimai-deals按我这次想吃的餐品或想领的券，实时查优惠并写一条能转发的攻略。"
