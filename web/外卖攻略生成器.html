@@ -1,34 +1,1441 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>外卖省钱小抄｜领券与凑单攻略</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><style>*{box-sizing:border-box}html{color-scheme:light;--ink:#173531;--deep:#123e35;--mint:#def1e9;--rule:#d4ded7;--off:#f5f6f1;--muted:#48655d}body{margin:0;color:var(--ink);background:var(--off);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}input,button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}a{color:#006855;text-decoration:underline;text-underline-offset:3px}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #bc6026;outline-offset:3px}button,select{border-radius:12px;border:1px solid var(--rule);background:white;padding:11px 16px}button{font-weight:650;line-height:1.4}button:hover{background:#e5f2ec}button.main{background:var(--deep);color:white;border-color:var(--deep)}button.main:hover{background:#21594e}button[aria-pressed=true]{background:#e1f4e9;border-color:#7cae99;color:#165041;box-shadow:0 0 0 1px #a2cbb9 inset}h1,h2,h3,p{margin:0}#shell{max-width:1050px;margin:0 auto;padding:0 36px 52px}#mast,.logo,.between,.chipline,.by,.foot,.links,.tabs,.copyrow,.ex,.qbar,.inputline,.badgegroup,.smallbuttons{display:flex;align-items:center}#mast,.between,.by,.foot,.chipline{justify-content:space-between}#mast{border-bottom:1px solid #cfdbd4;padding:20px 0;font-size:13px;gap:12px;color:var(--muted)}.logo{gap:9px;font-size:16px;letter-spacing:.02em;color:var(--ink);font-weight:750}.wordmark{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:#17483f;color:#e1fba8;border-radius:9px}.wordmark svg{width:21px;height:21px}main{display:grid;grid-template-columns:1fr minmax(385px,438px);gap:54px;align-items:start;margin:30px 0 20px}.settings,.result{min-width:0}.settings{padding-top:8px}.overline{font-size:13px;letter-spacing:.07em;color:#32705c;font-weight:680;display:flex;align-items:center;gap:7px}.overline:before{content:'';width:7px;height:7px;border-radius:50%;background:#4c906f}h1{font-size:clamp(30px,4vw,46px);line-height:1.22;letter-spacing:-.045em;margin:9px 0 14px}p.info{font-size:15px;color:var(--muted);line-height:1.82}#ask{display:flex;gap:8px;margin:22px 0 13px}#ask input{flex:1;min-width:0;border:1px solid #bed0c6;border-radius:12px;padding:13px 14px;background:white}#ask button{white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tabs button{text-align:left;padding:12px 14px}button small{display:block;font-size:12px;margin-top:4px;font-weight:470;color:#527064}#hint{font-size:13px;color:var(--muted);margin:12px 0 2px}#hint.warn{color:#913c19;font-weight:600}.copyrow{margin-top:20px;gap:9px;flex-wrap:wrap}.copyrow .main{flex:1}.toast{line-height:1.6;min-height:22px;font-size:13px;margin-top:6px;color:#086250}.textarea{width:100%;display:block;margin:12px 0 3px;border:1px solid #b2cfc2;padding:14px;background:white;font-size:14px;line-height:1.7;color:var(--ink);border-radius:12px;resize:vertical}.hidden,[hidden]{display:none!important}details{border-top:1px solid #cbd9d2;margin-top:16px;padding-top:12px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:10px;font-size:16px;font-weight:670}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-weight:400;font-size:20px}details[open] summary:after{content:'−'}details .inner{padding:6px 0;font-size:14px;line-height:1.7;color:#3a5d54}details p+p{margin-top:7px}.qbar,.smallbuttons{gap:7px;flex-wrap:wrap;margin:11px 0 6px}.qbar button,.smallbuttons button{padding:6px 9px;font-size:13px;border-radius:8px}.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.calcgrid label{display:block;font-size:13px;color:#355247}.calcgrid label.wide{grid-column:1/-1}.calcgrid input,.calcgrid select{display:block;font-size:16px;line-height:1.45;background:#fff;padding:8px 10px;color:#183b32;border:1px solid #b8cfc3;border-radius:9px;width:100%;margin-top:4px;min-width:0}.calcgrid label{min-width:0}.out{background:#e0efe5;color:#164839;padding:13px 15px;border-radius:11px;margin:12px 0}.out b{display:block;font-size:18px;line-height:1.5}.out p{font-size:14px;margin-top:5px}.out.bad{background:#faeada;color:#724320}.method{font-size:13px;color:#546f66}.meta{font-size:13px;color:var(--muted);line-height:1.8;border-top:1px solid var(--rule);padding:13px 0 2px;margin-top:19px}.result{width:100%}.result .by{font-size:12px;color:var(--muted);margin-bottom:9px}.by b{font-size:13px}.card{--ac:#146652;--pale:#e8f5ed;--dark:#10493c;--pop:#e0ff9f;--text:#163c32;--tint:#fffcf5;font-size:16px;display:flex;flex-direction:column;width:100%;background:#fffefa;border-radius:21px;overflow:hidden;box-shadow:0 11px 37px rgba(9,46,38,.07),0 0 0 1px #dbe4de;color:var(--text)}.card.kfc{--ac:#aa4a2e;--dark:#782d25;--pale:#fff0e4;--pop:#ffd7a8;--text:#452723}.card.big{--ac:#3f5591;--dark:#223a68;--pale:#ecf1fc;--pop:#c7e3ff;--text:#1a3050}.card.mix{--ac:#7f5118;--dark:#55401e;--pale:#fbefd7;--pop:#ffe396;--text:#47351b}.caph{padding:19px 22px 20px;color:white;background:var(--dark);position:relative}.chipline{font-size:12px;letter-spacing:.025em;font-weight:580;color:#ffffffdf}.chipline .num{font-variant-numeric:tabular-nums;color:var(--pop);font-weight:670}.bighead{padding-top:16px;display:flex;align-items:center;gap:12px;justify-content:space-between}.bighead h2{font-size:30px;font-weight:790;line-height:1.18;letter-spacing:-.035em}.bighead p{color:var(--pop);font-size:17px;font-weight:620;margin-top:6px}.bighead svg{flex:none;width:58px;height:58px;color:var(--pop)}.middle{padding:17px 22px 15px;flex:1;display:flex;flex-direction:column}.step{display:grid;grid-template-columns:24px 1fr;align-items:start;column-gap:10px}.step+.step{border-top:1px dashed #d7ddd8;padding-top:12px;margin-top:12px}.idx{background:var(--pale);color:var(--ac);border-radius:7px;text-align:center;line-height:23px;font-size:13px;font-weight:770;height:23px;position:relative;top:1px}.step h3,.callout h3{font-weight:730;font-size:16.5px;line-height:1.45}.step p,.callout p{color:#324b43;font-size:14.5px;line-height:1.66;margin-top:4px;text-wrap:pretty;overflow-wrap:break-word}.callout{background:var(--pale);border-radius:14px;padding:12px 15px;margin-top:15px}.callout h3{color:var(--ac);font-size:15.5px}.callout p{font-size:14px;line-height:1.66}.endcap{padding-top:13px;margin-top:auto}.links{flex-wrap:wrap;gap:6px}.links a{font-size:13px;line-height:1.4;font-weight:650;display:inline-flex;align-items:center;gap:3px;padding:6px 10px;border:1px solid #c5d6ce;border-radius:8px;text-decoration:none;color:var(--dark);white-space:nowrap}.links a:after{content:'↗';font-size:12px}.links a:hover{background:var(--pale)}.foot{font-size:11.8px;margin-top:12px;color:#576e66;gap:8px;line-height:1.5}.stamp{white-space:nowrap}.smallnote{font-size:12.5px;line-height:1.65;color:#536e65;margin-top:12px}.printguide{display:none}.refs{line-height:2}.refs a{display:inline-block;font-size:13px;margin-right:12px}.tip{font-size:13px;color:#547165}.icon-N{font-size:13px}.tools{margin-top:5px}
-@media(max-width:890px){#shell{padding:0 24px 36px}main{gap:28px;grid-template-columns:minmax(0,1fr) minmax(345px,410px)}.tabs button{padding:10px}.tabs small{font-size:11px}.copyrow button{font-size:15px;padding:11px}.caph,.middle{padding-left:18px;padding-right:18px}.bighead h2{font-size:28px}}
-@media(max-width:750px){#shell{padding:0 16px 26px;max-width:525px}main{display:flex;flex-direction:column;gap:16px;margin-top:17px}#mast{padding:14px 0;font-size:12px}h1{font-size:31px;margin:5px 0 7px}.logo{font-size:15px}.settings,.result,.tools{width:100%}.settings{padding-top:0}.settings .overline{display:none}p.info{font-size:14px;line-height:1.6}#ask{margin:14px 0 10px}.tabs{display:flex;gap:5px;justify-content:space-between}.tabs button{font-size:14px;text-align:center;flex:auto;padding:10px 5px;border-radius:10px}.tabs small{display:none}.copyrow{margin-top:10px}.toast:empty{display:none}#hint{margin-top:9px;font-size:12px}.result .by{display:none}.bighead{padding-top:13px}.step p{font-size:15px}.card{border-radius:16px}.tools{order:3}.meta{font-size:12px}.bighead h2{font-size:29px}.smallnote{margin-top:10px}.caph{padding:16px 19px 18px}.middle{padding:17px 18px}.result{order:2}.settings{order:1}.copyrow .main{font-size:16px}.textarea{font-size:16px}}
-@media(max-width:370px){#shell{padding:0 11px 20px}.tabs button{font-size:13px}h1{font-size:28px}.caph,.middle{padding-left:14px;padding-right:14px}.step{column-gap:7px;grid-template-columns:21px 1fr}.bighead svg{width:46px;height:46px}.bighead h2{font-size:25px}.bighead p{font-size:15px}.step p,.callout p{font-size:14px}#ask button{font-size:14px;padding-inline:11px}.chipline{font-size:11px}.foot{font-size:11px}}
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>外卖省钱助手｜领券与凑单攻略</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+:root{
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --surface-sub:#f8f9fb;
+  --surface-warm:#fffcf0;
+  --ink:#161823;
+  --ink-2:#3d4152;
+  --muted:#6e7385;
+  --subtle:#8f95a6;
+  --border:#e8eaef;
+  --border-strong:#d4d8e2;
+  --yellow:#ffd100;
+  --yellow-hover:#f5c400;
+  --yellow-active:#e8b700;
+  --yellow-soft:#fff7cc;
+  --yellow-border:#f2c929;
+  --tomato:#ff4d3d;
+  --tomato-soft:#fff1ef;
+  --orange:#ff6b2b;
+  --green:#009e60;
+  --green-soft:#ecfbf3;
+  --shadow-xs:0 1px 2px rgba(22,24,35,.04);
+  --shadow-sm:0 2px 10px rgba(22,24,35,.045),0 0 0 1px rgba(22,24,35,.04);
+  --shadow-card:0 12px 32px rgba(22,24,35,.08),0 2px 6px rgba(22,24,35,.04);
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --radius-xl:20px;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--bg)}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--bg);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+  overflow-x:clip;
+}
+input,button,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{color:var(--ink);text-decoration:none}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{
+  outline:2.5px solid #161823;
+  outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(255,209,0,.55);
+}
+h1,h2,h3,p{margin:0}
+
+/* ===== Top Navigation Bar ===== */
+#mast{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.mast-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 28px;
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.mast-left{display:flex;align-items:center;gap:22px;min-width:0}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:16px;
+  font-weight:750;
+  letter-spacing:-.015em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.wordmark{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:var(--yellow);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 -1.5px 0 rgba(22,24,35,.12),0 2px 6px rgba(255,209,0,.35);
+  flex:none;
+}
+.wordmark svg{width:22px;height:22px;display:block}
+.topnav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  background:var(--surface-sub);
+  padding:3px;
+  border-radius:11px;
+  border:1px solid var(--border);
+}
+.topnav a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 13px;
+  border-radius:8px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.topnav a svg{width:15px;height:15px;flex:none;opacity:.75}
+.topnav a:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+.topnav a.active{
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 1px 3px rgba(22,24,35,.08),inset 0 -2px 0 var(--yellow);
+}
+.topnav a.active svg{opacity:1}
+.mast-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12.5px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.date-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  color:var(--ink-2);
+  font-weight:550;
+}
+.date-pill svg{width:13px;height:13px;color:var(--muted);flex:none}
+.offline-dot{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  color:var(--muted);
+}
+.offline-dot i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--green);
+  display:inline-block;
+}
+
+/* ===== Main Shell & Grid ===== */
+#shell{
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px 28px 56px;
+}
+main{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(388px,436px);
+  gap:30px;
+  align-items:start;
+}
+.col,.settings,.result{min-width:0}
+
+/* ===== Left Workspace Panel ===== */
+.settings{
+  background:var(--surface);
+  border-radius:var(--radius-xl);
+  padding:22px 24px 22px;
+  box-shadow:var(--shadow-sm);
+}
+.hero-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+.hero-copy{min-width:0;flex:1}
+.overline{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--ink-2);
+  background:var(--yellow-soft);
+  border:1px solid #f7e188;
+  padding:3px 10px;
+  border-radius:999px;
+  letter-spacing:.02em;
+}
+.overline svg{width:13px;height:13px;color:#d98a00;flex:none}
+h1{
+  font-size:clamp(24px,2.8vw,32px);
+  font-weight:800;
+  line-height:1.22;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  margin:10px 0 6px;
+}
+p.info{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.hero-art{
+  flex:none;
+  width:188px;
+  height:122px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-art svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* Platform reference strip */
+.plat-strip{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:11px;
+  font-size:12px;
+  color:var(--muted);
+}
+.plat-label{color:var(--subtle);font-weight:500}
+.pbadge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px 3px 4px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.2;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.pbadge svg{width:16px;height:16px;flex:none;display:block}
+.pbadge-mt{background:#fff8cc;border-color:#f5dc6e;color:#161823}
+.pbadge-jd{background:#fff0ef;border-color:#ffd0cc;color:#c51c13}
+.pbadge-tb{background:#fff3ec;border-color:#ffd5be;color:#d94400}
+
+/* Search Bar */
+#ask{
+  display:flex;
+  gap:8px;
+  margin:0 0 14px;
+}
+.search-wrap{
+  flex:1;
+  min-width:0;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.search-ico{
+  position:absolute;
+  left:13px;
+  width:17px;
+  height:17px;
+  color:var(--subtle);
+  pointer-events:none;
+}
+#ask input{
+  width:100%;
+  min-width:0;
+  height:46px;
+  border:1.5px solid var(--border-strong);
+  border-radius:var(--radius-md);
+  padding:0 14px 0 38px;
+  background:var(--surface-sub);
+  font-size:14.5px;
+  color:var(--ink);
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+#ask input::placeholder{color:var(--subtle)}
+#ask input:hover{border-color:#b9c0cf;background:var(--surface)}
+#ask input:focus{
+  background:var(--surface);
+  border-color:#161823;
+  box-shadow:0 0 0 3px rgba(255,209,0,.35);
+  outline:none;
+}
+
+/* Buttons */
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--ink);
+  padding:10px 16px;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.35;
+  transition:background .14s,border-color .14s,transform .08s,box-shadow .14s;
+}
+button svg{width:16px;height:16px;flex:none}
+button:hover{background:var(--surface-sub);border-color:#bfc5d2}
+button:active:not(:disabled){transform:scale(.985)}
+button:disabled{opacity:.48;cursor:not-allowed}
+button.main{
+  background:var(--yellow);
+  color:var(--ink);
+  border-color:var(--yellow);
+  font-weight:750;
+  box-shadow:inset 0 -1px 0 rgba(22,24,35,.12);
+}
+button.main:hover:not(:disabled){
+  background:var(--yellow-hover);
+  border-color:var(--yellow-hover);
+}
+button.main:active:not(:disabled){
+  background:var(--yellow-active);
+}
+#ask button{
+  height:46px;
+  padding:0 20px;
+  white-space:nowrap;
+}
+
+/* Quick Entry Tabs */
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.tabs button{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  text-align:left;
+  padding:12px 13px;
+  border-radius:14px;
+  border:1.5px solid var(--border);
+  background:var(--surface);
+  position:relative;
+}
+.tabs button:hover{
+  background:var(--surface-sub);
+  border-color:#cfd4df;
+}
+.tabs button[aria-pressed=true]{
+  background:var(--surface-warm);
+  border-color:var(--yellow-border);
+  box-shadow:0 0 0 1px var(--yellow) inset,0 4px 12px rgba(255,209,0,.16);
+}
+.tabs button[aria-pressed=true]:after{
+  content:'';
+  position:absolute;
+  top:9px;
+  right:9px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--yellow);
+  box-shadow:0 0 0 2px #161823;
+}
+.tab-ico{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.tab-ico svg{width:26px;height:26px;display:block}
+.tab-ico-mac{background:#fff1ed;border:1px solid #ffd5cc}
+.tab-ico-kfc{background:#fff0f2;border:1px solid #ffccd4}
+.tab-ico-big{background:#fff7cc;border:1px solid #f7dc74}
+.tab-ico-mix{background:#eef1f6;border:1px solid #d9dfe9}
+.tab-text{min-width:0;display:flex;flex-direction:column}
+.tab-title{font-size:14.5px;font-weight:720;color:var(--ink);line-height:1.25}
+button small{
+  display:block;
+  font-size:12px;
+  margin-top:2px;
+  font-weight:450;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Status Hint & Action Row */
+#hint{
+  font-size:13px;
+  color:var(--muted);
+  margin:13px 0 0;
+  padding:8px 11px;
+  border-radius:9px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  line-height:1.45;
+}
+#hint:empty{display:none}
+#hint.warn{
+  background:var(--tomato-soft);
+  border-color:#ffcfc9;
+  color:#b4291d;
+  font-weight:600;
+}
+.copyrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+.copyrow .main{flex:1;min-width:170px;height:44px;font-size:14.5px}
+.copyrow #plain{height:44px;padding:0 16px}
+.toast{
+  line-height:1.5;
+  min-height:0;
+  font-size:13px;
+  margin-top:9px;
+  color:var(--green);
+  font-weight:600;
+}
+.toast:empty{display:none}
+.textarea{
+  width:100%;
+  display:block;
+  margin:12px 0 2px;
+  border:1.5px solid var(--border-strong);
+  padding:13px 14px;
+  background:var(--surface-sub);
+  font-size:13.5px;
+  line-height:1.68;
+  color:var(--ink);
+  border-radius:var(--radius-md);
+  resize:vertical;
+}
+.hidden,[hidden]{display:none!important}
+
+/* ===== Tools Accordion Cards ===== */
+.tools{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+details{
+  background:var(--surface);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  gap:12px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  transition:background .15s;
+}
+summary:hover{background:var(--surface-sub)}
+summary::-webkit-details-marker{display:none}
+.sum-left{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.sum-ico{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink-2);
+  flex:none;
+}
+.sum-ico svg{width:15px;height:15px}
+.sum-chev{
+  width:18px;
+  height:18px;
+  color:var(--subtle);
+  flex:none;
+  transition:transform .2s ease;
+}
+details[open] .sum-chev{transform:rotate(180deg);color:var(--ink)}
+details .inner{
+  padding:2px 20px 18px;
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--ink-2);
+  border-top:1px solid var(--border);
+}
+details .inner>p:first-child{margin-top:12px}
+details p+p{margin-top:8px}
+
+/* Inline Quick Calculator */
+.qbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0 12px;
+}
+.qbar button{
+  padding:6px 12px;
+  font-size:12.5px;
+  border-radius:999px;
+  background:var(--surface-sub);
+  border-color:var(--border-strong);
+  font-weight:620;
+}
+.qbar button:hover{background:var(--yellow-soft);border-color:var(--yellow-border)}
+.calcgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.calcgrid label{
+  display:block;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-2);
+  min-width:0;
+}
+.calcgrid label.wide{grid-column:1/-1}
+.calcgrid input,.calcgrid select{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:40px;
+  font-size:14.5px;
+  font-weight:550;
+  background:var(--surface-sub);
+  padding:0 11px;
+  color:var(--ink);
+  border:1.5px solid var(--border-strong);
+  border-radius:10px;
+  margin-top:5px;
+  transition:border-color .15s,background .15s;
+}
+.calcgrid input:focus,.calcgrid select:focus{
+  background:var(--surface);
+  border-color:#161823;
+  box-shadow:0 0 0 3px rgba(255,209,0,.3);
+  outline:none;
+}
+.out{
+  background:var(--green-soft);
+  border:1px solid #bcebd3;
+  color:#086640;
+  padding:13px 15px;
+  border-radius:12px;
+  margin:13px 0 10px;
+}
+.out b{display:block;font-size:16.5px;font-weight:760;line-height:1.4;color:#055233}
+.out p{font-size:13.5px;margin-top:4px;color:#115e3f}
+.out.bad{
+  background:#fff6ed;
+  border-color:#fed7b2;
+  color:#9a3c0c;
+}
+.out.bad b{color:#8a3006}
+.out.bad p{color:#9a3c0c}
+.method{font-size:12.5px;color:var(--muted);line-height:1.6}
+.calc-cross{
+  margin-top:11px;
+  padding-top:10px;
+  border-top:1px dashed var(--border-strong);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.calc-cross a{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--yellow-soft);
+  border:1px solid var(--yellow-border);
+  padding:4px 10px;
+  border-radius:8px;
+}
+.calc-cross a:hover{background:var(--yellow)}
+.calc-cross a svg{width:13px;height:13px}
+
+/* Sources list */
+.refs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.portal-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px 6px 8px;
+  border:1px solid var(--border-strong);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:620;
+  line-height:1.3;
+  white-space:nowrap;
+  transition:background .14s,border-color .14s,transform .08s;
+}
+.portal-link:hover{background:var(--surface-warm);border-color:var(--yellow-border)}
+.portal-link .src-ico{width:15px;height:15px;flex:none;display:block}
+.portal-link .ext-ico{width:12px;height:12px;color:var(--subtle);flex:none}
+
+.meta{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.65;
+  padding:11px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,.65);
+  border:1px solid var(--border);
+}
+.meta svg{width:15px;height:15px;color:var(--subtle);flex:none;margin-top:2px}
+
+/* ===== Right Column: Shareable Takeaway Ticket ===== */
+#shell .result{position:sticky;top:74px;width:100%}
+.result .by{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--muted);
+  margin-bottom:10px;
+  padding:0 2px;
+}
+.by b{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13.5px;
+  font-weight:720;
+  color:var(--ink);
+}
+.by b svg{width:15px;height:15px;color:#d99000}
+
+/* Ticket Card */
+.card{
+  --hd-bg:#1b1e29;
+  --hd-accent:#ffd100;
+  --hd-chip:rgba(255,255,255,.11);
+  --ac:#161823;
+  --ac-pill:#fff5bf;
+  --ac-border:#f2cd3b;
+  --call-bg:#fffaf0;
+  --call-bar:#ffd100;
+  --call-title:#8f5b00;
+  font-size:15px;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  background:var(--surface);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow-card);
+  border:1px solid rgba(22,24,35,.07);
+  color:var(--ink);
+}
+.card.kfc{
+  --hd-bg:#32171b;
+  --hd-accent:#ffcf70;
+  --ac:#c9182b;
+  --ac-pill:#fff0f2;
+  --ac-border:#ffc5ce;
+  --call-bg:#fff5f5;
+  --call-bar:#e4002b;
+  --call-title:#a81223;
+}
+.card.big{
+  --hd-bg:#1c202b;
+  --hd-accent:#ffd100;
+  --ac:#d9381e;
+  --ac-pill:#fff2ee;
+  --ac-border:#ffcfc3;
+  --call-bg:#fff8f4;
+  --call-bar:#ff5a2c;
+  --call-title:#b5320e;
+}
+.card.mix{
+  --hd-bg:#21211d;
+  --hd-accent:#ffd100;
+  --ac:#8a5600;
+  --ac-pill:#fff7d6;
+  --ac-border:#f2d16b;
+  --call-bg:#fffbf0;
+  --call-bar:#f2b705;
+  --call-title:#7d4d00;
+}
+
+.caph{
+  padding:18px 22px 20px;
+  color:#ffffff;
+  background:var(--hd-bg);
+  position:relative;
+}
+/* Ticket perforation seam */
+.caph:before,.caph:after{
+  content:'';
+  position:absolute;
+  bottom:-9px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--bg);
+  z-index:2;
+}
+.caph:before{left:-9px;box-shadow:inset -1px 0 0 rgba(22,24,35,.07)}
+.caph:after{right:-9px;box-shadow:inset 1px 0 0 rgba(22,24,35,.07)}
+
+.chipline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11.8px;
+  font-weight:550;
+  color:rgba(255,255,255,.78);
+}
+.chip-brand{display:inline-flex;align-items:center;gap:6px}
+.chip-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--hd-accent);
+  display:inline-block;
+}
+.chipline .num{
+  font-variant-numeric:tabular-nums;
+  background:var(--hd-chip);
+  color:var(--hd-accent);
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11.5px;
+}
+.bighead{
+  padding-top:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+}
+.bighead h2{
+  font-size:26px;
+  font-weight:800;
+  line-height:1.18;
+  letter-spacing:-.03em;
+  color:#ffffff;
+}
+.bighead p{
+  display:inline-block;
+  color:#161823;
+  background:var(--hd-accent);
+  font-size:13.5px;
+  font-weight:750;
+  padding:3px 10px;
+  border-radius:7px;
+  margin-top:8px;
+  line-height:1.35;
+}
+.bighead svg{flex:none;width:58px;height:58px;display:block}
+.card-plats{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:12px;
+  padding-top:11px;
+  border-top:1px dashed rgba(255,255,255,.16);
+}
+.cplat{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 7px 2px 4px;
+  border-radius:6px;
+  background:rgba(255,255,255,.1);
+  color:rgba(255,255,255,.92);
+  font-size:11.5px;
+  font-weight:600;
+}
+.cplat svg{width:14px;height:14px;display:block;flex:none}
+
+.middle{
+  padding:18px 22px 16px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+}
+.step{
+  display:grid;
+  grid-template-columns:26px 1fr;
+  align-items:start;
+  column-gap:11px;
+}
+.step+.step{
+  border-top:1px dashed var(--border);
+  padding-top:12px;
+  margin-top:12px;
+}
+.idx{
+  background:var(--ac-pill);
+  border:1px solid var(--ac-border);
+  color:var(--ac);
+  border-radius:8px;
+  text-align:center;
+  line-height:24px;
+  font-size:13px;
+  font-weight:800;
+  height:26px;
+  width:26px;
+  position:relative;
+  top:1px;
+}
+.step h3{
+  font-weight:750;
+  font-size:15px;
+  line-height:1.4;
+  color:var(--ink);
+}
+.step p{
+  color:var(--ink-2);
+  font-size:13.8px;
+  line-height:1.62;
+  margin-top:3px;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+.callout{
+  background:var(--call-bg);
+  border-left:3.5px solid var(--call-bar);
+  border-radius:10px;
+  padding:11px 14px;
+  margin-top:14px;
+}
+.callout h3{
+  color:var(--call-title);
+  font-size:14px;
+  font-weight:750;
+  line-height:1.35;
+}
+.callout p{
+  color:var(--ink-2);
+  font-size:13.2px;
+  line-height:1.6;
+  margin-top:4px;
+}
+.endcap{
+  padding-top:14px;
+  margin-top:auto;
+}
+.links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.links .portal-link{
+  padding:6px 10px 6px 7px;
+  font-size:12.5px;
+  border-radius:9px;
+}
+.foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px dashed var(--border);
+  color:var(--muted);
+  gap:8px;
+  line-height:1.45;
+}
+.stamp{
+  white-space:nowrap;
+  color:var(--ink-2);
+  font-weight:620;
+}
+.smallnote{
+  font-size:12.5px;
+  line-height:1.6;
+  color:var(--muted);
+  margin-top:10px;
+  padding:0 4px;
+}
+#preview .placeholder{
+  border:1.5px dashed var(--border-strong);
+  padding:28px 22px;
+  background:var(--surface);
+  border-radius:18px;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--ink-2);
+  text-align:center;
+}
+.placeholder svg{width:46px;height:46px;margin-bottom:10px}
+.placeholder h3{font-size:16px;font-weight:750;color:var(--ink);margin-bottom:6px}
+.printguide{display:none}
+
+/* ===== Responsive Breakpoints ===== */
+@media(max-width:960px){
+  .mast-inner{padding:0 20px}
+  #shell{padding:18px 20px 44px}
+  main{gap:22px;grid-template-columns:minmax(0,1fr) minmax(350px,404px)}
+  .hero-art{width:150px;height:100px}
+  .settings{padding:18px 18px 18px}
+  .caph,.middle{padding-left:18px;padding-right:18px}
+  .bighead h2{font-size:24px}
+  .offline-dot{display:none}
+}
+@media(max-width:780px){
+  .mast-inner{
+    padding:10px 16px;
+    flex-wrap:wrap;
+    gap:9px 10px;
+    min-height:auto;
+  }
+  .mast-left{display:contents}
+  .logo{order:1}
+  .mast-right{order:2;margin-left:auto}
+  .topnav{order:3;width:100%}
+  .topnav a{flex:1;justify-content:center;padding:7px 10px}
+  #shell{padding:14px 16px 32px;max-width:560px}
+  main{display:flex;flex-direction:column;gap:14px}
+  .col{display:contents}
+  .settings{order:1;width:100%;padding:16px}
+  .result{order:2;width:100%}
+  #shell .result{position:static}
+  .tools{order:3;width:100%;margin-top:0}
+  .hero-row{gap:10px;margin-bottom:14px}
+  .hero-art{width:118px;height:80px}
+  h1{font-size:23px;margin:7px 0 4px}
+  p.info{font-size:13.5px}
+  .result .by{margin-bottom:8px}
+  .card{border-radius:18px}
+  .caph{padding:16px 18px 17px}
+  .middle{padding:16px 18px 15px}
+  .copyrow .main{font-size:14.5px}
+  .textarea{font-size:14px}
+}
+@media(max-width:400px){
+  .mast-inner{padding:9px 12px}
+  .logo{font-size:15px;gap:8px}
+  .wordmark{width:28px;height:28px;border-radius:8px}
+  .wordmark svg{width:19px;height:19px}
+  .date-pill{padding:4px 8px;font-size:11.5px}
+  #shell{padding:12px 12px 28px}
+  .settings{padding:14px 13px;border-radius:16px}
+  .hero-row{align-items:flex-start;gap:8px;margin-bottom:12px}
+  .hero-art{width:84px;height:60px;margin-top:14px}
+  h1{font-size:20.5px}
+  p.info{font-size:12.8px}
+  .overline{font-size:11px;padding:2px 8px}
+  .plat-strip{gap:5px;margin-top:8px}
+  .pbadge{font-size:11px;padding:2px 6px 2px 3px}
+  .pbadge svg{width:14px;height:14px}
+  #ask{gap:6px;margin-bottom:11px}
+  #ask input{height:42px;font-size:13.5px;padding-left:34px;padding-right:10px}
+  .search-ico{left:10px;width:15px;height:15px}
+  #ask button{height:42px;padding:0 13px;font-size:13.5px}
+  .tabs{gap:8px}
+  .tabs button{padding:9px 8px;gap:7px;border-radius:12px}
+  .tab-ico{width:30px;height:30px;border-radius:8px}
+  .tab-ico svg{width:20px;height:20px}
+  .tab-title{font-size:13px}
+  button small{font-size:11px;letter-spacing:-.01em}
+  .copyrow{gap:7px;margin-top:11px}
+  .copyrow .main{height:42px;min-width:140px;font-size:13.5px;padding:0 10px}
+  .copyrow #plain{height:42px;padding:0 12px;font-size:13.5px}
+  summary{padding:13px 14px;font-size:14px}
+  details .inner{padding:2px 14px 14px}
+  .caph,.middle{padding-left:14px;padding-right:14px}
+  .bighead h2{font-size:21px}
+  .bighead p{font-size:12.5px}
+  .bighead svg{width:46px;height:46px}
+  .step{column-gap:8px;grid-template-columns:23px 1fr}
+  .idx{width:23px;height:23px;line-height:21px;font-size:12px}
+  .step h3{font-size:14.2px}
+  .step p,.callout p{font-size:13.2px}
+  .chipline{font-size:11px}
+  .foot{font-size:11px}
+}
+@media(max-width:365px){
+  #shell{padding:11px 10px 26px}
+  .settings{padding:13px 11px}
+  .hero-row{gap:6px}
+  .hero-art{width:70px;height:50px;margin-top:10px}
+  h1{font-size:19px;letter-spacing:-.035em;line-height:1.25}
+  .tabs{gap:6px}
+  .tabs button{padding:8px 6px 8px 7px;gap:6px;border-radius:11px}
+  .tabs button[aria-pressed=true]:after{top:6px;right:6px;width:6px;height:6px}
+  .tab-ico{width:24px;height:24px;border-radius:7px}
+  .tab-ico svg{width:17px;height:17px}
+  .tab-title{font-size:12.5px}
+  button small{font-size:10.5px;letter-spacing:-.02em;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+}
+
+/* ===== Print: 4 Independent 420x764 Share Cards ===== */
 @page{size:420px 764px;margin:0}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fffefa}#shell{display:none}.printguide{display:block}.printguide .card{width:420px;height:764px;border-radius:0;box-shadow:none;break-after:page;break-inside:avoid}.printguide .card:last-child{break-after:auto}.printguide .bighead h2{font-size:30px}.printguide .bighead svg{width:59px;height:59px}.printguide .step p{font-size:15px;line-height:1.66}.printguide .middle{padding:21px 22px 16px}.printguide .caph{padding:20px 22px}.printguide .step+.step{padding-top:14px;margin-top:14px}.printguide .callout{padding:13px 15px;margin-top:16px}.printguide .foot{font-size:11.8px}.printguide .links a{font-size:12.8px;padding:6px 8px}.printguide .links{gap:6px}.printguide .bighead{padding-top:16px}}
-.col{min-width:0}button:disabled{opacity:.5;cursor:default}#preview .placeholder{border:1px dashed #acbdb4;padding:25px;background:#fff;border-radius:15px;font-size:15px;line-height:1.85}.placeholder h3{margin-bottom:8px}#shell .result{position:sticky;top:18px}@media(max-width:750px){.col{display:contents}#shell .result{position:static}.tools{margin-top:0}}</style></head><body><div id="shell"><header id="mast"><div class="logo"><span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/><path d="M9 5v14" stroke-dasharray="2 3"/><path d="m13 12 1.5 1.5 3.2-3.5"/></svg></span>外卖省钱小抄</div><div>资料核对日　2026.12.29</div></header>
-<main><div class="col">
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#ffffff}
+  #mast,#shell{display:none!important}
+  .printguide{display:block}
+  .printguide .card{
+    width:420px;
+    height:764px;
+    border-radius:0;
+    box-shadow:none;
+    border:none;
+    break-after:page;
+    break-inside:avoid;
+  }
+  .printguide .card:last-child{break-after:auto}
+  .printguide .caph{padding:18px 22px 18px}
+  .printguide .caph:before,.printguide .caph:after{display:none}
+  .printguide .bighead{padding-top:12px}
+  .printguide .bighead h2{font-size:26px}
+  .printguide .bighead p{font-size:13.5px;margin-top:7px}
+  .printguide .bighead svg{width:56px;height:56px}
+  .printguide .card-plats{margin-top:10px;padding-top:9px}
+  .printguide .middle{padding:16px 22px 16px}
+  .printguide .step+.step{padding-top:11px;margin-top:11px}
+  .printguide .step h3{font-size:15px}
+  .printguide .step p{font-size:13.8px;line-height:1.6}
+  .printguide .callout{padding:11px 14px;margin-top:13px}
+  .printguide .callout p{font-size:13.2px;line-height:1.58}
+  .printguide .links{gap:6px}
+  .printguide .links .portal-link{font-size:12px;padding:5px 8px 5px 6px}
+  .printguide .foot{font-size:11.2px;margin-top:10px;padding-top:8px}
+}
+</style>
+</head>
+<body>
+<header id="mast">
+  <div class="mast-inner">
+    <div class="mast-left">
+      <div class="logo">
+        <span class="wordmark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M10.2 9.2V7.6a3.8 3.8 0 0 1 7.6 0v1.6" stroke="#161823" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M6.2 9.4h15.6l1.1 13.1a2.2 2.2 0 0 1-2.2 2.4H7.3a2.2 2.2 0 0 1-2.2-2.4l1.1-13.1Z" fill="#FFFDF5" stroke="#161823" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M6.4 12.6h15.2" stroke="#161823" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+            <circle cx="14" cy="18.2" r="2.7" fill="#FF4D3D"/>
+            <path d="m12.8 18.2.9.9 1.6-1.7" stroke="#FFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        外卖省钱助手
+      </div>
+      <nav class="topnav" aria-label="页面导航">
+        <a class="active" href="外卖攻略生成器.html" aria-current="page">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v2.3a2.2 2.2 0 0 0 0 4.4v2.3a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-2.3a2.2 2.2 0 0 0 0-4.4V5.5Z"/>
+            <path d="M8.5 5v10" stroke-dasharray="2 2"/>
+          </svg>
+          领券攻略
+        </a>
+        <a href="../skills/meituan-local/群友版/麦当劳凑单试算.html">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2.5" width="12" height="15" rx="2.2"/>
+            <path d="M7 6h6M7 10h1.5M10 10h1.5M13 10h.1M7 13h1.5M10 13h3"/>
+          </svg>
+          凑单试算
+        </a>
+      </nav>
+    </div>
+    <div class="mast-right">
+      <span class="offline-dot"><i></i>离线本地运行</span>
+      <span class="date-pill">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="3" width="11.6" height="10.8" rx="2"/>
+          <path d="M5.2 1.8v2.4M10.8 1.8v2.4M2.2 6.5h11.6"/>
+        </svg>
+        资料核对日 2026.12.29
+      </span>
+    </div>
+  </div>
+</header>
+
+<div id="shell">
+<main>
+<div class="col">
 <section class="settings">
-<div class="overline">领券 · 选餐 · 算价</div><h1>想吃什么，先看看券</h1><p class="info">选一条攻略，复制到微信。群友用自己的账号领券下单。</p>
-<form id="ask"><input aria-label="输入想吃的品牌或券面" placeholder="想吃麦当劳，或者找60减30" id="query" maxlength="100" autocomplete="off" value="今天想吃麦当劳"><button class="main" type="submit">看攻略</button></form>
-<div class="tabs" role="group" aria-label="常用攻略"><button type="button" data-key="mac">麦当劳<small>两件套和外送</small></button><button type="button" data-key="kfc">肯德基<small>外卖券和套餐</small></button><button type="button" data-key="big">大额券<small>40减20、60减30</small></button><button type="button" data-key="mix">算凑单<small>换大券能省多少</small></button></div>
-<p id="hint" aria-live="polite"></p><div class="copyrow"><button class="main" id="copy" type="button">复制群消息和链接</button><button id="plain" type="button" aria-controls="msg" aria-expanded="false">看原文</button></div>
-<p class="toast" id="toast" role="status"></p><textarea id="msg" hidden class="textarea" rows="10" aria-label="群消息正文" readonly></textarea></section>
+  <div class="hero-row">
+    <div class="hero-copy">
+      <div class="overline">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8.5 1.8 3.2 9h4.3l-.6 5.2L12.8 7H8.5l0-5.2Z"/>
+        </svg>
+        领券 · 选餐 · 算价
+      </div>
+      <h1>想吃什么，先看看券</h1>
+      <p class="info">选一条攻略，复制到微信。群友用自己的账号领券下单。</p>
+      <div class="plat-strip" aria-label="相关平台">
+        <span class="plat-label">相关平台</span>
+        <span class="pbadge pbadge-mt">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect width="18" height="18" rx="4.5" fill="#FFD100"/>
+            <path d="M6.3 5.2 7.5 8.1M11.7 5.2 10.5 8.1" stroke="#161823" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M5.3 10.4c0-2.1 1.6-3.4 3.7-3.4s3.7 1.3 3.7 3.4c0 1.8-1.5 3.1-3.7 3.1s-3.7-1.3-3.7-3.1Z" fill="#161823"/>
+            <circle cx="7.6" cy="10.2" r=".8" fill="#FFD100"/>
+            <circle cx="10.4" cy="10.2" r=".8" fill="#FFD100"/>
+            <path d="M8.3 11.7h1.4" stroke="#FFD100" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          美团
+        </span>
+        <span class="pbadge pbadge-jd">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect width="18" height="18" rx="4.5" fill="#E1251B"/>
+            <path d="M5.2 7.2c.2-1.8 1.6-3 3.8-3s3.6 1.2 3.8 3l.6 4.4c.1 1.1-.8 2-2 2H6.6c-1.2 0-2.1-.9-2-2l.6-4.4Z" fill="#FFF"/>
+            <circle cx="7.4" cy="9.2" r=".95" fill="#E1251B"/>
+            <circle cx="10.6" cy="9.2" r=".95" fill="#E1251B"/>
+            <path d="M7.6 11.4c.5.5 2.3.5 2.8 0" stroke="#E1251B" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          京东秒送
+        </span>
+        <span class="pbadge pbadge-tb">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect width="18" height="18" rx="4.5" fill="#FF5000"/>
+            <path d="M10.1 3.7 5.6 9.6h3.3l-.9 4.7 4.6-6H9.3l.8-4.6Z" fill="#FFF"/>
+          </svg>
+          淘宝闪购
+        </span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 216 140" fill="none">
+        <defs>
+          <linearGradient id="hgBag" x1="68" y1="22" x2="140" y2="122" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFE45E"/>
+            <stop offset="1" stop-color="#F7BC00"/>
+          </linearGradient>
+          <linearGradient id="hgBun" x1="64" y1="74" x2="118" y2="104" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFB74D"/>
+            <stop offset="1" stop-color="#E67E22"/>
+          </linearGradient>
+          <linearGradient id="hgCup" x1="146" y1="48" x2="178" y2="114" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFFDF8"/>
+            <stop offset="1" stop-color="#EAEFF5"/>
+          </linearGradient>
+          <linearGradient id="hgFries" x1="22" y1="72" x2="62" y2="118" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FF5B49"/>
+            <stop offset="1" stop-color="#D92D20"/>
+          </linearGradient>
+        </defs>
+        <!-- Backdrop & speed lines -->
+        <ellipse cx="110" cy="78" rx="84" ry="52" fill="#FFF5C4" opacity=".78"/>
+        <path d="M12 46h22M6 56h14M184 52h18M192 62h14" stroke="#F4BE00" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="108" cy="122" rx="76" ry="9" fill="#161823" opacity=".08"/>
+
+        <!-- Floating Yellow Coupon (top-left) -->
+        <g transform="translate(22 14) rotate(-14)">
+          <rect x="0" y="0" width="44" height="24" rx="5.5" fill="#FFD100" stroke="#161823" stroke-width="1.8"/>
+          <circle cx="0" cy="12" r="3.5" fill="#FFF5C4"/>
+          <circle cx="44" cy="12" r="3.5" fill="#FFF5C4"/>
+          <path d="M15 3v18" stroke="#161823" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+          <path d="M23 9h12M23 14.5h8" stroke="#161823" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="8" cy="12" r="2.2" fill="#FF4D3D"/>
+        </g>
+
+        <!-- Floating Coral Ticket (top-right) -->
+        <g transform="translate(154 12) rotate(13)">
+          <rect x="0" y="0" width="38" height="21" rx="5" fill="#FF4D3D" stroke="#161823" stroke-width="1.7"/>
+          <path d="M12 3v15" stroke="#FFF" stroke-width="1.2" stroke-dasharray="2 2" opacity=".8"/>
+          <path d="M19 8.5h11M19 13h7" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="6.5" cy="10.5" r="2" fill="#FFD100"/>
+        </g>
+
+        <!-- Delivery Paper Bag (center-back) -->
+        <g>
+          <path d="M88 30v-6c0-7 5.5-12 13-12s13 5 13 12v6" stroke="#161823" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M68 29h66l7 88a6 6 0 0 1-6 6.5H67a6 6 0 0 1-6-6.5l7-88Z" fill="url(#hgBag)" stroke="#161823" stroke-width="2.1" stroke-linejoin="round"/>
+          <!-- Folded top cuff & highlight -->
+          <path d="M66.8 43h68.4" stroke="#161823" stroke-width="1.8"/>
+          <path d="M74 35h54" stroke="#FFFDF0" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          <path d="M125 49l4.5 64" stroke="#FFFDF0" stroke-width="3.2" stroke-linecap="round" opacity=".45"/>
+          <!-- Bag seal -->
+          <circle cx="101" cy="63" r="10.5" fill="#161823"/>
+          <path d="m96.5 63.2 3.1 3.1 6-6.3" stroke="#FFD100" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Cold Drink Cup (right) -->
+        <g>
+          <path d="M167 49 175 33l9 2" stroke="#FF4D3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M144 58h36l-4.5 58a4.5 4.5 0 0 1-4.5 4.2h-18a4.5 4.5 0 0 1-4.5-4.2L144 58Z" fill="url(#hgCup)" stroke="#161823" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M148 74h28l-2.8 34h-22.4L148 74Z" fill="#FF9436" opacity=".9"/>
+          <rect x="140" y="51" width="44" height="8" rx="4" fill="#FFF" stroke="#161823" stroke-width="2"/>
+          <path d="M152 80l1.5 22" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+        </g>
+
+        <!-- Fries Carton (front-left) -->
+        <g>
+          <rect x="29" y="58" width="6.5" height="25" rx="2.5" transform="rotate(-10 29 58)" fill="#FFD100" stroke="#161823" stroke-width="1.6"/>
+          <rect x="37" y="53" width="6.5" height="28" rx="2.5" fill="#FFE047" stroke="#161823" stroke-width="1.6"/>
+          <rect x="44.5" y="55" width="6.5" height="27" rx="2.5" transform="rotate(8 44.5 55)" fill="#FFBF00" stroke="#161823" stroke-width="1.6"/>
+          <rect x="51" y="60" width="6" height="23" rx="2.5" transform="rotate(15 51 60)" fill="#FFD100" stroke="#161823" stroke-width="1.6"/>
+          <path d="M23 75c7 6 29 6 36 0l-4.5 42a4 4 0 0 1-4 3.5H31.5a4 4 0 0 1-4-3.5L23 75Z" fill="url(#hgFries)" stroke="#161823" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="41" cy="98" r="5.5" fill="#FFD100"/>
+          <path d="M30 85l2.5 26" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
+        </g>
+
+        <!-- Sesame Burger (front-center) -->
+        <g>
+          <!-- Bottom bun -->
+          <path d="M67 112h62v4a6 6 0 0 1-6 6H73a6 6 0 0 1-6-6v-4Z" fill="#E89A3C" stroke="#161823" stroke-width="2"/>
+          <!-- Patty -->
+          <rect x="64" y="102" width="68" height="11" rx="5.5" fill="#733D22" stroke="#161823" stroke-width="2"/>
+          <!-- Cheese melt -->
+          <path d="M67 99h62l-8 9-12-5-11 6-12-6-10 5-9-9Z" fill="#FFD100" stroke="#161823" stroke-width="1.7" stroke-linejoin="round"/>
+          <!-- Lettuce wave -->
+          <path d="M64 97c4-4 8 3 13 0s9-4 14 0 9-4 14 0 9-4 14 0 9-3 13 0" stroke="#39B54A" stroke-width="4.2" stroke-linecap="round"/>
+          <!-- Top bun -->
+          <path d="M67 95c0-15 13-24 31-24s31 9 31 24H67Z" fill="url(#hgBun)" stroke="#161823" stroke-width="2.1" stroke-linejoin="round"/>
+          <!-- Highlight & sesame seeds -->
+          <path d="M77 84c4-6 11-9 18-9" stroke="#FFF5D6" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>
+          <ellipse cx="91" cy="80" rx="2.2" ry="1.2" transform="rotate(-18 91 80)" fill="#FFF8E1"/>
+          <ellipse cx="102" cy="77" rx="2.2" ry="1.2" fill="#FFF8E1"/>
+          <ellipse cx="112" cy="82" rx="2.2" ry="1.2" transform="rotate(20 112 82)" fill="#FFF8E1"/>
+        </g>
+
+        <!-- Sparkles -->
+        <path d="M142 30v7m-3.5-3.5h7" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="57" cy="40" r="2.5" fill="#FF4D3D"/>
+      </svg>
+    </div>
+  </div>
+
+  <form id="ask">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="9" r="5.8"/>
+        <path d="m13.5 13.5 3.6 3.6"/>
+      </svg>
+      <input aria-label="输入想吃的品牌或券面" placeholder="想吃麦当劳，或者找60减30" id="query" maxlength="100" autocomplete="off" value="今天想吃麦当劳">
+    </div>
+    <button class="main" type="submit">看攻略</button>
+  </form>
+
+  <div class="tabs" role="group" aria-label="常用攻略">
+    <button type="button" data-key="mac">
+      <span class="tab-ico tab-ico-mac" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#DA291C"/>
+          <path d="M6.5 14.5c0-4.2 3.3-6.8 7.5-6.8s7.5 2.6 7.5 6.8h-15Z" fill="#FFC72C"/>
+          <rect x="6" y="15.7" width="16" height="2.8" rx="1.4" fill="#6E351A"/>
+          <path d="M7.2 19.6h13.6v.9a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2v-.9Z" fill="#FFC72C"/>
+          <circle cx="11.5" cy="11" r=".9" fill="#FFF7D1"/>
+          <circle cx="14.5" cy="10" r=".9" fill="#FFF7D1"/>
+          <circle cx="17" cy="11.6" r=".9" fill="#FFF7D1"/>
+        </svg>
+      </span>
+      <span class="tab-text"><span class="tab-title">麦当劳</span><small>两件套和外送</small></span>
+    </button>
+    <button type="button" data-key="kfc">
+      <span class="tab-ico tab-ico-kfc" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#E4002B"/>
+          <path d="M9.5 11.2 8.2 7.4l3-.6 1.2 4.4M13 11l.7-4.5 3 .4-.5 4.2M16.8 11.4l2.1-3.6 2.6 1.2-1.8 3" stroke="#FFD699" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.5 12h13l-1.6 10.2a1.6 1.6 0 0 1-1.6 1.3h-6.6a1.6 1.6 0 0 1-1.6-1.3L7.5 12Z" fill="#FFF"/>
+          <path d="M11 12.2v11.1M17 12.2v11.1" stroke="#E4002B" stroke-width="2.2"/>
+          <rect x="6.6" y="10.8" width="14.8" height="2.4" rx="1.2" fill="#FFF"/>
+        </svg>
+      </span>
+      <span class="tab-text"><span class="tab-title">肯德基</span><small>外卖券和套餐</small></span>
+    </button>
+    <button type="button" data-key="big">
+      <span class="tab-ico tab-ico-big" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#FFD100"/>
+          <path d="M5.5 9.2A1.7 1.7 0 0 1 7.2 7.5h13.6a1.7 1.7 0 0 1 1.7 1.7v2.4a2.4 2.4 0 0 0 0 4.8v2.4a1.7 1.7 0 0 1-1.7 1.7H7.2a1.7 1.7 0 0 1-1.7-1.7v-2.4a2.4 2.4 0 0 0 0-4.8V9.2Z" fill="#161823"/>
+          <path d="M11.4 8.6v10.8" stroke="#FFD100" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <path d="m14.8 11.4 2.2 2.4 2.2-2.4M17 13.8v4M14.8 15.2h4.4M14.8 16.8h4.4" stroke="#FFD100" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="tab-text"><span class="tab-title">大额券</span><small>40减20、60减30</small></span>
+    </button>
+    <button type="button" data-key="mix">
+      <span class="tab-ico tab-ico-mix" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#1F2433"/>
+          <rect x="7" y="5.5" width="14" height="17" rx="2.5" stroke="#FFF" stroke-width="1.7"/>
+          <rect x="9.5" y="8" width="9" height="3.6" rx="1" fill="#FFD100"/>
+          <circle cx="10.5" cy="15" r="1.1" fill="#FFF"/>
+          <circle cx="14" cy="15" r="1.1" fill="#FFF"/>
+          <circle cx="17.5" cy="15" r="1.1" fill="#FFD100"/>
+          <circle cx="10.5" cy="18.6" r="1.1" fill="#FFF"/>
+          <rect x="13" y="17.6" width="5.5" height="2" rx="1" fill="#FFD100"/>
+        </svg>
+      </span>
+      <span class="tab-text"><span class="tab-title">算凑单</span><small>换大券能省多少</small></span>
+    </button>
+  </div>
+
+  <p id="hint" aria-live="polite"></p>
+  <div class="copyrow">
+    <button class="main" id="copy" type="button">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="7" y="7" width="9.5" height="10.5" rx="2"/>
+        <path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-8A1.5 1.5 0 0 1 4.5 2h7A1.5 1.5 0 0 1 13 3.5V4"/>
+      </svg>
+      <span class="btn-text">复制群消息和链接</span>
+    </button>
+    <button id="plain" type="button" aria-controls="msg" aria-expanded="false">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 3.5h7.2L15.5 6.8V16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16V5A1.5 1.5 0 0 1 5 3.5Z"/>
+        <path d="M7 9.5h6M7 13h4"/>
+      </svg>
+      <span class="btn-text">看原文</span>
+    </button>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <textarea id="msg" hidden class="textarea" rows="10" aria-label="群消息正文" readonly></textarea>
+</section>
+
 <div class="tools">
-<details id="calc"><summary>填上价格，算最省的凑法</summary>
-<div class="inner"><p>只比较两张互斥的券。假设其他优惠和费用不变，加购价格全额计入新券门槛。</p>
-<div class="qbar"><button type="button" id="ex40">试算40减20</button><button type="button" id="ex60">试算60减30</button></div>
-<div class="calcgrid">
-<label>目标券<select id="voucher"><option value="40">满40减20</option><option value="60">满60减30</option></select></label>
-<label>计入门槛的金额（元）<input id="base" value="36" inputmode="decimal" maxlength="8"></label>
-<label>会失去的原券（元）<input id="loss" value="12" inputmode="decimal" maxlength="7"></label>
-<label>当前含费应付（元）<input id="pay" value="27" inputmode="decimal" maxlength="8"></label>
-<label class="wide">可加购单品的价格（元，用空格或逗号分隔）<input id="adds" inputmode="text" value="2 3 5 9" maxlength="125" placeholder="例如 3 5 7"></label>
-</div><div class="out" id="choice" aria-live="polite"></div>
-<div class="method">每个价格代表一份，可填相同的价格。最多12份，优先少花钱，同价时少加购。若活动按实付算门槛、叠券规则变化或增加包装费，请直接比两次结算合计。</div></div></details>
-<details id="refs"><summary>活动出处和有效期</summary><div class="inner"><p id="validity"></p><p>美团津贴只限活动页外送，部分地区和账号可见。京东的站内指南由AI整理，场次和门槛以本人活动页为准。品牌自有券和平台券分渠道比较。</p><div class="refs" id="sourceList"></div></div></details>
-<p class="meta">本地生成文字，不联网查询个人券包，也不会自动发送。打开来源链接时才会访问相应网站。计算器里填的金额不会写入群消息。</p>
-</div></div><section class="result" aria-label="当前攻略"><div class="by"><b>群友看到的步骤</b><span>点击卡片下方链接打开原页</span></div><div id="preview"></div><div class="smallnote" id="extra"></div></section>
-</main></div><div id="print" class="printguide"></div>
+  <details id="calc">
+    <summary>
+      <span class="sum-left">
+        <span class="sum-ico" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="2" width="12" height="14" rx="2"/>
+            <path d="M6 5.5h6M6 9h1.5M9.5 9H12M6 12h1.5M9.5 12H12"/>
+          </svg>
+        </span>
+        填上价格，算最省的凑法
+      </span>
+      <svg class="sum-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+    </summary>
+    <div class="inner">
+      <p>只比较两张互斥的券。假设其他优惠和费用不变，加购价格全额计入新券门槛。</p>
+      <div class="qbar">
+        <button type="button" id="ex40">试算40减20</button>
+        <button type="button" id="ex60">试算60减30</button>
+      </div>
+      <div class="calcgrid">
+        <label>目标券<select id="voucher"><option value="40">满40减20</option><option value="60">满60减30</option></select></label>
+        <label>计入门槛的金额（元）<input id="base" value="36" inputmode="decimal" maxlength="8"></label>
+        <label>会失去的原券（元）<input id="loss" value="12" inputmode="decimal" maxlength="7"></label>
+        <label>当前含费应付（元）<input id="pay" value="27" inputmode="decimal" maxlength="8"></label>
+        <label class="wide">可加购单品的价格（元，用空格或逗号分隔）<input id="adds" inputmode="text" value="2 3 5 9" maxlength="125" placeholder="例如 3 5 7"></label>
+      </div>
+      <div class="out" id="choice" aria-live="polite"></div>
+      <div class="method">每个价格代表一份，可填相同的价格。最多12份，优先少花钱，同价时少加购。若活动按实付算门槛、叠券规则变化或增加包装费，请直接比两次结算合计。</div>
+      <div class="calc-cross">
+        <span>需要同时算打包费、配送费与天天津贴叠加？</span>
+        <a href="../skills/meituan-local/群友版/麦当劳凑单试算.html">
+          打开完整凑单试算
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </details>
+
+  <details id="refs">
+    <summary>
+      <span class="sum-left">
+        <span class="sum-ico" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 10.5a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1"/>
+            <path d="M10.5 7.5a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1"/>
+          </svg>
+        </span>
+        活动出处和有效期
+      </span>
+      <svg class="sum-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+    </summary>
+    <div class="inner">
+      <p id="validity"></p>
+      <p>美团津贴只限活动页外送，部分地区和账号可见。京东的站内指南由AI整理，场次和门槛以本人活动页为准。品牌自有券和平台券分渠道比较。</p>
+      <div class="refs" id="sourceList"></div>
+    </div>
+  </details>
+
+  <p class="meta">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 2.2 3.5 4.4v4.3c0 3.4 2.3 6 5.5 7.1 3.2-1.1 5.5-3.7 5.5-7.1V4.4L9 2.2Z"/>
+      <path d="m6.8 9.1 1.5 1.5 3.1-3.2"/>
+    </svg>
+    <span>本地生成文字，不联网查询个人券包，也不会自动发送。打开来源链接时才会访问相应网站。计算器里填的金额不会写入群消息。</span>
+  </p>
+</div>
+</div>
+
+<section class="result" aria-label="当前攻略">
+  <div class="by">
+    <b>
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2.5 5A1.5 1.5 0 0 1 4 3.5h10A1.5 1.5 0 0 1 15.5 5v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 13v-2a2 2 0 0 0 0-4V5Z"/>
+      </svg>
+      群友看到的步骤
+    </b>
+    <span>点击卡片下方链接打开原页</span>
+  </div>
+  <div id="preview"></div>
+  <div class="smallnote" id="extra"></div>
+</section>
+</main>
+</div>
+
+<div id="print" class="printguide"></div>
+
 <script>
 const U={"mcdF":"https://www.mcdonalds.com.cn/page/latest-benefits","kfcB":"https://login.kfc.com.cn/CRM/superapp_wechat/cardbag.html","kfcApp":"https://apps.apple.com/cn/app/id587238847","city":"https://ec.sww.sh.gov.cn/shyw/2156.htm","mcdRetail":"https://www.mcdonalds.com.cn/news/20261221-VALUE/","mcdBurger":"https://www.mcdonalds.com.cn/news/20261214-Burger-2pcs/","mcdOrder":"https://mcd.cn/","kfcAppcn":"https://www.kfc.com.cn/app/index.html","jg":"https://pro.m.jd.com/mall/active/2BGmkjr2mbi81R4ozsAR1ragZcyh/index.html","jp":"https://pro.m.jd.com/mall/active/2aicp3xPNbmd35C517GyxYjiKN7x/index.html","jv":"https://pro.m.jd.com/mall/active/3F8kKo9k4wKvmQgtJJBzzr1JjdLH/index.html","mt":"https://source.meituan.com/food-delivery/tiantian-jintie-fanxian","jd":"https://dir.jd.com/guide/jd-geo-guide-you-hui-huo-dong-zen-me-yong","tb":"https://apps.apple.com/cn/app/id507161324"};
 const asOf='2026-12-29',end='2026-12-31';
@@ -79,16 +1486,32 @@ const $=s=>document.getElementById(s);
 const order=['mac','kfc','big','mix'];
 const mapQ={mac:'今天想吃麦当劳',kfc:'今天想吃肯德基',big:'有没有40减20或60减30',mix:'怎么凑单最省钱'};
 const drawings={
- mac:'<path d="M11 31c0-12 10-20 25-20s25 8 25 20Z M10 40c6-8 11 7 17 0s10 7 17 0 11 7 18-1M11 49h50c0 8-4 12-10 12H21c-6 0-10-4-10-12ZM22 24l2-1m11-5 2 1m10 4 2 1"/>',
- kfc:'<path d="m17 28-3-12 7-2 4 14m1-1 1-18 7 1-1 18m4 0 3-16 7 2-3 14m3 0 7-12 6 3-6 11M13 27q23 11 46 0l-5 34H18Z"/><path d="m28 43 8 6 9-8"/>',
- big:'<path d="M7 22h58v10a7 7 0 0 0 0 14v11H7V46a7 7 0 0 0 0-14Z"/><path d="M47 24v31" stroke-dasharray="3 5"/><path d="m20 46 13-14"/><circle cx="20" cy="32" r="2.5"/><circle cx="33" cy="46" r="2.5"/><path d="m32 6 1 6m-15-2 4 5m24-6-4 6"/>',
- mix:'<rect x="13" y="6" width="46" height="60" rx="7"/><rect x="21" y="14" width="30" height="13" rx="2"/><path d="M21 39h10m-5-5v10m14-5h10M22 50l8 8m0-8-8 8m18-7h10m-10 6h10"/>'};
-function arrowIcon(type){return '<svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+drawings[type]+'</svg>'}
-function portal(title,key){return '<a target="_blank" rel="noopener noreferrer" href="'+U[key]+'">'+title+'</a>'}
+ mac:'<rect x="4" y="4" width="64" height="64" rx="18" fill="#DA291C"/><path d="M16 34c0-10 8.5-16 20-16s20 6 20 16H16Z" fill="#FFC72C"/><path d="M23 26c3-3.5 7-5 12-5" stroke="#FFF4C2" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="36" width="44" height="7" rx="3.5" fill="#6B351A"/><path d="M16 34h40l-6 5-8-3-6 4-8-4-7 3-5-5Z" fill="#FFD100"/><path d="M17 45h38v2.5c0 3.6-2.9 6.5-6.5 6.5h-25c-3.6 0-6.5-2.9-6.5-6.5V45Z" fill="#FFC72C"/>',
+ kfc:'<rect x="4" y="4" width="64" height="64" rx="18" fill="#E4002B"/><path d="m22 28-3-10 7-2 3 12m2-1 1-12 7 1-1 11m4 0 4-10 6 2-3 9" fill="#FFCF70" stroke="#4D1119" stroke-width="2" stroke-linejoin="round"/><path d="M17 28h38l-4 27a3.5 3.5 0 0 1-3.5 3H24.5a3.5 3.5 0 0 1-3.5-3l-4-27Z" fill="#FFF"/><path d="M26 28.5v29M46 28.5v29" stroke="#E4002B" stroke-width="5.5"/><rect x="14.5" y="25" width="43" height="5.5" rx="2.75" fill="#FFF"/><circle cx="36" cy="43" r="5" fill="#E4002B"/>',
+ big:'<rect x="4" y="4" width="64" height="64" rx="18" fill="#FFD100"/><path d="M13 23a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v6.5a6.5 6.5 0 0 0 0 13V49a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4v-6.5a6.5 6.5 0 0 0 0-13V23Z" fill="#161823"/><path d="M28 21v30" stroke="#FFD100" stroke-width="2.2" stroke-dasharray="3.5 3.5"/><path d="m37 28 6 6.5 6-6.5M43 34.5v10.5M36.5 38h13M36.5 42.5h13" stroke="#FFD100" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="36" r="3.5" fill="#FF4D3D"/>',
+ mix:'<rect x="4" y="4" width="64" height="64" rx="18" fill="#2E3342"/><rect x="17" y="12" width="38" height="48" rx="6.5" fill="#FFF"/><rect x="23" y="18" width="26" height="10" rx="2.5" fill="#FFD100"/><circle cx="26" cy="37" r="2.8" fill="#161823"/><circle cx="36" cy="37" r="2.8" fill="#161823"/><circle cx="46" cy="37" r="2.8" fill="#FF4D3D"/><circle cx="26" cy="48" r="2.8" fill="#161823"/><rect x="33" y="45.2" width="16" height="5.6" rx="2.8" fill="#FFD100"/>'};
+const brandSvgs={
+ mt:'<svg class="src-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect width="18" height="18" rx="4.5" fill="#FFD100"/><path d="M6.3 5.2 7.5 8.1M11.7 5.2 10.5 8.1" stroke="#161823" stroke-width="1.7" stroke-linecap="round"/><path d="M5.3 10.4c0-2.1 1.6-3.4 3.7-3.4s3.7 1.3 3.7 3.4c0 1.8-1.5 3.1-3.7 3.1s-3.7-1.3-3.7-3.1Z" fill="#161823"/><circle cx="7.6" cy="10.2" r=".8" fill="#FFD100"/><circle cx="10.4" cy="10.2" r=".8" fill="#FFD100"/></svg>',
+ jd:'<svg class="src-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect width="18" height="18" rx="4.5" fill="#E1251B"/><path d="M5.2 7.2c.2-1.8 1.6-3 3.8-3s3.6 1.2 3.8 3l.6 4.4c.1 1.1-.8 2-2 2H6.6c-1.2 0-2.1-.9-2-2l.6-4.4Z" fill="#FFF"/><circle cx="7.4" cy="9.2" r=".95" fill="#E1251B"/><circle cx="10.6" cy="9.2" r=".95" fill="#E1251B"/></svg>',
+ tb:'<svg class="src-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect width="18" height="18" rx="4.5" fill="#FF5000"/><path d="M10.1 3.7 5.6 9.6h3.3l-.9 4.7 4.6-6H9.3l.8-4.6Z" fill="#FFF"/></svg>',
+ mac:'<svg class="src-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect width="18" height="18" rx="4.5" fill="#DA291C"/><path d="M4.2 9.8c0-2.8 2.2-4.5 4.8-4.5s4.8 1.7 4.8 4.5H4.2Z" fill="#FFC72C"/><rect x="4" y="10.6" width="10" height="1.9" rx=".9" fill="#6E351A"/><rect x="4.6" y="13" width="8.8" height="1.8" rx=".9" fill="#FFC72C"/></svg>',
+ kfc:'<svg class="src-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect width="18" height="18" rx="4.5" fill="#E4002B"/><path d="M5 7h8l-1 7.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8L5 7Z" fill="#FFF"/><path d="M7.3 7.2V15M10.7 7.2V15" stroke="#E4002B" stroke-width="1.5"/></svg>'
+};
+const srcBrand=key=>key.startsWith('mcd')?'mac':key.startsWith('kfc')?'kfc':key==='tb'?'tb':(key==='mt'||key==='city')?'mt':'jd';
+const extSvg='<svg class="ext-ico" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3H11v5.8M11 3 3.5 10.5"/></svg>';
+const cardPlatforms={
+ mac:[['mac','麦当劳官方'],['mt','美团外卖']],
+ kfc:[['kfc','肯德基官方'],['mt','美团外卖'],['tb','淘宝闪购']],
+ big:[['jd','京东秒送/PLUS'],['mt','美团神券']],
+ mix:[['mt','美团津贴/红包'],['jd','京东活动口径']]
+};
+function arrowIcon(type){return '<svg viewBox="0 0 72 72" aria-hidden="true" fill="none">'+drawings[type]+'</svg>'}
+function portal(title,key){return '<a class="portal-link" target="_blank" rel="noopener noreferrer" href="'+U[key]+'">'+brandSvgs[srcBrand(key)]+'<span>'+title+'</span>'+extSvg+'</a>'}
 function gcard(g,idx){
  const dateCaption=g.active?pretty(g.day):'常用入口 · 活动待复核';
  const foot=g.type==='big'?'场次、面额和资格看本人页面':g.type==='mix'?'例价仅用于解释凑单算法':g.active?'本期津贴至12月31日，部分账号可见':'按门店和个人券面核对';
- return '<article class="card '+g.type+'"><header class="caph"><div class="chipline"><span>外卖省钱小抄　/　'+dateCaption+'</span><span class="num">0'+idx+'　/　04</span></div><div class="bighead"><div><h2>'+g.title+'</h2><p>'+g.head+'</p></div>'+arrowIcon(g.type)+'</div></header><div class="middle">'+g.steps.map(([h,p],i)=>'<div class="step"><span class="idx">'+(i+1)+'</span><div><h3>'+h+'</h3><p>'+p+'</p></div></div>').join('')+'<div class="callout"><h3>'+g.note[0]+'</h3><p>'+g.note[1]+'</p></div><div class="endcap"><div class="links">'+g.urls.map(([title,k])=>portal(title,k)).join('')+'</div><div class="foot"><span>'+foot+'</span><span class="stamp">点上方链接</span></div></div></div></article>';
+ const plats=(cardPlatforms[g.type]||[]).map(([b,label])=>'<span class="cplat">'+brandSvgs[b]+'<span>'+label+'</span></span>').join('');
+ return '<article class="card '+g.type+'"><header class="caph"><div class="chipline"><span class="chip-brand"><i class="chip-dot"></i>外卖省钱助手 · '+dateCaption+'</span><span class="num">0'+idx+' / 04</span></div><div class="bighead"><div><h2>'+g.title+'</h2><p>'+g.head+'</p></div>'+arrowIcon(g.type)+'</div><div class="card-plats">'+plats+'</div></header><div class="middle">'+g.steps.map(([h,p],i)=>'<div class="step"><span class="idx">'+(i+1)+'</span><div><h3>'+h+'</h3><p>'+p+'</p></div></div>').join('')+'<div class="callout"><h3>'+g.note[0]+'</h3><p>'+g.note[1]+'</p></div><div class="endcap"><div class="links">'+g.urls.map(([title,k])=>portal(title,k)).join('')+'</div><div class="foot"><span>'+foot+'</span><span class="stamp">点上方链接直达</span></div></div></div></article>';
 }
 function plainText(g){
  const urls=g.urls.filter(([label,key])=>!['city','jd','kfcAppcn'].includes(key)||g.type==='mix'&&!g.active);
@@ -110,15 +1533,20 @@ function parseQ(value){
  return ['unknown'];
 }
 let current=null;
+function setBtnLabel(id,text){
+ const btn=$(id);
+ const span=btn.querySelector('.btn-text');
+ if(span)span.textContent=text;else btn.textContent=text;
+}
 function render(type,tier='all'){
  const valid=order.includes(type), today=isoDay();
- $('toast').textContent='';$('plain').setAttribute('aria-expanded','false');$('msg').hidden=true;$('plain').textContent='看原文';$('copy').disabled=$('plain').disabled=!valid;
+ $('toast').textContent='';$('plain').setAttribute('aria-expanded','false');$('msg').hidden=true;setBtnLabel('plain','看原文');$('copy').disabled=$('plain').disabled=!valid;
  document.querySelectorAll('[data-key]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.key===type)));
  $('hint').className=valid?'':'warn';
  if(!valid){
  current=null;$('msg').value='';$('extra').textContent='';
  const t=type==='both'?'两家都想看？请分别选麦当劳和肯德基。':type==='future'?'这里生成当天的攻略，其他日期请重新核实。':'还没有这条攻略的可靠资料。';
- $('hint').textContent=t;$('preview').innerHTML='<div class="placeholder"><h3>'+t+'</h3>已收录麦当劳、肯德基、两档大额券和凑单示例。选上方任意一项继续，未核对的品牌不会套用其他店的优惠。</div>';return
+ $('hint').textContent=t;$('preview').innerHTML='<div class="placeholder"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#FFF7CC"/><circle cx="22" cy="22" r="9" stroke="#161823" stroke-width="2.4"/><path d="m28.8 28.8 5.2 5.2" stroke="#161823" stroke-width="2.6" stroke-linecap="round"/><path d="M22 18.5v4M22 25.5h.01" stroke="#FF4D3D" stroke-width="2.4" stroke-linecap="round"/></svg><h3>'+t+'</h3>已收录麦当劳、肯德基、两档大额券和凑单示例。选上方任意一项继续，未核对的品牌不会套用其他店的优惠。</div>';return
  }
  const g=makeGuide(type,today,tier);current={type,tier,day:today};
  $('preview').innerHTML=gcard(g,order.indexOf(type)+1);$('msg').value=plainText(g);
@@ -127,7 +1555,7 @@ function render(type,tier='all'){
  if(type==='mix'){$('calc').open=true;example(tier==='60'?60:40)}
 }
 function select(type){$('query').value=mapQ[type];render(type)}
-function showOriginal(show){$('msg').hidden=!show;$('plain').setAttribute('aria-expanded',String(show));$('plain').textContent=show?'收起原文':'看原文'}
+function showOriginal(show){$('msg').hidden=!show;$('plain').setAttribute('aria-expanded',String(show));setBtnLabel('plain',show?'收起原文':'看原文')}
 async function copyNow(){
  if(!current)return;
  if(current.day!==isoDay()){render(current.type,current.tier);$('toast').textContent='日期已变更，先核对新内容再复制。';return}
@@ -178,7 +1606,7 @@ function example(v){
 function paintPrint(date){$('print').innerHTML=order.map((t,i)=>gcard(makeGuide(t,date),i+1)).join('')}
 $('ask').addEventListener('submit',e=>{e.preventDefault();render(...parseQ($('query').value))});
 $('query').addEventListener('input',()=>{$('copy').disabled=true;$('plain').disabled=true;showOriginal(false);$('hint').textContent='按回车或点“看攻略”更新内容。';$('toast').textContent=''});
-document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>{select(el.dataset.key);if(el.dataset.key==='mix' && window.innerWidth<=750)$('calc').scrollIntoView({block:'start'})}));
+document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>{select(el.dataset.key);if(el.dataset.key==='mix' && window.innerWidth<=780)$('calc').scrollIntoView({block:'start'})}));
 $('plain').addEventListener('click',()=>showOriginal($('msg').hidden));$('copy').addEventListener('click',copyNow);
 $('ex40').onclick=()=>example(40);$('ex60').onclick=()=>example(60);
 for(const id of ['base','voucher','pay','loss','adds'])$(id).addEventListener('input',showCalc);
@@ -188,4 +1616,6 @@ example(40);select('mac');paintPrint(isoDay());
 window.addEventListener('beforeprint',()=>paintPrint(isoDay()));
 function recheckDate(){if(current && !$('copy').disabled && current.day!==isoDay()){render(current.type,current.tier);$('toast').textContent='已按北京时间刷新日期，请核对内容。'}}
 window.addEventListener('pageshow',recheckDate);window.addEventListener('focus',recheckDate);document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheckDate()});
-</script></body></html>
+</script>
+</body>
+</html>
