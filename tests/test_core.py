@@ -9,7 +9,9 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 MT = ROOT / "skills" / "meituan-local"
 quote_meal = runpy.run_path(str(MT / "scripts/menu_quote.py"))["evaluate"]
-check_link = runpy.run_path(str(ROOT / "tools/meituan_link.py"))["check"]
+links = runpy.run_path(str(ROOT / "tools/meituan_link.py"))
+check_link = links["check"]
+inspect_entry = links["inspect_entry"]
 check_receipt = runpy.run_path(str(MT / "本机封装源码/receipt.py"))["check"]
 OPTIONS = "各可用优惠中较低的组合"
 
@@ -53,6 +55,23 @@ class BasketTests(unittest.TestCase):
 
 
 class LinkTests(unittest.TestCase):
+    def test_desktop_actions(self):
+        code = "#小程序://美团外卖/每日活动/EXAMPLEONLY"
+        self.assertEqual(inspect_entry(code)["shortCode"], code)
+        self.assertNotIn("url", inspect_entry(code))
+        url = "https://example.meituan.com/sale?a=1"
+        card = "<pagepath>pages/web?url=" + quote(url, safe="") + "</pagepath>"
+        self.assertEqual(inspect_entry(card)["url"], url)
+
+    def test_no_action_for_ambiguous_or_private_data(self):
+        for value in ["pages/coupons/index", "#小程序://美团/ONE #小程序://美团/TWO",
+                      "https://example.meituan.com/?uid=1234",
+                      "https://meituan.com/?url=https%3A%2F%2Fexample.net",
+                      "https://meituan.com/?%74oken=fake", "https://meituan.com@invalid.com",
+                      "https://evilmeituan.com", "https://meituan.com:444/",
+                      "https://meituan.com/?x=13900000001", "券" * 100000]:
+            self.assertEqual(set(inspect_entry(value)), {"message"})
+
     def test_short_code_is_not_an_activity_url(self):
         self.assertNotIn("网址", check_link("#小程序://美团/EXAMPLEONLY", True))
 

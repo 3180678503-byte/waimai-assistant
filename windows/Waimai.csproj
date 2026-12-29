@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Waimai</RootNamespace>
+    <Product>外卖省钱助手</Product>
+    <Description>美团领券、领券攻略与凑单试算</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="obj/tools.zip" LogicalName="tools.zip" />
+    <EmbeddedResource Include="obj/runtime.json" LogicalName="runtime.json" />
+    <EmbeddedResource Include="../tools/meituan_link.py" LogicalName="meituan_link.py" />
+    <Content Include="../web/外卖攻略生成器.html" Link="web/外卖攻略生成器.html" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../skills/meituan-local/群友版/麦当劳凑单试算.html" Link="skills/meituan-local/群友版/麦当劳凑单试算.html" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="Waimai.Tests" />
+  </ItemGroup>
+</Project>

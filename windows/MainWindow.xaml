@@ -1,0 +1,1660 @@
+<Window x:Class="Waimai.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="外卖省钱助手"
+        Width="980"
+        Height="700"
+        MinWidth="740"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F4F0"
+        Foreground="#141414"
+        FontFamily="Microsoft YaHei UI, Microsoft YaHei, Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <!-- Color Palette -->
+        <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F5F4F0"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#FAF9F6"/>
+        <SolidColorBrush x:Key="MutedSurfaceBrush" Color="#F2F0EA"/>
+
+        <SolidColorBrush x:Key="InkPrimaryBrush" Color="#141414"/>
+        <SolidColorBrush x:Key="InkSecondaryBrush" Color="#57554F"/>
+        <SolidColorBrush x:Key="InkMutedBrush" Color="#8C8980"/>
+        <SolidColorBrush x:Key="InkDisabledBrush" Color="#B5B2A8"/>
+
+        <SolidColorBrush x:Key="BorderHairlineBrush" Color="#EAE7E0"/>
+        <SolidColorBrush x:Key="BorderControlBrush" Color="#DCD8CE"/>
+        <SolidColorBrush x:Key="BorderControlHoverBrush" Color="#C2BDB2"/>
+
+        <SolidColorBrush x:Key="BrandYellowBrush" Color="#FFD000"/>
+        <SolidColorBrush x:Key="BrandYellowHoverBrush" Color="#F5C400"/>
+        <SolidColorBrush x:Key="BrandYellowPressedBrush" Color="#E5B400"/>
+        <SolidColorBrush x:Key="BrandYellowSoftBrush" Color="#FFF8D6"/>
+        <SolidColorBrush x:Key="BrandYellowBorderBrush" Color="#EED26B"/>
+        <SolidColorBrush x:Key="BrandYellowFocusBrush" Color="#E0AC00"/>
+
+        <SolidColorBrush x:Key="TomatoRedBrush" Color="#E8453C"/>
+        <SolidColorBrush x:Key="TomatoRedHoverBrush" Color="#D63830"/>
+        <SolidColorBrush x:Key="TomatoRedSoftBrush" Color="#FFF1F0"/>
+        <SolidColorBrush x:Key="TomatoRedBorderBrush" Color="#F7C6C3"/>
+
+        <!-- Subtle Card Elevation -->
+        <DropShadowEffect x:Key="CardShadow"
+                          Color="#1C1A15"
+                          BlurRadius="16"
+                          ShadowDepth="2"
+                          Direction="270"
+                          Opacity="0.045"/>
+
+        <DropShadowEffect x:Key="PrimaryButtonShadow"
+                          Color="#C49A00"
+                          BlurRadius="12"
+                          ShadowDepth="3"
+                          Direction="270"
+                          Opacity="0.22"/>
+
+        <!-- Card Style -->
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderHairlineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+        </Style>
+
+        <!-- Clean Thin ScrollBar Style -->
+        <Style x:Key="SlimScrollBarThumbStyle" TargetType="Thumb">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="ThumbRect"
+                                Background="#D4D0C7"
+                                CornerRadius="3"
+                                Margin="2,1,2,1"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ThumbRect" Property="Background" Value="#B4AFA4"/>
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="ThumbRect" Property="Background" Value="#969186"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="MinWidth" Value="10"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Opacity="0" IsHitTestVisible="False"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource SlimScrollBarThumbStyle}"/>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Opacity="0" IsHitTestVisible="False"/>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Orientation" Value="Horizontal">
+                    <Setter Property="Width" Value="Auto"/>
+                    <Setter Property="MinWidth" Value="0"/>
+                    <Setter Property="Height" Value="10"/>
+                    <Setter Property="MinHeight" Value="10"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ScrollBar">
+                                <Grid Background="Transparent">
+                                    <Track x:Name="PART_Track" IsDirectionReversed="False">
+                                        <Track.DecreaseRepeatButton>
+                                            <RepeatButton Opacity="0" IsHitTestVisible="False"/>
+                                        </Track.DecreaseRepeatButton>
+                                        <Track.Thumb>
+                                            <Thumb Style="{StaticResource SlimScrollBarThumbStyle}"/>
+                                        </Track.Thumb>
+                                        <Track.IncreaseRepeatButton>
+                                            <RepeatButton Opacity="0" IsHitTestVisible="False"/>
+                                        </Track.IncreaseRepeatButton>
+                                    </Track>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Primary Sunny Yellow Button -->
+        <Style x:Key="PrimaryYellowButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BrandYellowBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="#F0BE00"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}"
+                                Effect="{StaticResource PrimaryButtonShadow}">
+                            <ContentPresenter x:Name="ContentSite"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BrandYellowHoverBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#E0AE00"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BrandYellowPressedBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#CFA000"/>
+                                <Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource InkPrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F2ECCF"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#E5DEC0"/>
+                                <Setter TargetName="Bd" Property="Effect" Value="{x:Null}"/>
+                                <Setter TargetName="ContentSite" Property="Opacity" Value="0.48"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Emphasized Warm Secondary Button (for Authorize / Renew) -->
+        <Style x:Key="AccentSecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BrandYellowSoftBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrandYellowBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="13,0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FFF0B3"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#E6BE42"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FCE58B"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#D9B032"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandYellowFocusBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F7F6F2"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#EAE7E0"/>
+                                <Setter TargetName="ContentSite" Property="Opacity" Value="0.45"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Neutral Secondary Button -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderControlBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="13,0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F7F6F2"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BorderControlHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EFECE5"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#B5B0A4"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandYellowFocusBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F8F7F4"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#ECEAE4"/>
+                                <Setter TargetName="ContentSite" Property="Opacity" Value="0.45"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Subtle Danger Button (for Forget Local Authorization) -->
+        <Style x:Key="DangerSecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="#B8352E"/>
+            <Setter Property="BorderBrush" Value="#EBD4D2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="13,0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource TomatoRedSoftBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource TomatoRedBorderBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource TomatoRedBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FCE2E0"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#EFA5A0"/>
+                                <Setter Property="Foreground" Value="{StaticResource TomatoRedHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource TomatoRedBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F8F7F4"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#ECEAE4"/>
+                                <Setter TargetName="ContentSite" Property="Opacity" Value="0.45"/>
+                                <Setter Property="Foreground" Value="{StaticResource InkDisabledBrush}"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sidebar Utility Tool Button -->
+        <Style x:Key="SidebarToolButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F6F4EE"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#EAE6DC"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EFECE3"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#DFDBD0"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandYellowFocusBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Inline Link Button (Strictly Button, Not Hyperlink) -->
+        <Style x:Key="LinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#A66A00"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <TextBlock x:Name="LabelText"
+                                       Text="{TemplateBinding Content}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BrandYellowSoftBrush}"/>
+                                <Setter TargetName="LabelText" Property="TextDecorations" Value="Underline"/>
+                                <Setter Property="Foreground" Value="#7A4C00"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FCEAB0"/>
+                                <Setter Property="Foreground" Value="#5C3800"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BrandYellowSoftBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{StaticResource InkDisabledBrush}"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Refined PasswordBox Style -->
+        <Style x:Key="ModernPasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="SelectionBrush" Value="{StaticResource BrandYellowBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderControlBrush}"/>
+            <Setter Property="BorderThickness" Value="1.2"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BorderControlHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandYellowFocusBrush}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#FFFEFA"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F5F4F0"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#E6E3DC"/>
+                                <Setter Property="Foreground" Value="{StaticResource InkDisabledBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Refined CheckBox Style -->
+        <Style x:Key="ModernCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="CheckBoxBorder"
+                                    Grid.Column="0"
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,1,9,0"
+                                    VerticalAlignment="Top"
+                                    Background="{StaticResource SurfaceBrush}"
+                                    BorderBrush="#C7C2B6"
+                                    BorderThickness="1.5"
+                                    CornerRadius="5">
+                                <Path x:Name="CheckMark"
+                                      Data="M 3.5,8.5 L 7,12 L 13.5,4.5"
+                                      Stroke="#141414"
+                                      StrokeThickness="2.1"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter Grid.Column="1"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="{StaticResource BrandYellowFocusBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckBoxBorder" Property="Background" Value="{StaticResource BrandYellowBrush}"/>
+                                <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="#E0AE00"/>
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="{StaticResource InkPrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="CheckBoxBorder" Property="Background" Value="#F2F0EA"/>
+                                <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="#DFDCD4"/>
+                                <Setter Property="Foreground" Value="{StaticResource InkDisabledBrush}"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Root Desktop Layout: Crisp White Sidebar + Warm Gray Workspace -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="222"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Brand & Navigation Sidebar -->
+        <Border Grid.Column="0"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderHairlineBrush}"
+                BorderThickness="0,0,1,0">
+            <Grid Margin="16,20,16,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header with Original Takeaway Bag Vector Emblem -->
+                <Grid Grid.Row="0" Margin="2,0,2,22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- App Icon Badge -->
+                    <Border Grid.Column="0"
+                            Width="40"
+                            Height="40"
+                            CornerRadius="11"
+                            Margin="0,0,11,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFE047" Offset="0"/>
+                                <GradientStop Color="#FFD000" Offset="0.6"/>
+                                <GradientStop Color="#F7BE00" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Viewbox Width="26" Height="26" Stretch="Uniform">
+                            <Canvas Width="32" Height="32">
+                                <!-- Bag handle -->
+                                <Path Data="M 11,11 C 11,5.5 21,5.5 21,11"
+                                      Stroke="#141414"
+                                      StrokeThickness="2.4"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"/>
+                                <!-- Bag body -->
+                                <Path Data="M 6.5,11 L 25.5,11 L 26.8,25.5 Q 27,28 24.5,28 L 7.5,28 Q 5,28 5.2,25.5 Z"
+                                      Fill="#141414"/>
+                                <!-- Subtle folded cuff line -->
+                                <Path Data="M 7.5,14.5 L 24.5,14.5"
+                                      Stroke="#3A3832"
+                                      StrokeThickness="1.2"/>
+                                <!-- Sunny smile/voucher emblem on bag -->
+                                <Path Data="M 12,19.5 Q 16,23.2 20,19.5"
+                                      Stroke="#FFD000"
+                                      StrokeThickness="2.2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"/>
+                                <!-- Small tomato-red corner tag -->
+                                <Ellipse Canvas.Left="21.5" Canvas.Top="7.5" Width="6" Height="6" Fill="#E8453C" Stroke="#FFD000" StrokeThickness="1.2"/>
+                            </Canvas>
+                        </Viewbox>
+                    </Border>
+
+                    <!-- Brand Title -->
+                    <TextBlock Grid.Column="1"
+                               Text="外卖省钱助手"
+                               FontSize="15.5"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource InkPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- Middle Navigation & Tools -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <!-- Active Page Group -->
+                        <TextBlock Text="当前功能"
+                                   FontSize="11.5"
+                                   FontWeight="Medium"
+                                   Foreground="{StaticResource InkMutedBrush}"
+                                   Margin="6,0,0,7"/>
+
+                        <!-- Active Indicator: 美团领券 (non-interactive status card) -->
+                        <Border Background="{StaticResource BrandYellowSoftBrush}"
+                                BorderBrush="{StaticResource BrandYellowBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="10,10"
+                                Margin="0,0,0,20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Meituan Yellow-Black Mini Badge -->
+                                <Border Grid.Column="0"
+                                        Background="{StaticResource BrandYellowBrush}"
+                                        BorderBrush="#E5B700"
+                                        BorderThickness="1"
+                                        CornerRadius="5"
+                                        Padding="6,2"
+                                        Margin="0,0,9,0"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="美团"
+                                               FontSize="11"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource InkPrimaryBrush}"/>
+                                </Border>
+                                <TextBlock Grid.Column="1"
+                                           Text="美团领券"
+                                           FontSize="13.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource InkPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                                <Ellipse Grid.Column="2"
+                                         Width="6"
+                                         Height="6"
+                                         Fill="{StaticResource TomatoRedBrush}"
+                                         VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Utility Tools Section -->
+                        <TextBlock Text="实用工具"
+                                   FontSize="11.5"
+                                   FontWeight="Medium"
+                                   Foreground="{StaticResource InkMutedBrush}"
+                                   Margin="6,0,0,7"/>
+
+                        <!-- GuideButton -->
+                        <Button x:Name="GuideButton"
+                                Style="{StaticResource SidebarToolButtonStyle}"
+                                Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="30"
+                                        Height="30"
+                                        CornerRadius="7"
+                                        Background="#FFF8D6"
+                                        Margin="0,0,10,0">
+                                    <Viewbox Width="16" Height="16" Stretch="Uniform">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Data="M 4,5.5 C 4,4.4 4.9,3.5 6,3.5 L 11,3.5 C 12.1,3.5 13,4.4 13,5.5 L 13,19.5 C 12.2,18.7 11.1,18.2 9.8,18.2 L 4,18.2 Z"
+                                                  Stroke="#141414"
+                                                  StrokeThickness="1.8"
+                                                  StrokeLineJoin="Round"/>
+                                            <Path Data="M 20,5.5 C 20,4.4 19.1,3.5 18,3.5 L 13,3.5 L 13,19.5 C 13.8,18.7 14.9,18.2 16.2,18.2 L 20,18.2 Z"
+                                                  Stroke="#141414"
+                                                  StrokeThickness="1.8"
+                                                  StrokeLineJoin="Round"/>
+                                            <Path Data="M 16,8.5 L 18,8.5 M 16,12 L 18,12"
+                                                  Stroke="#E8453C"
+                                                  StrokeThickness="1.8"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="领券攻略"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource InkPrimaryBrush}"/>
+                                    <TextBlock Text="打开离线图文指南"
+                                               FontSize="11"
+                                               Foreground="{StaticResource InkMutedBrush}"
+                                               Margin="0,1,0,0"/>
+                                </StackPanel>
+                                <Viewbox Grid.Column="2" Width="12" Height="12" VerticalAlignment="Center" Opacity="0.45">
+                                    <Canvas Width="16" Height="16">
+                                        <Path Data="M 6,3.5 L 10.5,8 L 6,12.5"
+                                              Stroke="#141414"
+                                              StrokeThickness="1.8"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </Grid>
+                        </Button>
+
+                        <!-- CalculatorButton -->
+                        <Button x:Name="CalculatorButton"
+                                Style="{StaticResource SidebarToolButtonStyle}"
+                                Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="30"
+                                        Height="30"
+                                        CornerRadius="7"
+                                        Background="#FFF1F0"
+                                        Margin="0,0,10,0">
+                                    <Viewbox Width="16" Height="16" Stretch="Uniform">
+                                        <Canvas Width="24" Height="24">
+                                            <Rectangle Canvas.Left="4.5" Canvas.Top="3" Width="15" Height="18" RadiusX="2.5" RadiusY="2.5"
+                                                       Stroke="#141414" StrokeThickness="1.8"/>
+                                            <Rectangle Canvas.Left="7.5" Canvas.Top="6" Width="9" Height="3.8" RadiusX="1" RadiusY="1"
+                                                       Fill="#FFD000" Stroke="#141414" StrokeThickness="1.2"/>
+                                            <Ellipse Canvas.Left="7.8" Canvas.Top="12.5" Width="2.2" Height="2.2" Fill="#141414"/>
+                                            <Ellipse Canvas.Left="11.2" Canvas.Top="12.5" Width="2.2" Height="2.2" Fill="#141414"/>
+                                            <Ellipse Canvas.Left="14.6" Canvas.Top="12.5" Width="2.2" Height="2.2" Fill="#E8453C"/>
+                                            <Ellipse Canvas.Left="7.8" Canvas.Top="16" Width="2.2" Height="2.2" Fill="#141414"/>
+                                            <Ellipse Canvas.Left="11.2" Canvas.Top="16" Width="2.2" Height="2.2" Fill="#141414"/>
+                                            <Ellipse Canvas.Left="14.6" Canvas.Top="16" Width="2.2" Height="2.2" Fill="#E8453C"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="凑单试算"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource InkPrimaryBrush}"/>
+                                    <TextBlock Text="打开离线满减计算"
+                                               FontSize="11"
+                                               Foreground="{StaticResource InkMutedBrush}"
+                                               Margin="0,1,0,0"/>
+                                </StackPanel>
+                                <Viewbox Grid.Column="2" Width="12" Height="12" VerticalAlignment="Center" Opacity="0.45">
+                                    <Canvas Width="16" Height="16">
+                                        <Path Data="M 6,3.5 L 10.5,8 L 6,12.5"
+                                              Stroke="#141414"
+                                              StrokeThickness="1.8"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </Grid>
+                        </Button>
+
+                        <!-- MiniButton -->
+                        <Button x:Name="MiniButton"
+                                Style="{StaticResource SidebarToolButtonStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="30"
+                                        Height="30"
+                                        CornerRadius="7"
+                                        Background="#EAF8F0"
+                                        Margin="0,0,10,0">
+                                    <Viewbox Width="16" Height="16" Stretch="Uniform">
+                                        <Canvas Width="24" Height="24">
+                                            <!-- WeChat Mini Program Interlocking Loop Emblem -->
+                                            <Path Data="M 10.8,15.2 L 10.8,8.5 C 10.8,6.2 12.6,4.5 14.8,4.5 C 17.0,4.5 18.8,6.2 18.8,8.5 C 18.8,10.6 17.2,12.3 15.1,12.4"
+                                                  Stroke="#07C160"
+                                                  StrokeThickness="2.2"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"/>
+                                            <Path Data="M 13.2,8.8 L 13.2,15.5 C 13.2,17.8 11.4,19.5 9.2,19.5 C 7.0,19.5 5.2,17.8 5.2,15.5 C 5.2,13.4 6.8,11.7 8.9,11.6"
+                                                  Stroke="#07C160"
+                                                  StrokeThickness="2.2"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="小程序券"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource InkPrimaryBrush}"/>
+                                    <TextBlock Text="检查微信活动入口"
+                                               FontSize="11"
+                                               Foreground="{StaticResource InkMutedBrush}"
+                                               Margin="0,1,0,0"/>
+                                </StackPanel>
+                                <Viewbox Grid.Column="2" Width="12" Height="12" VerticalAlignment="Center" Opacity="0.45">
+                                    <Canvas Width="16" Height="16">
+                                        <Path Data="M 6,3.5 L 10.5,8 L 6,12.5"
+                                              Stroke="#141414"
+                                              StrokeThickness="1.8"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Concise Personal Non-Official Disclaimer -->
+                <Border Grid.Row="2"
+                        Background="{StaticResource SubtleSurfaceBrush}"
+                        BorderBrush="#EFECE6"
+                        BorderThickness="1"
+                        CornerRadius="9"
+                        Padding="11,10"
+                        Margin="0,12,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="0,0,5,0">
+                                <Canvas Width="16" Height="16">
+                                    <Ellipse Canvas.Left="1.5" Canvas.Top="1.5" Width="13" Height="13"
+                                             Stroke="#8C8980" StrokeThickness="1.5"/>
+                                    <Line X1="8" Y1="7.2" X2="8" Y2="11.4" Stroke="#8C8980" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    <Ellipse Canvas.Left="7.1" Canvas.Top="4.3" Width="1.8" Height="1.8" Fill="#8C8980"/>
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="个人项目 · 非官方"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource InkSecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="本客户端为个人独立工具，非美团官方产品。仅在您本人主动点击时执行领券与查询。"
+                                   FontSize="11"
+                                   LineHeight="17"
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource InkMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Right Main Workspace Container (Dashboard / AuthPanel switch in same slot) -->
+        <Grid Grid.Column="1" Background="{StaticResource AppBackgroundBrush}">
+
+            <!-- ======================== 1. DEFAULT DASHBOARD VIEW ======================== -->
+            <Grid x:Name="Dashboard" Visibility="Visible">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="0">
+                    <Border Padding="24,20,24,20"
+                            MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*" MinHeight="185"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Row 0: Workspace Top Header + Login Status Capsule -->
+                            <Grid Grid.Row="0" Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="美团领券"
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource InkPrimaryBrush}"
+                                               VerticalAlignment="Center"/>
+                                    <Border Background="{StaticResource BrandYellowBrush}"
+                                            BorderBrush="#E5B700"
+                                            BorderThickness="1"
+                                            CornerRadius="5"
+                                            Padding="7,2"
+                                            Margin="10,1,0,0"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="美团"
+                                                   FontSize="11.5"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource InkPrimaryBrush}"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Dynamic Login Status Display -->
+                                <Border Grid.Column="1"
+                                        Background="{StaticResource SurfaceBrush}"
+                                        BorderBrush="{StaticResource BorderHairlineBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="16"
+                                        Padding="12,6"
+                                        VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="7"
+                                                 Height="7"
+                                                 Fill="#C4BFAF"
+                                                 VerticalAlignment="Center"
+                                                 Margin="0,0,7,0"/>
+                                        <TextBlock Text="登录状态："
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource InkMutedBrush}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="StatusText"
+                                                   Text="尚未检查登录"
+                                                   FontSize="12.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource InkPrimaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Row 1: Hero Card — Today's Free Voucher Pack + Original Takeaway Vector Art -->
+                            <Border Grid.Row="1"
+                                    Style="{StaticResource CardBorderStyle}"
+                                    Margin="0,0,0,14">
+                                <Grid>
+                                    <!-- Top thin sunny brand accent line matching card radius -->
+                                    <Border Height="3.5"
+                                            VerticalAlignment="Top"
+                                            CornerRadius="11,11,0,0"
+                                            Background="{StaticResource BrandYellowBrush}"/>
+
+                                    <Grid Margin="22,20,20,20">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Left Hero Copy & Main CTA -->
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <!-- Meta Badges -->
+                                            <WrapPanel Margin="0,0,0,9">
+                                                <Border Background="{StaticResource TomatoRedSoftBrush}"
+                                                        BorderBrush="{StaticResource TomatoRedBorderBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="5"
+                                                        Padding="8,2.5"
+                                                        Margin="0,0,8,4">
+                                                    <TextBlock Text="当日免费权益包"
+                                                               FontSize="11.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TomatoRedBrush}"/>
+                                                </Border>
+                                                <Border Background="{StaticResource MutedSurfaceBrush}"
+                                                        CornerRadius="5"
+                                                        Padding="8,2.5"
+                                                        Margin="0,0,0,4">
+                                                    <TextBlock Text="每天最多尝试 1 次 · 不下单不付款"
+                                                               FontSize="11.5"
+                                                               Foreground="{StaticResource InkSecondaryBrush}"/>
+                                                </Border>
+                                            </WrapPanel>
+
+                                            <TextBlock Text="美团当日免费权益包"
+                                                       FontSize="18"
+                                                       FontWeight="Bold"
+                                                       Foreground="{StaticResource InkPrimaryBrush}"
+                                                       TextWrapping="Wrap"/>
+
+                                            <TextBlock Text="需先由本人授权，每天最多尝试 1 次。券种由美团决定，可能含外卖或到店等其他品类，仅领券、不下单不付款。"
+                                                       FontSize="12.5"
+                                                       LineHeight="20"
+                                                       Foreground="{StaticResource InkSecondaryBrush}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,6,0,16"/>
+
+                                            <!-- Primary Claim CTA -->
+                                            <WrapPanel VerticalAlignment="Center">
+                                                <Button x:Name="ClaimButton"
+                                                        Style="{StaticResource PrimaryYellowButtonStyle}"
+                                                        Margin="0,0,12,0">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Viewbox Width="17" Height="17" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                            <Canvas Width="24" Height="24">
+                                                                <!-- Perforated Coupon Ticket Vector -->
+                                                                <Path Data="M 3,7.5 C 3,6.4 3.9,5.5 5,5.5 L 19,5.5 C 20.1,5.5 21,6.4 21,7.5 L 21,10 C 19.6,10 18.5,11 18.5,12 C 18.5,13 19.6,14 21,14 L 21,16.5 C 21,17.6 20.1,18.5 19,18.5 L 5,18.5 C 3.9,18.5 3,17.6 3,16.5 L 3,14 C 4.4,14 5.5,13 5.5,12 C 5.5,11 4.4,10 3,10 Z"
+                                                                      Stroke="#141414"
+                                                                      StrokeThickness="2"
+                                                                      StrokeLineJoin="Round"/>
+                                                                <Line X1="9.5" Y1="6.5" X2="9.5" Y2="17.5"
+                                                                      Stroke="#141414"
+                                                                      StrokeThickness="1.6"
+                                                                      StrokeDashArray="2,2"/>
+                                                                <Path Data="M 13,10.2 L 15,12.2 L 17,10.2 M 15,12.2 L 15,15.5 M 13.3,13.5 L 16.7,13.5"
+                                                                      Stroke="#141414"
+                                                                      StrokeThickness="1.7"
+                                                                      StrokeStartLineCap="Round"
+                                                                      StrokeEndLineCap="Round"
+                                                                      StrokeLineJoin="Round"/>
+                                                            </Canvas>
+                                                        </Viewbox>
+                                                        <TextBlock Text="领今日免费券"
+                                                                   FontSize="14.5"
+                                                                   FontWeight="Bold"
+                                                                   VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <TextBlock Text="需先完成本机授权"
+                                                           FontSize="12"
+                                                           Foreground="{StaticResource InkMutedBrush}"
+                                                           VerticalAlignment="Center"
+                                                           Margin="0,6,0,6"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+
+                                        <!-- Right Original Takeaway Illustration: Yellow Bag + Burger + Fries + Coupon -->
+                                        <Viewbox Grid.Column="1"
+                                                 Width="166"
+                                                 Height="124"
+                                                 Margin="16,0,0,0"
+                                                 VerticalAlignment="Center"
+                                                 Stretch="Uniform">
+                                            <Canvas Width="200" Height="150">
+                                                <!-- Soft studio sunny circle backdrop -->
+                                                <Ellipse Canvas.Left="36" Canvas.Top="9" Width="134" Height="134" Fill="#FFF7CC"/>
+                                                <Ellipse Canvas.Left="24" Canvas.Top="119" Width="154" Height="16" Fill="#EFE9D5"/>
+
+                                                <!-- Decorative geometric sparkles -->
+                                                <Path Data="M 32,36 L 34.5,30 L 37,36 L 43,38.5 L 37,41 L 34.5,47 L 32,41 L 26,38.5 Z"
+                                                      Fill="#FFD000"/>
+                                                <Ellipse Canvas.Left="168" Canvas.Top="24" Width="7" Height="7" Fill="#E8453C"/>
+                                                <Ellipse Canvas.Left="176" Canvas.Top="44" Width="5" Height="5" Fill="#F2CA46"/>
+                                                <Ellipse Canvas.Left="24" Canvas.Top="64" Width="5" Height="5" Fill="#E8453C" Opacity="0.7"/>
+
+                                                <!-- Back-Right: Crispy Fries in Tomato-Red Carton -->
+                                                <Canvas>
+                                                    <!-- Golden Fries -->
+                                                    <Rectangle Canvas.Left="129" Canvas.Top="42" Width="6.5" Height="30" RadiusX="2.5" RadiusY="2.5" Fill="#F5B800">
+                                                        <Rectangle.RenderTransform>
+                                                            <RotateTransform Angle="-11" CenterX="3" CenterY="26"/>
+                                                        </Rectangle.RenderTransform>
+                                                    </Rectangle>
+                                                    <Rectangle Canvas.Left="137" Canvas.Top="34" Width="6.8" Height="36" RadiusX="2.5" RadiusY="2.5" Fill="#FFE047"/>
+                                                    <Rectangle Canvas.Left="145" Canvas.Top="38" Width="6.8" Height="34" RadiusX="2.5" RadiusY="2.5" Fill="#FFD000"/>
+                                                    <Rectangle Canvas.Left="153" Canvas.Top="35" Width="6.5" Height="35" RadiusX="2.5" RadiusY="2.5" Fill="#F7C000">
+                                                        <Rectangle.RenderTransform>
+                                                            <RotateTransform Angle="6" CenterX="3" CenterY="28"/>
+                                                        </Rectangle.RenderTransform>
+                                                    </Rectangle>
+                                                    <Rectangle Canvas.Left="160" Canvas.Top="43" Width="6.2" Height="28" RadiusX="2.5" RadiusY="2.5" Fill="#FFE047">
+                                                        <Rectangle.RenderTransform>
+                                                            <RotateTransform Angle="13" CenterX="3" CenterY="24"/>
+                                                        </Rectangle.RenderTransform>
+                                                    </Rectangle>
+                                                    <!-- Tomato-Red Fries Box -->
+                                                    <Path Data="M 125,62 Q 147,71 171,62 L 165,112 Q 164.5,117 159.5,117 L 136.5,117 Q 131.5,117 131,112 Z"
+                                                          Fill="#E8453C"
+                                                          Stroke="#C9332B"
+                                                          StrokeThickness="1.3"
+                                                          StrokeLineJoin="Round"/>
+                                                    <!-- Subtle right shade on box -->
+                                                    <Path Data="M 157,66.5 L 170.5,62.2 L 164.8,112 Q 164.3,116.5 159.5,116.5 L 154,116.5 Z"
+                                                          Fill="#D4372F"
+                                                          Opacity="0.65"/>
+                                                    <!-- Sunny emblem on fries box -->
+                                                    <Ellipse Canvas.Left="142" Canvas.Top="80" Width="12" Height="12" Fill="#FFD000"/>
+                                                </Canvas>
+
+                                                <!-- Center Hero: Sunny Yellow Takeaway Delivery Bag -->
+                                                <Canvas>
+                                                    <!-- Bag Handles -->
+                                                    <Path Data="M 73,41 C 73,20 105,20 105,41"
+                                                          Stroke="#1C1A16"
+                                                          StrokeThickness="3.6"
+                                                          StrokeStartLineCap="Round"
+                                                          StrokeEndLineCap="Round"/>
+                                                    <Path Data="M 78,41 C 78,27 100,27 100,41"
+                                                          Stroke="#E0AF00"
+                                                          StrokeThickness="2"
+                                                          Opacity="0.5"/>
+                                                    <!-- Bag Side Depth Panel -->
+                                                    <Path Data="M 121,42 L 131,48 L 134,116 Q 134,122 128,122 L 122,122 Z"
+                                                          Fill="#EBB800"
+                                                          Stroke="#D4A300"
+                                                          StrokeThickness="1.2"
+                                                          StrokeLineJoin="Round"/>
+                                                    <!-- Main Bag Body -->
+                                                    <Path Data="M 52,42 L 122,42 L 126,117 Q 126,123 120,123 L 54,123 Q 48,123 48,117 Z"
+                                                          Stroke="#D4A300"
+                                                          StrokeThickness="1.4"
+                                                          StrokeLineJoin="Round">
+                                                        <Path.Fill>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Color="#FFE24D" Offset="0"/>
+                                                                <GradientStop Color="#FFD000" Offset="0.55"/>
+                                                                <GradientStop Color="#F7C200" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Path.Fill>
+                                                    </Path>
+                                                    <!-- Folded Top Cuff -->
+                                                    <Rectangle Canvas.Left="51.5" Canvas.Top="42" Width="71" Height="11" RadiusX="2" RadiusY="2" Fill="#F2BD00"/>
+                                                    <Line X1="52" Y1="53" X2="122" Y2="53" Stroke="#D9A700" StrokeThickness="1.1"/>
+                                                    <!-- Dark-Ink Meituan-Style Bag Tag -->
+                                                    <Rectangle Canvas.Left="68" Canvas.Top="68" Width="38" Height="23" RadiusX="6" RadiusY="6" Fill="#141414"/>
+                                                    <Path Data="M 79,78.5 Q 87,85 95,78.5"
+                                                          Stroke="#FFD000"
+                                                          StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round"
+                                                          StrokeEndLineCap="Round"/>
+                                                    <Ellipse Canvas.Left="80" Canvas.Top="73.5" Width="2.6" Height="2.6" Fill="#FFD000"/>
+                                                    <Ellipse Canvas.Left="91.4" Canvas.Top="73.5" Width="2.6" Height="2.6" Fill="#FFD000"/>
+                                                </Canvas>
+
+                                                <!-- Front-Left: Gourmet Burger -->
+                                                <Canvas>
+                                                    <!-- Bottom Bun -->
+                                                    <Path Data="M 22,115 L 74,115 L 74,120 Q 74,126 66,126 L 30,126 Q 22,126 22,120 Z"
+                                                          Fill="#F2A43A"
+                                                          Stroke="#D18422"
+                                                          StrokeThickness="1.3"/>
+                                                    <!-- Beef Patty -->
+                                                    <Rectangle Canvas.Left="19" Canvas.Top="107" Width="58" Height="9.5" RadiusX="4.5" RadiusY="4.5"
+                                                               Fill="#6E3B26" Stroke="#522918" StrokeThickness="1.2"/>
+                                                    <!-- Melted Cheddar Corner -->
+                                                    <Path Data="M 27,107 L 43,115.5 L 57,107 Z"
+                                                          Fill="#FFD000"
+                                                          Stroke="#E0B000"
+                                                          StrokeThickness="1"
+                                                          StrokeLineJoin="Round"/>
+                                                    <!-- Fresh Tomato Slice -->
+                                                    <Rectangle Canvas.Left="22" Canvas.Top="102" Width="52" Height="5.5" RadiusX="2.5" RadiusY="2.5"
+                                                               Fill="#E8453C"/>
+                                                    <!-- Crisp Lettuce Wave -->
+                                                    <Path Data="M 19,102 Q 25,96 31,101 Q 37,105 43,100 Q 49,96 55,101 Q 61,105 67,100 Q 73,96 77,102"
+                                                          Stroke="#47A84A"
+                                                          StrokeThickness="3.8"
+                                                          StrokeStartLineCap="Round"
+                                                          StrokeEndLineCap="Round"/>
+                                                    <!-- Sesame Top Bun -->
+                                                    <Path Data="M 21,100 C 21,79 75,79 75,100 Z"
+                                                          Fill="#F7B345"
+                                                          Stroke="#D18422"
+                                                          StrokeThickness="1.3"
+                                                          StrokeLineJoin="Round"/>
+                                                    <!-- Bun Gloss Highlight -->
+                                                    <Path Data="M 31,91 C 35,85 45,84 52,85"
+                                                          Stroke="#FFE4A8"
+                                                          StrokeThickness="2.2"
+                                                          StrokeStartLineCap="Round"/>
+                                                    <!-- Sesame Seeds -->
+                                                    <Ellipse Canvas.Left="39" Canvas.Top="87" Width="3.5" Height="2.2" Fill="#FFF9E6"/>
+                                                    <Ellipse Canvas.Left="50" Canvas.Top="88" Width="3.5" Height="2.2" Fill="#FFF9E6"/>
+                                                    <Ellipse Canvas.Left="44" Canvas.Top="93" Width="3.5" Height="2.2" Fill="#FFF9E6"/>
+                                                    <Ellipse Canvas.Left="59" Canvas.Top="91" Width="3.5" Height="2.2" Fill="#FFF9E6"/>
+                                                </Canvas>
+
+                                                <!-- Front-Right Floating: Perforated Takeaway Coupon Ticket -->
+                                                <Canvas Canvas.Left="104" Canvas.Top="88">
+                                                    <Canvas.RenderTransform>
+                                                        <RotateTransform Angle="-7" CenterX="38" CenterY="20"/>
+                                                    </Canvas.RenderTransform>
+                                                    <!-- Ticket Outer Shape with Side Notches -->
+                                                    <Path Data="M 4,0 L 72,0 Q 76,0 76,4 L 76,14 C 72,14 72,24 76,24 L 76,34 Q 76,38 72,38 L 4,38 Q 0,38 0,34 L 0,24 C 4,24 4,14 0,14 L 0,4 Q 0,0 4,0 Z"
+                                                          Fill="#FFFFFF"
+                                                          Stroke="#E8453C"
+                                                          StrokeThickness="1.8"
+                                                          StrokeLineJoin="Round"/>
+                                                    <!-- Tomato-Red Left Stub -->
+                                                    <Path Data="M 4,1 L 24,1 L 24,37 L 4,37 Q 1,37 1,34 L 1,24.5 C 5.5,24 5.5,14 1,13.5 L 1,4 Q 1,1 4,1 Z"
+                                                          Fill="#E8453C"/>
+                                                    <!-- Perforation Dashes -->
+                                                    <Line X1="24" Y1="4" X2="24" Y2="34"
+                                                          Stroke="#FFFFFF"
+                                                          StrokeThickness="1.3"
+                                                          StrokeDashArray="2.2,2.2"/>
+                                                    <!-- Pure Graphic Currency Mark on Stub (No Fake Price) -->
+                                                    <Path Data="M 9,12 L 13,17 L 17,12 M 13,17 L 13,26 M 9.5,20 L 16.5,20 M 9.5,23 L 16.5,23"
+                                                          Stroke="#FFFFFF"
+                                                          StrokeThickness="1.8"
+                                                          StrokeStartLineCap="Round"
+                                                          StrokeEndLineCap="Round"
+                                                          StrokeLineJoin="Round"/>
+                                                    <!-- Clean Ticket Graphic Bars -->
+                                                    <Rectangle Canvas.Left="32" Canvas.Top="10" Width="32" Height="5" RadiusX="2.5" RadiusY="2.5" Fill="#141414"/>
+                                                    <Rectangle Canvas.Left="32" Canvas.Top="19" Width="22" Height="4" RadiusX="2" RadiusY="2" Fill="#FFD000"/>
+                                                    <Rectangle Canvas.Left="32" Canvas.Top="26" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#E5E1D8"/>
+                                                </Canvas>
+                                            </Canvas>
+                                        </Viewbox>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <!-- Row 2: Account Authorization & Utility Actions Card -->
+                            <Border Grid.Row="2"
+                                    Style="{StaticResource CardBorderStyle}"
+                                    Padding="20,14,12,8"
+                                    Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,8,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="授权管理与常用操作"
+                                                   FontSize="13.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource InkPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="凭证仅加密存于本机当前 Windows 账户"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource InkMutedBrush}"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <WrapPanel>
+                                        <!-- AuthorizeButton -->
+                                        <Button x:Name="AuthorizeButton"
+                                                Style="{StaticResource AccentSecondaryButtonStyle}"
+                                                Margin="0,0,8,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Viewbox Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M 12,3 L 19.5,6 L 19.5,12.2 C 19.5,16.8 16.3,20.2 12,21.5 C 7.7,20.2 4.5,16.8 4.5,12.2 L 4.5,6 Z"
+                                                              Stroke="#141414" StrokeThickness="2" StrokeLineJoin="Round"/>
+                                                        <Path Data="M 9,12.2 L 11.2,14.4 L 15.5,9.8"
+                                                              Stroke="#141414" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="首次授权或续期" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                        <!-- QueryButton -->
+                                        <Button x:Name="QueryButton"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,8,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Viewbox Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Ellipse Canvas.Left="3.5" Canvas.Top="3.5" Width="17" Height="17"
+                                                                 Stroke="#141414" StrokeThickness="1.9"/>
+                                                        <Path Data="M 12,7.5 L 12,12.2 L 15.5,14.2"
+                                                              Stroke="#141414" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="回查最近一次" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                        <!-- StatusButton -->
+                                        <Button x:Name="StatusButton"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,8,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Viewbox Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Ellipse Canvas.Left="8" Canvas.Top="4" Width="8" Height="8"
+                                                                 Stroke="#141414" StrokeThickness="1.9"/>
+                                                        <Path Data="M 4.5,20 C 5.2,16.2 8.2,14.2 12,14.2 C 15.8,14.2 18.8,16.2 19.5,20"
+                                                              Stroke="#141414" StrokeThickness="1.9" StrokeStartLineCap="Round"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="检查登录" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                        <!-- CheckButton -->
+                                        <Button x:Name="CheckButton"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,8,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Viewbox Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M 3.5,12.5 L 7.5,12.5 L 10,6.5 L 14,17.5 L 16.5,12.5 L 20.5,12.5"
+                                                              Stroke="#141414" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="环境自检" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                        <!-- ForgetButton -->
+                                        <Button x:Name="ForgetButton"
+                                                Style="{StaticResource DangerSecondaryButtonStyle}"
+                                                Margin="0,0,8,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Viewbox Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M 5,7 L 19,7 M 9,7 L 9,4.8 C 9,4.3 9.4,4 10,4 L 14,4 C 14.6,4 15,4.3 15,4.8 L 15,7"
+                                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                        <Path Data="M 6.8,7 L 7.8,19.2 C 7.9,19.8 8.4,20.2 9,20.2 L 15,20.2 C 15.6,20.2 16.1,19.8 16.2,19.2 L 17.2,7"
+                                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.9" StrokeLineJoin="Round"/>
+                                                        <Line X1="10.2" Y1="11" X2="10.2" Y2="16.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                        <Line X1="13.8" Y1="11" X2="13.8" Y2="16.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="移除本机授权" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Row 3: Scrollable Result & Output Display Card -->
+                            <Border Grid.Row="3"
+                                    Style="{StaticResource CardBorderStyle}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Result Card Header -->
+                                    <Border Grid.Row="0"
+                                            BorderBrush="#F0EDE6"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="20,12">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border Width="3.5"
+                                                        Height="14"
+                                                        CornerRadius="2"
+                                                        Background="{StaticResource BrandYellowBrush}"
+                                                        Margin="0,0,8,0"/>
+                                                <TextBlock Text="操作结果与回执"
+                                                           FontSize="13.5"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource InkPrimaryBrush}"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="执行日志与券包回执将显示于此"
+                                                       FontSize="11.5"
+                                                       Foreground="{StaticResource InkMutedBrush}"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Scrollable Output Area -->
+                                    <Border Grid.Row="1"
+                                            Background="{StaticResource SubtleSurfaceBrush}"
+                                            BorderBrush="#EFECE6"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Margin="16,12,16,16">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                                      HorizontalScrollBarVisibility="Disabled"
+                                                      Padding="14,12">
+                                            <TextBlock x:Name="Output"
+                                                       TextWrapping="Wrap"
+                                                       FontSize="13"
+                                                       LineHeight="23"
+                                                       Foreground="#2E2D29"
+                                                       Text="1. 点击「首次授权或续期」完成本人登录&#x0a;2. 点击「领今日免费券」领取当日免费权益包&#x0a;3. 领取回执与检查结果会显示在这里"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ======================== 2. SWITCHABLE AUTH PANEL VIEW ======================== -->
+            <Grid x:Name="AuthPanel" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="0">
+                    <Border Padding="24,24,24,24"
+                            MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+                        <Border Style="{StaticResource CardBorderStyle}"
+                                MaxWidth="520"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center">
+                            <Grid>
+                                <!-- Top Sunny Accent Bar matching card radius -->
+                                <Border Height="3.5"
+                                        VerticalAlignment="Top"
+                                        CornerRadius="11,11,0,0"
+                                        Background="{StaticResource BrandYellowBrush}"/>
+
+                                <StackPanel Margin="28,26,28,26">
+                                    <!-- Auth Header -->
+                                    <Grid Margin="0,0,0,16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0"
+                                                Width="42"
+                                                Height="42"
+                                                CornerRadius="11"
+                                                Background="{StaticResource BrandYellowSoftBrush}"
+                                                BorderBrush="{StaticResource BrandYellowBorderBrush}"
+                                                BorderThickness="1"
+                                                Margin="0,0,13,0"
+                                                VerticalAlignment="Center">
+                                            <Viewbox Width="20" Height="20" Stretch="Uniform">
+                                                <Canvas Width="24" Height="24">
+                                                    <Path Data="M 12,3 L 19.5,6 L 19.5,12.2 C 19.5,16.8 16.3,20.2 12,21.5 C 7.7,20.2 4.5,16.8 4.5,12.2 L 4.5,6 Z"
+                                                          Stroke="#141414" StrokeThickness="1.9" StrokeLineJoin="Round"/>
+                                                    <Rectangle Canvas.Left="9.2" Canvas.Top="11.2" Width="5.6" Height="4.8" RadiusX="1" RadiusY="1"
+                                                               Fill="#141414"/>
+                                                    <Path Data="M 10.3,11.2 L 10.3,9.6 C 10.3,8.5 11.1,7.8 12,7.8 C 12.9,7.8 13.7,8.5 13.7,9.6 L 13.7,11.2"
+                                                          Stroke="#141414" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                </Canvas>
+                                            </Viewbox>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border Background="{StaticResource BrandYellowBrush}"
+                                                        BorderBrush="#E5B700"
+                                                        BorderThickness="1"
+                                                        CornerRadius="5"
+                                                        Padding="6,1.5"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock Text="美团"
+                                                               FontSize="11"
+                                                               FontWeight="Bold"
+                                                               Foreground="{StaticResource InkPrimaryBrush}"/>
+                                                </Border>
+                                                <TextBlock Text="授权登录美团账号"
+                                                           FontSize="17.5"
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource InkPrimaryBrush}"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock Text="仅由本人发起短信验证，用于本机查询与领取当日免费券"
+                                                       FontSize="12"
+                                                       Foreground="{StaticResource InkMutedBrush}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Border Height="1"
+                                            Background="#F0EDE6"
+                                            Margin="0,0,0,18"/>
+
+                                    <!-- Step 1: Phone Input & Consent Panel -->
+                                    <StackPanel x:Name="PhonePanel" Visibility="Visible">
+                                        <TextBlock Text="本人美团手机号"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource InkPrimaryBrush}"
+                                                   Margin="0,0,0,7"/>
+
+                                        <PasswordBox x:Name="PhoneInput"
+                                                     MaxLength="11"
+                                                     Style="{StaticResource ModernPasswordBoxStyle}"/>
+
+                                        <TextBlock Text="请输入 11 位中国大陆手机号（输入过程自动掩码保护）"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource InkMutedBrush}"
+                                                   Margin="2,5,0,14"/>
+
+                                        <!-- Local Verification & Encryption Notice Box -->
+                                        <Border Background="{StaticResource SubtleSurfaceBrush}"
+                                                BorderBrush="{StaticResource BorderHairlineBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="8"
+                                                Padding="13,11"
+                                                Margin="0,0,0,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Viewbox Grid.Column="0" Width="15" Height="15" Margin="0,2,9,0" VerticalAlignment="Top">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Ellipse Canvas.Left="2.5" Canvas.Top="2.5" Width="19" Height="19"
+                                                                 Stroke="#8C8980" StrokeThickness="1.9"/>
+                                                        <Line X1="12" Y1="10.8" X2="12" Y2="16.8"
+                                                              Stroke="#8C8980" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                        <Ellipse Canvas.Left="10.8" Canvas.Top="6.7" Width="2.4" Height="2.4" Fill="#8C8980"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="手机号和验证码由本机直接交给美团验证。凭证、脱敏号码和最近一笔回执随当前 Windows 用户加密保存在本机，可移除。授权不会领券或下单。"
+                                                           FontSize="12.5"
+                                                           LineHeight="20"
+                                                           TextWrapping="Wrap"
+                                                           Foreground="{StaticResource InkSecondaryBrush}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- Agreement Link Buttons (All Button, No Hyperlink) -->
+                                        <WrapPanel VerticalAlignment="Center" Margin="0,0,0,12">
+                                            <TextBlock Text="请先查阅协议："
+                                                       FontSize="12"
+                                                       Foreground="{StaticResource InkMutedBrush}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,2,0"/>
+                                            <Button x:Name="RulesButton"
+                                                    Content="服务使用规则"
+                                                    Style="{StaticResource LinkButtonStyle}"/>
+                                            <TextBlock Text="·"
+                                                       FontSize="12"
+                                                       Foreground="#C7C2B6"
+                                                       VerticalAlignment="Center"
+                                                       Margin="2,0"/>
+                                            <Button x:Name="TermsButton"
+                                                    Content="用户协议"
+                                                    Style="{StaticResource LinkButtonStyle}"/>
+                                            <TextBlock Text="·"
+                                                       FontSize="12"
+                                                       Foreground="#C7C2B6"
+                                                       VerticalAlignment="Center"
+                                                       Margin="2,0"/>
+                                            <Button x:Name="PrivacyButton"
+                                                    Content="隐私政策"
+                                                    Style="{StaticResource LinkButtonStyle}"/>
+                                        </WrapPanel>
+
+                                        <!-- Active User Consent CheckBox -->
+                                        <CheckBox x:Name="Consent"
+                                                  Style="{StaticResource ModernCheckBoxStyle}"
+                                                  Margin="0,2,0,0">
+                                            <TextBlock Text="已阅读并同意上述协议和本机保存"
+                                                       TextWrapping="Wrap"
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource InkPrimaryBrush}"/>
+                                        </CheckBox>
+                                    </StackPanel>
+
+                                    <!-- Step 2: 6-Digit SMS Verification Code Panel (Sibling, Collapsed by Default) -->
+                                    <StackPanel x:Name="CodePanel" Visibility="Collapsed">
+                                        <Border Background="{StaticResource BrandYellowSoftBrush}"
+                                                BorderBrush="{StaticResource BrandYellowBorderBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="5"
+                                                Padding="8,2.5"
+                                                HorizontalAlignment="Left"
+                                                Margin="0,0,0,12">
+                                            <TextBlock Text="第二步 · 短信验证"
+                                                       FontSize="11.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#8A5C00"/>
+                                        </Border>
+
+                                        <TextBlock Text="6 位短信验证码"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource InkPrimaryBrush}"
+                                                   Margin="0,0,0,7"/>
+
+                                        <PasswordBox x:Name="CodeInput"
+                                                     MaxLength="6"
+                                                     Style="{StaticResource ModernPasswordBoxStyle}"/>
+
+                                        <TextBlock Text="请输入美团发送到您手机的 6 位数字验证码。验证码仅直接提交至美团校验，不会明文存储。"
+                                                   FontSize="12"
+                                                   LineHeight="19"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{StaticResource InkSecondaryBrush}"
+                                                   Margin="2,8,0,0"/>
+                                    </StackPanel>
+
+                                    <!-- Shared Status & Error Hint TextBlock -->
+                                    <TextBlock x:Name="AuthHint"
+                                               Text="请填写本人手机号并勾选同意协议后继续。"
+                                               TextWrapping="Wrap"
+                                               FontSize="12.5"
+                                               LineHeight="19"
+                                               Foreground="{StaticResource InkSecondaryBrush}"
+                                               Margin="2,14,2,0"/>
+
+                                    <!-- Shared Action Buttons -->
+                                    <Grid Margin="0,18,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Button x:Name="CancelButton"
+                                                Grid.Column="0"
+                                                Content="取消"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                MinWidth="96"
+                                                Height="42"
+                                                FontSize="13.5"/>
+
+                                        <Button x:Name="ContinueButton"
+                                                Grid.Column="1"
+                                                Content="同意并发送验证码"
+                                                Style="{StaticResource PrimaryYellowButtonStyle}"
+                                                Height="42"
+                                                Margin="10,0,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Border>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

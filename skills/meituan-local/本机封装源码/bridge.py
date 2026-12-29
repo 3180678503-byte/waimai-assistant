@@ -31,7 +31,7 @@ def put(path, obj):
         json.dump(obj, f, separators=(',',':'), ensure_ascii=False)
 
 def cli(*args):
-    p = subprocess.run([sys.executable, '-ISB', str(root/'transport.py')],
+    p = subprocess.run([sys.executable, '-ISB', '-X', 'utf8', str(root/'transport.py')],
         input=json.dumps(args).encode(), cwd=root/'provider',
         capture_output=True, timeout=55, check=False)
     try:
