@@ -28,10 +28,10 @@ python3 -ISB skills/meituan-local/scripts/menu_quote.py < examples/basket.json
 | 需求 | 入口 | 使用条件 |
 | --- | --- | --- |
 | 先查品牌优惠或找大额券 | [waimai-deals](skills/waimai-deals/SKILL.md) | 需要有实时搜索能力的助手。生成可转发步骤，每人自己领 |
-| 美团领当天免费券包 | [meituan-local](skills/meituan-local/使用说明.md) | macOS，本地构建并由本人授权。登录有效时按需复用钥匙串 |
+| 美团领当天免费券包 | [Windows 客户端](windows/README.md) · [Mac 客户端](skills/meituan-local/使用说明.md) | 本机构建，由本人授权。登录有效时按需复用授权 |
 | 只想临时验证美团，或查淘宝闪购、京东外卖 | [waimai-live](skills/waimai-live/使用说明.md) | 美团另有临时授权模式。淘宝和京东只查公开推广口令，需在对应App核实 |
 | 核对麦麦省券、试算麦乐送 | [mcd-lazy](skills/mcd-lazy/SKILL.md) | macOS、Swift、uv和[麦当劳中国MCP](https://open.mcd.cn/mcp)的个人授权。与美团分开计价 |
-| 核对已提供的美团路径或小程序卡片 | [离线链接检查](docs/活动链接.md) | 只读用户提供的内容，不联网、不获取微信聊天记录 |
+| 核对已提供的美团路径或小程序卡片 | Windows 侧栏「小程序券」或[离线链接检查](docs/活动链接.md) | 本机检查，不读取微信。微信专属活动仍需本人进入原活动领取 |
 | 整理可分享的点单步骤 | [离线攻略生成器](web/外卖攻略生成器.html) | 内置固定日期示例。过期后回到通用步骤，最新活动需另查 |
 
 使用支持Agent Skills的助手时，按需加载上表中某一个目录的`SKILL.md`。仅看公开活动优先选`waimai-deals`。美团的两种登录方式任选一种，不要反复申请同一天的权益包。
@@ -39,6 +39,14 @@ python3 -ISB skills/meituan-local/scripts/menu_quote.py < examples/basket.json
 > 我今天想吃麦当劳，一人外送。查公开券、店券和津贴，给出领取入口和点餐步骤。如果无法核实门店实付，列出还要看哪些费用。
 
 > 我手里有满40减20和满60减30。按能用的店分别算原单和加购，只有实际省钱才推荐凑单。
+
+## Windows 桌面版
+
+安装 Python 3.11 或更高版本（带 pip）和 .NET 10 SDK。双击根目录的「启动外卖助手.cmd」。首次会下载并校验依赖，在本机生成 `dist\windows\Waimai.exe`，以后可直接打开。只使用网页版时无需安装这些工具。
+
+- 美团领券先由本人选择「首次授权或续期」，完成短信验证后再点击「领今日免费券」。界面也可检查登录、回查最近一笔和移除本机授权。
+- 「领券攻略」和「凑单试算」用默认浏览器打开本地页面。「小程序券」可以检查分享码、页面路径及卡片里的美团网页。专属活动和当日券包分开处理。
+- [本机构建、测试与凭证存储说明](windows/README.md)
 
 ## 美团Mac版
 

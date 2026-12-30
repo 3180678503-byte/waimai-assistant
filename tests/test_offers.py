@@ -55,7 +55,8 @@ for basket,want in [
     assert [x['above_lowest_complete'] for x in result]==want,result
     n+=1
 print('verified',n,'cases')
-example=json.loads(subprocess.check_output([sys.executable,'-B',str(p),'--help'],text=True).split('\n\n')[1])
-out=json.loads(subprocess.check_output([sys.executable,'-B',str(p)],text=True,input=json.dumps(example)))
+cli=[sys.executable,'-ISB','-X','utf8',str(p)]
+example=json.loads(subprocess.check_output([*cli,'--help'],encoding='utf-8').split('\n\n')[1])
+out=json.loads(subprocess.check_output(cli,encoding='utf-8',input=json.dumps(example)))
 assert out['offers'][1]['cost']=='17.50'
 print('verified CLI on help example')

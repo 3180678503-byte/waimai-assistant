@@ -28,8 +28,15 @@ with zipfile.ZipFile(store,'w') as z,zipfile.ZipFile(zip_path) as source:
         add(z,i,(root/i).read_bytes())
     for p in sorted((root/'deps').rglob('*')):
         if p.is_file() and not p.is_symlink() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pyo') and p.name!='.lock' and p.parent.name!='bin':
-            add(z,str(p.relative_to(root)),p.read_bytes())
+            add(z,p.relative_to(root).as_posix(),p.read_bytes())
 blob=store.getvalue()
+if sys.argv[1:] == ['--windows']:
+    (root/'tools.zip').write_bytes(blob)
+    (root/'runtime.json').write_text(json.dumps({
+        "Python": str(interpreter), "PythonDigest": sha(interpreter.read_bytes()),
+        "ArchiveDigest": sha(blob)
+    }), encoding='utf-8')
+    sys.exit(0)
 text='let archiveDigest="'+sha(blob)+'"\nlet pythonDigest="'+sha(interpreter.read_bytes())+'"\nlet embeddedPayload="""\n'+base64.encodebytes(blob).decode()+'"""\n'
 if not str(interpreter).isascii() or any(ord(c)<32 for c in str(interpreter)):
     raise SystemExit('Please choose a Python executable with an ASCII path')

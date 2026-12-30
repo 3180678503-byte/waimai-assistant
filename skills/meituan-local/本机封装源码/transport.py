@@ -20,7 +20,7 @@ def piped(argv, **kwargs):
     # identical arguments, in an isolated interpreter and with an anonymous pipe.
     if len(argv) < 3 or argv[0] != sys.executable or Path(argv[1]).resolve() != scripts / 'skill_cache_cli.py':
         raise ValueError("Unexpected process")
-    return start([sys.executable, '-ISB', '-c', CACHE_RUN], input=json.dumps(argv[1:]), **kwargs)
+    return start([sys.executable, '-ISB', '-X', 'utf8', '-c', CACHE_RUN], input=json.dumps(argv[1:]), **kwargs)
 
 subprocess.run = piped
 args = json.load(sys.stdin)

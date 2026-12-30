@@ -1,89 +1,1082 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>外卖凑单试算 · 麦当劳示例</title>
+<title>外卖省钱助手｜麦当劳凑单试算</title>
 <style>
-:root{--ink:#162e29;--muted:#52655d;--line:#d7ded2;--cream:#f7f6ef;--mint:#e7f4e8;--accent:#154e3d;--lime:#e5f899;--orange:#ffcc77}
-*{box-sizing:border-box}html{color:var(--ink);background:var(--cream);font:16px/1.55 system-ui,-apple-system,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
-body{max-width:1100px;margin:0 auto;padding:26px 22px 40px}header,.spread,.row,nav,.chipbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}
-header{font-size:14px;font-weight:680;padding:0 0 15px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}
-.logo{width:34px;height:34px;background:var(--accent);color:var(--lime);border-radius:11px;display:grid;place-items:center}
-h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;line-height:1.2;margin:22px 0 8px}p{margin:4px 0 14px}h2{font-size:19px;margin:0 0 10px}h3,summary{font-size:16px;font-weight:660}
-nav{margin:20px 0 18px;gap:4px;background:#e5e9dd;padding:4px;border-radius:14px;width:max-content;max-width:100%}
-button,input,select{font:inherit;color:inherit;line-height:1.35;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;max-width:100%}input{font-weight:520;width:100%;font-size:16px}
-button,summary,label:has([type=checkbox]){cursor:pointer}button{font-size:14px;font-weight:630;padding:10px 13px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #329f87;outline-offset:2px}
-nav button{background:none;border:none;padding:10px 21px}nav button[aria-pressed=true]{background:var(--accent);color:white}button.muted{background:none}button.add{color:var(--accent);font-size:14px;background:var(--mint);border-color:transparent}
-small,.hint,footer,label{color:var(--muted);font-size:14px}label{display:block;font-weight:580}label input,label select{margin-top:5px;color:var(--ink)}input::placeholder{color:#758178;font-weight:400}input[type=checkbox]{accent-color:var(--accent);vertical-align:-2px;width:16px;height:16px;margin:0 6px 0 0}
-.main{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}.box{background:#fff;border:1px solid var(--line);padding:21px;border-radius:19px;margin-bottom:14px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields>*,.main>*,.mini>*{min-width:0}.full{grid-column:1/-1}.chipbox{gap:8px;margin:10px 0 13px}.chipbox label{color:var(--ink);font-weight:640;padding:9px 11px;background:var(--cream);border:1px solid var(--line);border-radius:11px}.chipbox label:has(:checked){background:var(--lime);border-color:#a8c354}
-.mini{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.mini input{padding:9px}.mini button{min-height:41px}
-details{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}details>summary{margin-bottom:5px}details[open]>summary{margin-bottom:12px}summary::marker{color:var(--accent)}
-.side{position:sticky;top:14px}.result{background:var(--accent);color:white;border-radius:19px;padding:22px;overflow-wrap:anywhere}.result h2{color:var(--lime);font-size:15px;font-weight:600}.price{font-size:clamp(29px,3.6vw,39px);font-weight:760;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
-.result p{color:#e3f1e6;font-size:15px;margin-bottom:9px}.result .mainnote{color:white;font-size:18px;font-weight:690}.result .sep{height:1px;background:#ffffff3a;margin:14px 0}.result .warn{color:var(--orange)}.guide{background:#f0efe2;margin-top:14px}.guide ol{font-size:15px;margin:0;padding-left:21px}.guide li{padding:4px 0}
-.extra,.choice{margin-top:14px;padding:14px;border-radius:14px;background:var(--cream)}.extra .spread,.choice .spread{margin-bottom:12px}.extra .fields{gap:11px}.line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:8px 0;font-size:14px}.line b{flex-shrink:0}
-[hidden]{display:none!important}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}#demo{border-radius:12px;padding:11px 14px;margin-bottom:16px;background:#ffedcc;color:#754311}
-@media(max-width:760px){body{padding:15px 14px 28px}.main{grid-template-columns:1fr;gap:0}.side{position:static}.box,.result{padding:17px}.result{scroll-margin-top:10px}nav{width:100%;flex-wrap:nowrap}nav button{flex:1;padding:10px 5px}.fields{gap:12px}.chipbox{gap:6px}.chipbox label{padding:8px}.spread button{padding:8px 10px}.view{display:block!important;width:100%;background:var(--accent);color:#fff;margin:0 0 12px}}.view{display:none}
-</style></head>
+:root{
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --surface-sub:#f8f9fb;
+  --surface-warm:#fffcf0;
+  --ink:#161823;
+  --ink-2:#3d4152;
+  --muted:#6e7385;
+  --subtle:#8f95a6;
+  --border:#e8eaef;
+  --border-strong:#d4d8e2;
+  --yellow:#ffd100;
+  --yellow-hover:#f5c400;
+  --yellow-active:#e8b700;
+  --yellow-soft:#fff7cc;
+  --yellow-border:#f2c929;
+  --tomato:#ff4d3d;
+  --tomato-soft:#fff1ef;
+  --orange:#ff6b2b;
+  --green:#009e60;
+  --dark-card:#1a1d26;
+  --shadow-sm:0 2px 10px rgba(22,24,35,.045),0 0 0 1px rgba(22,24,35,.04);
+  --shadow-card:0 12px 32px rgba(22,24,35,.1),0 2px 6px rgba(22,24,35,.05);
+  --radius-md:12px;
+  --radius-lg:16px;
+  --radius-xl:20px;
+}
+*{box-sizing:border-box}
+html{
+  color-scheme:light;
+  color:var(--ink);
+  background:var(--bg);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+body{margin:0;background:var(--bg);overflow-x:clip}
+a{color:var(--ink);text-decoration:none}
+h1,h2,h3,p{margin:0}
+
+/* ===== Unified Compact White Topbar ===== */
+header.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 28px;
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.topbar-left{display:flex;align-items:center;gap:22px;min-width:0}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:16px;
+  font-weight:750;
+  letter-spacing:-.015em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.logo{
+  width:32px;
+  height:32px;
+  background:var(--yellow);
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 -1.5px 0 rgba(22,24,35,.12),0 2px 6px rgba(255,209,0,.35);
+  flex:none;
+}
+.logo svg{width:22px;height:22px;display:block}
+.topnav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  background:var(--surface-sub);
+  padding:3px;
+  border-radius:11px;
+  border:1px solid var(--border);
+}
+.topnav a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 13px;
+  border-radius:8px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.topnav a svg{width:15px;height:15px;flex:none;opacity:.75}
+.topnav a:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+.topnav a.active{
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 1px 3px rgba(22,24,35,.08),inset 0 -2px 0 var(--yellow);
+}
+.topnav a.active svg{opacity:1}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.offline-dot{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.offline-dot i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--green);
+  display:inline-block;
+}
+
+/* ===== Page Container ===== */
+.page{
+  max-width:1180px;
+  margin:0 auto;
+  padding:20px 28px 52px;
+}
+
+/* ===== Compact Hero Strip ===== */
+.hero-card{
+  background:var(--surface);
+  border-radius:var(--radius-xl);
+  padding:18px 24px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.hero-copy{min-width:0;flex:1}
+.hero-badges{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:8px;
+}
+.pbadge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px 3px 5px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.2;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.pbadge svg{width:15px;height:15px;flex:none;display:block}
+.pbadge-mac{background:#fff1ed;border-color:#ffd3c9;color:#b81d13}
+.pbadge-mt{background:#fff8cc;border-color:#f5dc6e;color:#161823}
+h1{
+  font-size:clamp(23px,2.8vw,31px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.2;
+  color:var(--ink);
+  margin-bottom:5px;
+}
+#intro{
+  font-size:13.8px;
+  color:var(--muted);
+  line-height:1.55;
+  margin-bottom:13px;
+}
+.hero-art{
+  flex:none;
+  width:196px;
+  height:122px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-art svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* Mode Segmented Switcher */
+nav.mode-switch{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  padding:4px;
+  border-radius:12px;
+  max-width:100%;
+}
+nav.mode-switch button{
+  background:transparent;
+  border:none;
+  padding:8px 18px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:650;
+  color:var(--muted);
+  box-shadow:none;
+}
+nav.mode-switch button:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+nav.mode-switch button[aria-pressed=true]{
+  background:var(--yellow);
+  color:var(--ink);
+  font-weight:750;
+  box-shadow:0 2px 6px rgba(255,209,0,.35),inset 0 -1px 0 rgba(22,24,35,.1);
+}
+
+/* Demo Notice Banner */
+#demo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border-radius:13px;
+  padding:11px 16px;
+  margin-bottom:16px;
+  background:#fff6de;
+  border:1px solid #f7d97e;
+  color:#7a4b00;
+  font-size:13.5px;
+  font-weight:600;
+}
+#demo svg{width:17px;height:17px;color:#d98a00;flex:none}
+
+/* ===== Shared Controls ===== */
+.spread,.row,.chipbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+button,input,select{
+  font:inherit;
+  color:inherit;
+  line-height:1.35;
+  border:1.5px solid var(--border-strong);
+  border-radius:10px;
+  background:var(--surface);
+  max-width:100%;
+  touch-action:manipulation;
+}
+button,summary,label:has([type=checkbox]){cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2.5px solid #161823;
+  outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(255,209,0,.55);
+}
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:13.5px;
+  font-weight:650;
+  padding:8px 13px;
+  transition:background .14s,border-color .14s,transform .08s,box-shadow .14s;
+}
+button svg{width:15px;height:15px;flex:none}
+button:hover:not(:disabled){background:var(--surface-sub);border-color:#b9c0cf}
+button:active:not(:disabled){transform:scale(.985)}
+button:disabled{opacity:.48;cursor:not-allowed}
+button.muted{
+  background:var(--surface);
+  color:var(--ink-2);
+  border-color:var(--border-strong);
+}
+button.muted:hover{color:var(--ink);background:var(--surface-sub)}
+button.add{
+  background:var(--yellow-soft);
+  color:var(--ink);
+  border-color:var(--yellow-border);
+  font-weight:700;
+}
+button.add:hover:not(:disabled){background:var(--yellow);border-color:var(--yellow)}
+button.btn-reset{
+  padding:7px 12px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:620;
+}
+button.btn-remove{
+  padding:5px 10px;
+  font-size:12.5px;
+  border-radius:8px;
+  color:var(--muted);
+  border-color:var(--border);
+  background:var(--surface);
+}
+button.btn-remove:hover{color:var(--tomato);border-color:#ffc5bf;background:var(--tomato-soft)}
+
+input,select{
+  width:100%;
+  height:41px;
+  padding:0 12px;
+  font-size:14.5px;
+  font-weight:550;
+  background:var(--surface-sub);
+  color:var(--ink);
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+input:hover,select:hover{border-color:#b9c0cf;background:var(--surface)}
+input:focus,select:focus{
+  background:var(--surface);
+  border-color:#161823;
+  box-shadow:0 0 0 3px rgba(255,209,0,.32);
+  outline:none;
+}
+input::placeholder{color:var(--subtle);font-weight:420}
+input[type=checkbox]{
+  accent-color:#161823;
+  vertical-align:-2px;
+  width:16px;
+  height:16px;
+  padding:0;
+  margin:0 6px 0 0;
+  flex:none;
+}
+small,.hint,footer,label{color:var(--muted);font-size:13.5px}
+label{display:block;font-weight:600;color:var(--ink-2);font-size:13px}
+label input,label select{margin-top:5px;color:var(--ink)}
+
+/* ===== Main 2-Column Workspace ===== */
+.main{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(352px,416px);
+  gap:24px;
+  align-items:start;
+}
+.main>*,.fields>*,.mini>*{min-width:0}
+
+/* Form Section Cards */
+.box{
+  background:var(--surface);
+  border-radius:var(--radius-lg);
+  padding:20px 22px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:14px;
+}
+.box-head{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.box-ico{
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.box-ico svg{width:17px;height:17px;display:block}
+.box-ico-food{background:#fff1ed;border:1px solid #ffd4ca;color:#d93223}
+.box-ico-voucher{background:#fff7cc;border:1px solid #f5da6d;color:#a86800}
+.box-ico-extra{background:#eef2f8;border:1px solid #d7dfec;color:#2e3a59}
+.box-ico-cmp{background:#fff3ec;border:1px solid #ffd2ba;color:#d94a00}
+h2{font-size:16.5px;font-weight:750;color:var(--ink);line-height:1.3}
+.box>.hint,.box .box-sub{margin:7px 0 14px;font-size:13px;line-height:1.55;color:var(--muted)}
+
+.fields{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 14px;
+}
+.full{grid-column:1/-1}
+
+/* Prominent Voucher Chips */
+.chipbox{gap:8px;margin:10px 0 14px}
+.chipbox label{
+  display:inline-flex;
+  align-items:center;
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:680;
+  padding:9px 12px;
+  background:var(--surface-sub);
+  border:1.5px solid var(--border-strong);
+  border-radius:11px;
+  transition:background .14s,border-color .14s,box-shadow .14s;
+  position:relative;
+}
+.chipbox label:hover{border-color:#b8bfd0;background:var(--surface)}
+.chipbox label:has(:checked){
+  background:var(--yellow-soft);
+  border-color:var(--yellow-border);
+  color:var(--ink);
+  box-shadow:0 0 0 1px var(--yellow) inset,0 3px 8px rgba(255,209,0,.22);
+}
+
+.mini{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  align-items:end;
+}
+.mini button{height:41px;padding:0 16px}
+#couponMsg{min-height:0;margin-top:8px;font-size:12.5px;color:#0a7048;font-weight:600}
+#couponMsg:empty{display:none}
+
+/* Collapsible Details */
+details{
+  margin-top:15px;
+  border-top:1px dashed var(--border-strong);
+  padding-top:13px;
+}
+summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--ink);
+  padding:2px 0;
+}
+summary::-webkit-details-marker{display:none}
+.sum-title{display:inline-flex;align-items:center;gap:7px}
+.sum-chev{width:17px;height:17px;color:var(--subtle);flex:none;transition:transform .2s}
+details[open] .sum-chev{transform:rotate(180deg);color:var(--ink)}
+details[open]>summary{margin-bottom:11px}
+#allowance label:has(#useSub){
+  display:inline-flex;
+  align-items:center;
+  padding:8px 12px;
+  border-radius:10px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:620;
+  margin-bottom:8px;
+}
+#allowance label:has(#useSub:checked){
+  background:var(--yellow-soft);
+  border-color:var(--yellow-border);
+}
+#subDetail .hint{margin:4px 0 8px}
+
+/* Dynamic Extra / Choice Subcards */
+.extra,.choice{
+  margin-top:12px;
+  padding:14px 15px;
+  border-radius:13px;
+  background:var(--surface-sub);
+  border:1px solid var(--border);
+}
+.extra .spread,.choice .spread{margin-bottom:11px}
+.extra b,.choice b{font-size:14px;font-weight:720;color:var(--ink)}
+.extra .fields{gap:10px 12px}
+.extra input,.choice input{background:var(--surface)}
+
+/* ===== Right Sticky Result Receipt ===== */
+.side{position:sticky;top:74px}
+.result{
+  background:var(--dark-card);
+  color:#ffffff;
+  border-radius:20px;
+  padding:22px 22px 20px;
+  box-shadow:var(--shadow-card);
+  overflow-wrap:anywhere;
+  position:relative;
+}
+.result:before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:22px;
+  right:22px;
+  height:3.5px;
+  border-radius:0 0 4px 4px;
+  background:var(--yellow);
+}
+.result h2{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--yellow);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.02em;
+  background:rgba(255,209,0,.13);
+  border:1px solid rgba(255,209,0,.25);
+  padding:3px 10px;
+  border-radius:999px;
+  margin-bottom:12px;
+}
+.price{
+  font-size:clamp(32px,3.6vw,42px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.12;
+  color:var(--yellow);
+  margin-bottom:8px;
+}
+.price.is-text{
+  font-size:clamp(22px,2.4vw,26px);
+  color:#ffffff;
+  letter-spacing:-.02em;
+}
+.result .mainnote{
+  color:#ffffff;
+  font-size:16.5px;
+  font-weight:720;
+  line-height:1.4;
+  margin-bottom:6px;
+}
+.result p{
+  color:rgba(255,255,255,.76);
+  font-size:13.5px;
+  line-height:1.55;
+  margin-bottom:8px;
+}
+.result p:last-child{margin-bottom:0}
+.result .sep{
+  height:0;
+  border-top:1px dashed rgba(255,255,255,.2);
+  margin:14px 0;
+}
+.result .subhead{
+  font-size:12.5px;
+  font-weight:700;
+  color:rgba(255,255,255,.62);
+  letter-spacing:.03em;
+  margin:0 0 8px;
+  background:none;
+  border:none;
+  padding:0;
+  display:block;
+}
+.line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:baseline;
+  margin:7px 0;
+  font-size:13.8px;
+  color:rgba(255,255,255,.84);
+}
+.line b{
+  flex-shrink:0;
+  font-weight:700;
+  color:#ffffff;
+}
+.line.is-disc span{color:#ffe47a}
+.line.is-disc b{color:var(--yellow)}
+.line.is-compare{
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.65);
+}
+.line.is-compare b{color:rgba(255,255,255,.86)}
+.result .warn{
+  color:#ffd580;
+  background:rgba(255,176,32,.14);
+  border:1px solid rgba(255,176,32,.3);
+  border-radius:9px;
+  padding:8px 11px;
+  font-size:12.8px;
+  font-weight:580;
+  margin-top:10px;
+}
+
+/* Guide Card in Sidebar */
+.guide{
+  background:var(--surface);
+  margin-top:14px;
+  margin-bottom:0;
+  border:1px solid var(--border);
+}
+.guide-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+}
+.guide ol{
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:gstep;
+}
+.guide li{
+  counter-increment:gstep;
+  display:grid;
+  grid-template-columns:22px 1fr;
+  gap:9px;
+  align-items:start;
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--ink-2);
+  padding:6px 0;
+}
+.guide li+li{border-top:1px dashed var(--border);padding-top:9px;margin-top:3px}
+.guide li:before{
+  content:counter(gstep);
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:var(--yellow-soft);
+  border:1px solid var(--yellow-border);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:1px;
+}
+.guide-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:13px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:var(--surface-warm);
+  border:1px solid var(--yellow-border);
+  font-size:12.8px;
+  font-weight:700;
+  color:var(--ink);
+  transition:background .15s;
+}
+.guide-link:hover{background:var(--yellow)}
+.guide-link svg{width:14px;height:14px;flex:none}
+
+/* Footer */
+footer{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  border-top:1px solid var(--border);
+  padding:15px 4px 0;
+  margin-top:20px;
+  font-size:12.5px;
+  line-height:1.65;
+  color:var(--muted);
+}
+footer svg{width:15px;height:15px;color:var(--subtle);flex:none;margin-top:2px}
+
+.view{display:none}
+[hidden]{display:none!important}
+
+/* ===== Responsive Breakpoints ===== */
+@media(max-width:960px){
+  .topbar-inner{padding:0 20px}
+  .page{padding:16px 20px 44px}
+  .main{grid-template-columns:minmax(0,1.2fr) minmax(320px,375px);gap:18px}
+  .hero-art{width:154px;height:100px}
+  .offline-dot{display:none}
+}
+@media(max-width:780px){
+  .topbar-inner{
+    padding:10px 16px;
+    flex-wrap:wrap;
+    gap:9px 10px;
+    min-height:auto;
+  }
+  .topbar-left{display:contents}
+  .brand{order:1}
+  .topbar-right{order:2;margin-left:auto}
+  .topnav{order:3;width:100%}
+  .topnav a{flex:1;justify-content:center;padding:7px 10px}
+  .page{padding:14px 16px 32px;max-width:580px}
+  .hero-card{padding:16px;gap:10px;margin-bottom:14px}
+  .hero-art{width:120px;height:82px}
+  h1{font-size:22px}
+  nav.mode-switch{width:100%;display:flex}
+  nav.mode-switch button{flex:1;padding:9px 8px}
+  .main{grid-template-columns:1fr;gap:0}
+  .side{position:static}
+  .box,.result{padding:17px}
+  .result{scroll-margin-top:16px}
+  .view{
+    display:flex!important;
+    width:100%;
+    height:44px;
+    background:var(--yellow);
+    border-color:var(--yellow);
+    color:var(--ink);
+    font-weight:750;
+    margin:0 0 14px;
+  }
+}
+@media(max-width:400px){
+  .topbar-inner{padding:9px 12px}
+  .brand{font-size:15px;gap:8px}
+  .logo{width:28px;height:28px;border-radius:8px}
+  .logo svg{width:19px;height:19px}
+  button.btn-reset{padding:5px 9px;font-size:12px}
+  .page{padding:12px 12px 28px}
+  .hero-card{padding:14px 13px;align-items:flex-start;border-radius:16px}
+  .hero-art{width:82px;height:58px;margin-top:14px}
+  h1{font-size:20px}
+  #intro{font-size:12.8px;margin-bottom:10px}
+  .pbadge{font-size:11px;padding:2px 6px 2px 4px}
+  .box,.result{padding:14px 13px;border-radius:16px}
+  .fields{gap:10px}
+  input,select{height:39px;padding:0 9px;font-size:14px}
+  .chipbox{gap:6px}
+  .chipbox label{padding:7px 9px;font-size:12.8px}
+  .mini{grid-template-columns:1fr 1fr;gap:8px}
+  .mini button{grid-column:1/-1;width:100%;height:39px}
+  .spread button{padding:6px 10px;font-size:12.5px}
+  .price{font-size:31px}
+}
+</style>
+</head>
 <body>
-<header><span class="brand"><span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 11h18a9 9 0 0 1-18 0M8 21h8M8 7c3-3-2-3 1-5M14 7c3-3-2-3 1-5"/></svg></span>外卖凑单试算</span><button class="muted" id="reset">清空重算</button></header>
-<h1 id="heading">加一件，会少付吗？</h1>
-<p class="hint" id="intro">按一份外送餐比较。只勾本店能用的红包，试算含打包和配送的总价。</p>
-<nav aria-label="计算方式"><button id="planTab" aria-pressed="true">算凑单</button><button id="finalTab" aria-pressed="false">比结算价</button></nav>
-<div id="demo" hidden>演示数据，和真实门店价格无关。点「清空重算」再填自己的金额。</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M10.2 9.2V7.6a3.8 3.8 0 0 1 7.6 0v1.6" stroke="#161823" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M6.2 9.4h15.6l1.1 13.1a2.2 2.2 0 0 1-2.2 2.4H7.3a2.2 2.2 0 0 1-2.2-2.4l1.1-13.1Z" fill="#FFFDF5" stroke="#161823" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M6.4 12.6h15.2" stroke="#161823" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+            <circle cx="14" cy="18.2" r="2.7" fill="#FF4D3D"/>
+            <path d="m12.8 18.2.9.9 1.6-1.7" stroke="#FFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        外卖省钱助手
+      </span>
+      <nav class="topnav" aria-label="页面导航">
+        <a href="../../../web/外卖攻略生成器.html">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v2.3a2.2 2.2 0 0 0 0 4.4v2.3a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-2.3a2.2 2.2 0 0 0 0-4.4V5.5Z"/>
+            <path d="M8.5 5v10" stroke-dasharray="2 2"/>
+          </svg>
+          领券攻略
+        </a>
+        <a class="active" href="麦当劳凑单试算.html" aria-current="page">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2.5" width="12" height="15" rx="2.2"/>
+            <path d="M7 6h6M7 10h1.5M10 10h1.5M13 10h.1M7 13h1.5M10 13h3"/>
+          </svg>
+          凑单试算
+        </a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span class="offline-dot"><i></i>离线试算</span>
+      <button class="muted btn-reset" id="reset" type="button">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.2 9a5.8 5.8 0 1 0 1.7-4.1L3.2 6.6"/>
+          <path d="M3.2 3.2v3.4h3.4"/>
+        </svg>
+        清空重算
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+<section class="hero-card">
+  <div class="hero-copy">
+    <div class="hero-badges">
+      <span class="pbadge pbadge-mac">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <rect width="18" height="18" rx="4.5" fill="#DA291C"/>
+          <path d="M4.2 9.8c0-2.8 2.2-4.5 4.8-4.5s4.8 1.7 4.8 4.5H4.2Z" fill="#FFC72C"/>
+          <rect x="4" y="10.6" width="10" height="1.9" rx=".9" fill="#6E351A"/>
+          <rect x="4.6" y="13" width="8.8" height="1.8" rx=".9" fill="#FFC72C"/>
+        </svg>
+        麦当劳外送示例
+      </span>
+      <span class="pbadge pbadge-mt">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <rect width="18" height="18" rx="4.5" fill="#FFD100"/>
+          <path d="M6.3 5.2 7.5 8.1M11.7 5.2 10.5 8.1" stroke="#161823" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M5.3 10.4c0-2.1 1.6-3.4 3.7-3.4s3.7 1.3 3.7 3.4c0 1.8-1.5 3.1-3.7 3.1s-3.7-1.3-3.7-3.1Z" fill="#161823"/>
+          <circle cx="7.6" cy="10.2" r=".8" fill="#FFD100"/>
+          <circle cx="10.4" cy="10.2" r=".8" fill="#FFD100"/>
+        </svg>
+        美团红包 / 津贴口径
+      </span>
+    </div>
+    <h1 id="heading">加一件，会少付吗？</h1>
+    <p class="hint" id="intro">按一份外送餐比较。只勾本店能用的红包，试算含打包和配送的总价。</p>
+    <nav class="mode-switch" aria-label="计算方式">
+      <button id="planTab" type="button" aria-pressed="true">算凑单</button>
+      <button id="finalTab" type="button" aria-pressed="false">比结算价</button>
+    </nav>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 216 134" fill="none">
+      <defs>
+        <linearGradient id="cgBag" x1="28" y1="22" x2="96" y2="112" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFE45E"/>
+          <stop offset="1" stop-color="#F5B800"/>
+        </linearGradient>
+        <linearGradient id="cgBun" x1="16" y1="74" x2="72" y2="104" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFB74D"/>
+          <stop offset="1" stop-color="#E67E22"/>
+        </linearGradient>
+        <linearGradient id="cgCalc" x1="112" y1="20" x2="188" y2="118" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset="1" stop-color="#F2F4F8"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="108" cy="72" rx="86" ry="50" fill="#FFF5C4" opacity=".78"/>
+      <path d="M10 42h18M188 46h18M194 56h12" stroke="#F4BE00" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="108" cy="118" rx="78" ry="8.5" fill="#161823" opacity=".08"/>
+
+      <!-- Takeaway Bag (left-back) -->
+      <g>
+        <path d="M56 30v-6c0-6.5 5-11 11.5-11S79 17.5 79 24v6" stroke="#161823" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M36 29h63l6 82a5.5 5.5 0 0 1-5.5 6H35.5a5.5 5.5 0 0 1-5.5-6l6-82Z" fill="url(#cgBag)" stroke="#161823" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M35 42h65" stroke="#161823" stroke-width="1.7"/>
+        <path d="M43 35h49" stroke="#FFFDF0" stroke-width="2.8" stroke-linecap="round" opacity=".65"/>
+        <circle cx="67.5" cy="61" r="9.5" fill="#161823"/>
+        <path d="M63.5 61h8M67.5 57v8" stroke="#FFD100" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Mini Burger (front-left) -->
+      <g>
+        <path d="M18 108h56v3.5a5.5 5.5 0 0 1-5.5 5.5h-45a5.5 5.5 0 0 1-5.5-5.5V108Z" fill="#E89A3C" stroke="#161823" stroke-width="1.9"/>
+        <rect x="16" y="99" width="60" height="10" rx="5" fill="#733D22" stroke="#161823" stroke-width="1.9"/>
+        <path d="M19 96h54l-7 8-10-4.5-10 5.5-10-5.5-9 4.5-8-8Z" fill="#FFD100" stroke="#161823" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M17 94c3.5-3.5 7 2.5 11.5 0s8-3.5 12.5 0 8-3.5 12.5 0 8-3.5 12.5 0 7-2.5 10 0" stroke="#39B54A" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M19 92c0-13.5 11.5-21.5 27-21.5S73 78.5 73 92H19Z" fill="url(#cgBun)" stroke="#161823" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M28 82c3.5-5 9.5-7.5 15.5-7.5" stroke="#FFF5D6" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="47" cy="77" rx="2" ry="1.1" fill="#FFF8E1"/>
+        <ellipse cx="57" cy="81" rx="2" ry="1.1" transform="rotate(18 57 81)" fill="#FFF8E1"/>
+      </g>
+
+      <!-- Floating Tomato Coupon -->
+      <g transform="translate(88 12) rotate(-10)">
+        <rect x="0" y="0" width="44" height="23" rx="5.5" fill="#FF4D3D" stroke="#161823" stroke-width="1.8"/>
+        <circle cx="0" cy="11.5" r="3.2" fill="#FFF5C4"/>
+        <circle cx="44" cy="11.5" r="3.2" fill="#FFF5C4"/>
+        <path d="M14 3v17" stroke="#FFF" stroke-width="1.3" stroke-dasharray="2.2 2" opacity=".85"/>
+        <path d="M21 8.5h14M21 14h9" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="7.5" cy="11.5" r="2.2" fill="#FFD100"/>
+      </g>
+
+      <!-- Receipt Calculator Card (right-front) -->
+      <g transform="translate(114 26) rotate(4)">
+        <path d="M8 0h62a8 8 0 0 1 8 8v78l-6.5-4.5L65 86l-6.5-4.5L52 86l-6.5-4.5L39 86l-6.5-4.5L26 86l-6.5-4.5L13 86l-6.5-4.5L0 86V8a8 8 0 0 1 8-8Z" fill="url(#cgCalc)" stroke="#161823" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Dark display screen -->
+        <rect x="9" y="10" width="60" height="23" rx="5" fill="#161823"/>
+        <path d="M16 22h16" stroke="#FFD100" stroke-width="3" stroke-linecap="round"/>
+        <path d="M51 17l4.5 5 4.5-5M55.5 22v6M51 24.2h9" stroke="#FFD100" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Keypad rows -->
+        <rect x="10" y="41" width="15" height="11" rx="3.5" fill="#EEF1F6" stroke="#161823" stroke-width="1.4"/>
+        <rect x="31.5" y="41" width="15" height="11" rx="3.5" fill="#EEF1F6" stroke="#161823" stroke-width="1.4"/>
+        <rect x="53" y="41" width="15" height="11" rx="3.5" fill="#FFE6E3" stroke="#161823" stroke-width="1.4"/>
+        <rect x="10" y="58" width="15" height="11" rx="3.5" fill="#EEF1F6" stroke="#161823" stroke-width="1.4"/>
+        <rect x="31.5" y="58" width="36.5" height="11" rx="3.5" fill="#FFD100" stroke="#161823" stroke-width="1.6"/>
+        <path d="M44 62h11M44 65.5h11" stroke="#161823" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Sparkle -->
+      <path d="M104 49v7m-3.5-3.5h7" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<div id="demo" hidden>
+  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="9" cy="9" r="7"/>
+    <path d="M9 5.5v4M9 12.4h.01"/>
+  </svg>
+  <span>演示数据，和真实门店价格无关。点「清空重算」再填自己的金额。</span>
+</div>
+
 <div class="main">
 <main>
 <section id="plan">
-<div class="box">
-<div class="spread"><h2>想吃的餐品</h2><button class="add" id="try">看一个算例</button></div>
-<p class="hint">例如麦辣鸡腿堡＋中杯饮料。先扣能保留的店铺优惠，暂不扣下面的红包和津贴。</p>
-<div class="fields">
-<label>餐品小计（元）<input id="food" inputmode="decimal" placeholder="必填"></label>
-<label>计入红包门槛<input id="qual" inputmode="decimal" placeholder="请按页面填写"></label>
-<label>打包费<input id="pack" inputmode="decimal" placeholder="免收填0"></label>
-<label>配送费<input id="ship" inputmode="decimal" placeholder="免收填0"></label>
-</div>
-<div class="spread" style="margin-top:12px"><button id="same" class="muted">用小计填红包门槛金额</button></div>
-<details id="minimumPanel"><summary>起送要求和其他费用</summary>
-<p class="hint">原单已能送且没有其他费用时可留空。有不同的起送口径时，每份餐品都要单独填。</p>
-<div class="fields">
-<label>门店起送价<input id="minimum" inputmode="decimal" placeholder="已达标可留空"></label>
-<label>计入起送金额<input id="start" inputmode="decimal" placeholder="默认同红包门槛"></label>
-<label class="full">额外固定费用（不计入门槛）<input id="fixed" inputmode="decimal" placeholder="无可留空"></label>
-</div></details>
-</div>
-<div class="box">
-<h2>本店可用的红包</h2>
-<p class="hint">下列是面额选项，默认都不使用。仅试互斥红包中的一张，也会保留不用红包的方案。</p>
-<div id="coupons" class="chipbox"></div>
-<div class="mini"><label>自填满多少<input id="minC" inputmode="decimal" placeholder="元"></label><label>减多少<input id="offC" inputmode="decimal" placeholder="元"></label><button id="newC" class="add">加入</button></div><p class="hint" id="couponMsg" role="status"></p>
-<details id="allowance"><summary>叠加一张天天津贴</summary>
-<label><input type="checkbox" id="useSub">已确认这家店在会场可用津贴</label>
-<div id="subDetail" hidden><p class="hint">填平台本次会给的那张。只勾能与它叠加的红包，未勾时单独比较两种优惠。</p>
-<div id="stacks" class="chipbox"></div>
-<div class="fields"><label>津贴满多少<input inputmode="decimal" id="subMin"></label><label>减多少<input inputmode="decimal" id="subOff"></label><label class="full">津贴按哪笔钱判断<select id="basis" style="width:100%"><option value="">请核实后选择</option><option value="goods">红包后餐品</option><option value="packing">红包后餐品＋打包</option><option value="bill">红包后餐品＋打包＋配送</option></select></label></div></div>
-</details>
-</div>
-<div class="box">
-<div class="spread"><h2>候选小食或饮料</h2><button class="add" id="newExtra">＋ 加一项</button></div>
-<p class="hint">每个组合最多加两件。加购导致店铺优惠、运费或套餐条件变化时，切到「比结算价」。</p><div id="extras"></div>
-</div>
+  <div class="box">
+    <div class="spread">
+      <div class="box-head">
+        <span class="box-ico box-ico-food" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 10.5c0-3.5 2.8-5.8 6.5-5.8s6.5 2.3 6.5 5.8h-13Z"/>
+            <path d="M3 13h14M4.2 15.5h11.6a1.5 1.5 0 0 1-1.5 1.5H5.7a1.5 1.5 0 0 1-1.5-1.5Z"/>
+          </svg>
+        </span>
+        <h2>想吃的餐品</h2>
+      </div>
+      <button class="add" id="try" type="button">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 2.2 9.4 6l3.8 1.4-3.8 1.4L8 12.6 6.6 8.8 2.8 7.4 6.6 6 8 2.2Z"/>
+        </svg>
+        看一个算例
+      </button>
+    </div>
+    <p class="hint">例如麦辣鸡腿堡＋中杯饮料。先扣能保留的店铺优惠，暂不扣下面的红包和津贴。</p>
+    <div class="fields">
+      <label>餐品小计（元）<input id="food" inputmode="decimal" placeholder="必填"></label>
+      <label>计入红包门槛<input id="qual" inputmode="decimal" placeholder="请按页面填写"></label>
+      <label>打包费<input id="pack" inputmode="decimal" placeholder="免收填0"></label>
+      <label>配送费<input id="ship" inputmode="decimal" placeholder="免收填0"></label>
+    </div>
+    <div class="spread" style="margin-top:12px">
+      <button id="same" class="muted" type="button">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h10M10.5 3.5 13 6l-2.5 2.5M13 10H3m2.5-2.5L3 10l2.5 2.5"/>
+        </svg>
+        用小计填红包门槛金额
+      </button>
+    </div>
+    <details id="minimumPanel">
+      <summary>
+        <span class="sum-title">起送要求和其他费用</span>
+        <svg class="sum-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </summary>
+      <p class="hint" style="margin-bottom:11px">原单已能送且没有其他费用时可留空。有不同的起送口径时，每份餐品都要单独填。</p>
+      <div class="fields">
+        <label>门店起送价<input id="minimum" inputmode="decimal" placeholder="已达标可留空"></label>
+        <label>计入起送金额<input id="start" inputmode="decimal" placeholder="默认同红包门槛"></label>
+        <label class="full">额外固定费用（不计入门槛）<input id="fixed" inputmode="decimal" placeholder="无可留空"></label>
+      </div>
+    </details>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span class="box-ico box-ico-voucher" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v2.3a2.2 2.2 0 0 0 0 4.4v2.3a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-2.3a2.2 2.2 0 0 0 0-4.4V5.5Z"/>
+          <path d="M8.5 5v10" stroke-dasharray="2 2"/>
+        </svg>
+      </span>
+      <h2>本店可用的红包</h2>
+    </div>
+    <p class="hint">下列是面额选项，默认都不使用。仅试互斥红包中的一张，也会保留不用红包的方案。</p>
+    <div id="coupons" class="chipbox"></div>
+    <div class="mini">
+      <label>自填满多少<input id="minC" inputmode="decimal" placeholder="元"></label>
+      <label>减多少<input id="offC" inputmode="decimal" placeholder="元"></label>
+      <button id="newC" class="add" type="button">加入</button>
+    </div>
+    <p class="hint" id="couponMsg" role="status"></p>
+    <details id="allowance">
+      <summary>
+        <span class="sum-title">
+          叠加一张天天津贴
+          <span class="pbadge pbadge-mt" style="font-size:11px;padding:2px 7px 2px 4px">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" style="width:13px;height:13px">
+              <rect width="18" height="18" rx="4.5" fill="#FFD100"/>
+              <path d="M6.3 5.2 7.5 8.1M11.7 5.2 10.5 8.1" stroke="#161823" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M5.3 10.4c0-2.1 1.6-3.4 3.7-3.4s3.7 1.3 3.7 3.4c0 1.8-1.5 3.1-3.7 3.1s-3.7-1.3-3.7-3.1Z" fill="#161823"/>
+            </svg>
+            美团会场
+          </span>
+        </span>
+        <svg class="sum-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </summary>
+      <label><input type="checkbox" id="useSub">已确认这家店在会场可用津贴</label>
+      <div id="subDetail" hidden>
+        <p class="hint">填平台本次会给的那张。只勾能与它叠加的红包，未勾时单独比较两种优惠。</p>
+        <div id="stacks" class="chipbox"></div>
+        <div class="fields">
+          <label>津贴满多少<input inputmode="decimal" id="subMin"></label>
+          <label>减多少<input inputmode="decimal" id="subOff"></label>
+          <label class="full">津贴按哪笔钱判断<select id="basis" style="width:100%"><option value="">请核实后选择</option><option value="goods">红包后餐品</option><option value="packing">红包后餐品＋打包</option><option value="bill">红包后餐品＋打包＋配送</option></select></label>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="box">
+    <div class="spread">
+      <div class="box-head">
+        <span class="box-ico box-ico-extra" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h10l-1.2 9.5a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 7Z"/>
+            <path d="M7.5 7V4.2M10 7V3.2M12.5 7V4.6"/>
+          </svg>
+        </span>
+        <h2>候选小食或饮料</h2>
+      </div>
+      <button class="add" id="newExtra" type="button">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>
+        加一项
+      </button>
+    </div>
+    <p class="hint">每个组合最多加两件。加购导致店铺优惠、运费或套餐条件变化时，切到「比结算价」。</p>
+    <div id="extras"></div>
+  </div>
 </section>
-<section id="final" hidden><div class="box">
-<h2>直接用确认订单页的应付</h2>
-<p class="hint">同一家门店或能送到同一地点的门店，保持餐品规格和配送方式一致。填已含各项费用的总额，已选的优惠不用再减。</p>
-<div id="actual"></div><button class="add" id="newActual" style="margin-top:12px">＋ 再比一单</button></div></section>
-<button class="view" id="view">查看结果 ↓</button>
+
+<section id="final" hidden>
+  <div class="box">
+    <div class="box-head">
+      <span class="box-ico box-ico-cmp" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h12M4 10h8M4 15h5M13.5 12.5 16 15l-2.5 2.5"/>
+        </svg>
+      </span>
+      <h2>直接用确认订单页的应付</h2>
+    </div>
+    <p class="hint">同一家门店或能送到同一地点的门店，保持餐品规格和配送方式一致。填已含各项费用的总额，已选的优惠不用再减。</p>
+    <div id="actual"></div>
+    <button class="add" id="newActual" type="button" style="margin-top:12px">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>
+      再比一单
+    </button>
+  </div>
+</section>
+
+<button class="view" id="view" type="button">
+  查看试算结果
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9m-3.5-3.5L8 12.5l3.5-3.5"/></svg>
+</button>
 </main>
+
 <aside class="side">
-<section class="result" id="result" aria-live="polite"></section>
-<section class="box guide"><h2>麦当劳怎么比</h2>
-<ol><li>美团「我的 → 红包卡券」点「去使用」，搜麦当劳，先看可送的门店。</li>
-<li>比较麦辣鸡腿堡＋中杯饮料的单点和同规格套餐。再从「天天津贴」会场试同一家店。</li>
-<li>加购后多减的钱，要盖过加购价、新增费用和失去的优惠。确认页里再对一次应付。</li></ol>
-</section>
+  <section class="result" id="result" aria-live="polite"></section>
+  <section class="box guide">
+    <div class="guide-head">
+      <div class="box-head">
+        <span class="box-ico box-ico-food" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none">
+            <rect width="18" height="18" rx="4.5" fill="#DA291C"/>
+            <path d="M4.2 9.8c0-2.8 2.2-4.5 4.8-4.5s4.8 1.7 4.8 4.5H4.2Z" fill="#FFC72C"/>
+            <rect x="4" y="10.6" width="10" height="1.9" rx=".9" fill="#6E351A"/>
+            <rect x="4.6" y="13" width="8.8" height="1.8" rx=".9" fill="#FFC72C"/>
+          </svg>
+        </span>
+        <h2>麦当劳怎么比</h2>
+      </div>
+      <span class="pbadge pbadge-mt" style="font-size:11px;padding:2px 7px 2px 4px">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" style="width:13px;height:13px">
+          <rect width="18" height="18" rx="4.5" fill="#FFD100"/>
+          <path d="M6.3 5.2 7.5 8.1M11.7 5.2 10.5 8.1" stroke="#161823" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M5.3 10.4c0-2.1 1.6-3.4 3.7-3.4s3.7 1.3 3.7 3.4c0 1.8-1.5 3.1-3.7 3.1s-3.7-1.3-3.7-3.1Z" fill="#161823"/>
+        </svg>
+        美团外送
+      </span>
+    </div>
+    <ol>
+      <li>美团「我的 → 红包卡券」点「去使用」，搜麦当劳，先看可送的门店。</li>
+      <li>比较麦辣鸡腿堡＋中杯饮料的单点和同规格套餐。再从「天天津贴」会场试同一家店。</li>
+      <li>加购后多减的钱，要盖过加购价、新增费用和失去的优惠。确认页里再对一次应付。</li>
+    </ol>
+    <a class="guide-link" href="../../../web/外卖攻略生成器.html">
+      <span>去「领券攻略」看麦当劳两件套与各平台领券入口</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg>
+    </a>
+  </section>
 </aside>
 </div>
-<footer>离线计算 · 不联网，不读取账号，不保存输入。工具不会领券或提交订单。红包、店券和津贴的适用范围以本人账号及当次结算为准。</footer>
+
+<footer>
+  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 2.2 3.5 4.4v4.3c0 3.4 2.3 6 5.5 7.1 3.2-1.1 5.5-3.7 5.5-7.1V4.4L9 2.2Z"/>
+    <path d="m6.8 9.1 1.5 1.5 3.1-3.2"/>
+  </svg>
+  <span>离线计算 · 不联网，不读取账号，不保存输入。工具不会领券或提交订单。红包、店券和津贴的适用范围以本人账号及当次结算为准。</span>
+</footer>
+</div>
+
 <script>
 'use strict';
 /* Integer cents throughout. No browser, network or storage dependencies. */
@@ -144,7 +1137,7 @@ function el(tag,txt,cls) {
   if(cls) o.className=cls;
   return o;
 }
-function button(txt,act) {const b=el('button',txt);b.onclick=act;return b}
+function button(txt,act,cls) {const b=el('button',txt,cls);b.type='button';b.onclick=act;return b}
 function field(box,id,title,placeholder='',isText=false) {
   const l=el('label',title), f=el('input');f.id=id;
   if(!isText)f.inputMode='decimal';
@@ -179,7 +1172,7 @@ function newExtra(){
   const box=el('div',null,'extra'),id='ex'+(++extraCount);
   box.id=id;
   const top=el('div',null,'spread');
-  const rem=button('移除',()=>{box.remove();render()});
+  const rem=button('移除',()=>{box.remove();render()},'btn-remove');
   top.append(el('b','加购项 '+extraCount),rem);box.append(top);
   const fields=el('div',null,'fields');
   field(fields,id+'n','名称','例 小食',true);
@@ -195,7 +1188,7 @@ function newActual(name=''){
   if($('actual').children.length>=10) return;
   const box=el('div',null,'choice'),id='a'+(++orderCount);box.id=id;
   const top=el('div',null,'spread');
-  top.append(el('b','方案 '+orderCount),button('移除',()=>{box.remove();render()}));box.append(top);
+  top.append(el('b','方案 '+orderCount),button('移除',()=>{box.remove();render()},'btn-remove'));box.append(top);
   const f=el('div',null,'fields');
   field(f,id+'n','方案','例 同款套餐',true).value=name;
   field(f,id+'p','确认页应付','含所有费用');
@@ -213,10 +1206,12 @@ function showMode(tab) {
   render();
 }
 function addLine(name,value){
-  const row=el('div',null,'line');row.append(el('span',name),el('b',value));result.append(row)
+  const cls='line'+(String(value).startsWith('−')?' is-disc':name==='不加购时'?' is-compare':'');
+  const row=el('div',null,cls);row.append(el('span',name),el('b',value));result.append(row)
 }
 function show(title,price,lead,body=''){
-  result.replaceChildren(el('h2',title),el('div',price,'price'),el('p',lead,'mainnote'));
+  const pcls='price'+(String(price).includes('¥')?'':' is-text');
+  result.replaceChildren(el('h2',title),el('div',price,pcls),el('p',lead,'mainnote'));
   if(body)result.append(el('p',body));
 }
 function sep(){result.append(el('div',null,'sep'))}
@@ -278,7 +1273,7 @@ function render(){
     if(best.disc)addLine('津贴',money(-best.disc));
     if(raw&&results.length>1)addLine('不加购时',money(raw.total+fixed));
     if(results.length>1){
-      sep();result.append(el('h2','其他组合'));
+      sep();result.append(el('h2','其他组合','subhead'));
       results.slice(1,4).forEach(x=>addLine(nameOf(x)+' · '+x.coupon.name+(x.disc?'＋津贴':''),money(x.total+fixed)));
     }
     const missing=selected.filter(c=>base.qual<c.min).sort((a,b)=>a.min-b.min);
@@ -315,5 +1310,6 @@ $('reset').onclick=reset;$('view').onclick=()=>result.scrollIntoView({block:'sta
 $('newExtra').onclick=newExtra;$('newActual').onclick=()=>newActual();
 $('planTab').onclick=()=>showMode('plan');$('finalTab').onclick=()=>showMode('final');
 document.addEventListener('input',render);document.addEventListener('change',render);reset();
-
-</script></body></html>
+</script>
+</body>
+</html>

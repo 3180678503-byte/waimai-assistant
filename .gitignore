@@ -20,6 +20,10 @@ deps/
 provider/
 build/
 dist/
+windows/bin/
+windows/obj/
+tests/windows/bin/
+tests/windows/obj/
 *.dSYM/
 
 # Personal inputs and local records

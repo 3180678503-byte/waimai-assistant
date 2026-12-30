@@ -10,7 +10,7 @@ CARD = re.compile(r'<pagepath(?:\s[^>]*)?>(.*?)</pagepath\s*>', re.I | re.S)
 ATTR = re.compile(r'''\bdata-miniprogram-path\s*=\s*(["'])(.*?)\1''', re.I | re.S)
 SHORT = re.compile(r'(?:#小程序://[^/\s]+/(?:[^/\s]+/)?|mp://)[\w-]+')
 FIELD = {'webviewurl', 'weburl', 'h5url', 'url', 'targeturl', 'webview_url', 'h5_url'}
-PRIVATE = re.compile(r'(?i)(?:\b|[_?&;])(?:\w*token|cookies?|session\w*|user_?id|open_?id|union_?id|mobile|phone|auth\w*|password|ticket|signature|address|latitude|longitude)\s*=')
+PRIVATE = re.compile(r'(?i)(?:\b|[_?&;])(?:\w*token|cookies?|session\w*|user_?id|uid|sid|open_?id|union_?id|mobile|phone|auth\w*|password|ticket|sign(?:ature)?|code|address|latitude|longitude)\s*=')
 
 def unpack(value):
     value = value.strip()
@@ -81,6 +81,8 @@ def allowed(url):
 
 def check(text, reveal=False):
     text=text.strip()
+    if len(SHORT.findall(text)) > 1:
+        return {'状态':'多条路径，请一次提供一张卡片'}
     roots=paths(text)
     seen=list(dict.fromkeys(u for path in roots for u in candidate(path)))
     if len(seen)>1 or len(set(roots))>1:
@@ -100,6 +102,37 @@ def check(text, reveal=False):
     elif reveal:
         out['网址']=link
     return out
+
+
+def inspect_entry(text):
+    """Return only a user-confirmable entry, never a card body or a guessed URL."""
+    if len(text.encode("utf-8")) > 262144:
+        return {"message": "内容超过 256 KB，请一次只粘贴一张卡片。"}
+    text = text.strip()
+    result = check(text, reveal=True)
+    status = result["状态"]
+    if "提醒" in result:
+        return {"message": result["提醒"] + "。请从微信里的原卡片进入活动。"}
+    if "网址" in result:
+        url = result["网址"]
+        # Do not offer one-click actions for nested redirects or ambiguous encodings.
+        decoded = list(layers(url))[-1]
+        if len(url) > 4096 or re.search(r'(?i)//|%[0-9A-F]{2}|[\x00-\x1f\\]', decoded[8:]):
+            return {"message": "链接含跳转或复杂编码，请在微信内核对原活动页面。"}
+        return {"message": "找到美团候选网页 " + result["域名"] +
+                "。打开前请核对来源，进入后再确认券名、有效期和领取资格。", "url": url}
+    if status.startswith("仅有微信短链"):
+        steps = ("这是微信小程序分享码。请在微信打开原卡片，或把分享码发到自己的文件传输助手，再点开活动。"
+                 "核对免费领取条件，领到后从券面点「去使用」。")
+        if (text.startswith("#小程序://") and SHORT.fullmatch(text) and len(text) <= 256
+                and not re.search(r'[\x00-\x1f\\<>&=?#]', text[1:])
+                and not re.search(r'1[3-9]\d{9}', text)):
+            return {"message": steps, "shortCode": text}
+        return {"message": steps}
+    if status.startswith("已有页面路径"):
+        return {"message": "这是小程序原生路径，没有可直接打开的网页。请回到微信原卡片，"
+                "在活动页领取后查看「我的 → 红包卡券」，再从「去使用」选店。"}
+    return {"message": status + "。请使用分享码、原始页面路径或单张卡片。"}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__,epilog='输入一条小程序分享码、卡片XML、页面路径或带path的JSON。按Control-D结束输入。')
