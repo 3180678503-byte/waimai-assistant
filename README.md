@@ -4,7 +4,13 @@
 
 [下载整个项目](https://github.com/3180678503-byte/waimai-assistant/archive/refs/heads/main.zip) · [四页攻略示例](examples/外卖领券攻略-12月29日.pdf) · [美团构建说明](skills/meituan-local/本机封装源码/来源与校验.md) · [平台接入核查](skills/meituan-local/接入核查.md)
 
-## 先试一次，不需要登录
+## 让助手现查
+
+把全仓库交给能联网的Agent，加载[外卖优惠现查](skills/waimai-deals/SKILL.md)。直接说“今天想吃肯德基，外送一人餐，帮我算怎么点”，或“找今天的40减20和60减30，写一条能转发的攻略”。换品牌也可以。助手查最新线索、回看原帖或结算图，按本次券面和费用复算。缺门店实价就给出在什么条件下值得点。用户自行下单。
+
+公开查询无需登录。个人模式沿用现有美团客户端，已授权时按需回查，群版只读公开材料。查价不发券，点名某一张券也不会触发整包领取。详见[现查流程和复现办法](skills/waimai-deals/现查流程.md)及[非手机查价研究](skills/meituan-local/接入核查.md)。脚本提供查找和核算能力，跨站查证与撰写由Agent完成。
+
+## 可选的离线复算示例
 
 下载并解压仓库，用浏览器打开[凑单试算页](skills/meituan-local/群友版/麦当劳凑单试算.html)。在GitHub上点击HTML文件会看到源码。网页在本机计算，也可用于其他品牌。
 
@@ -74,6 +80,7 @@ bash build.sh
 ```bash
 python3 -ISB tests/test_offers.py
 python3 -ISB tests/test_core.py
+python3 -ISB tests/test_live.py
 node tests/test_web.cjs
 ```
 
